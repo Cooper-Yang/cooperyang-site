@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Level design case study for Epitaph 1997 by Cooper Yang, covering its circular dungeon layout, puzzle pacing, and Taoist horror atmosphere."
+    />
+    <title>Epitaph 1997 · Level Design · Cooper Yang</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="alternate icon" href="/assets/images/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <script type="module" crossorigin src="/assets/app-DH6stZnF.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app-D2e5nSJ6.css">
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="/" class="brand">Cooper Yang</a>
+      <nav>
+        <a href="/">Work</a>
+        <a href="/archive.html" class="is-active">Archive</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/Resume_CooperYang.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:yangcooper@me.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="page page--project">
+      <section class="project-head">
+        <div class="project-head__top">
+          <span>Level Design · 12 / 16</span>
+          <span>2023</span>
+        </div>
+        <h1 class="project-head__title">Epitaph 1997 · <em>LD</em></h1>
+        <dl class="project-head__meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Level Designer</dd>
+          </div>
+          <div>
+            <dt>Genre</dt>
+            <dd><em>Eastern Horror</em> · Action RPG · Puzzle</dd>
+          </div>
+          <div>
+            <dt>Tags</dt>
+            <dd>Exorcism / Taoist</dd>
+          </div>
+          <div>
+            <dt>Link</dt>
+            <dd>
+              <a href="/projects/epitaph-1997.html" data-cursor="Visit">Main case study ↗</a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="project-summary">
+        <div class="project-summary__col">
+          <p class="label">Overview</p>
+          <p>
+            A <em>circular</em> dungeon tuned for spell-craft combat and quiet discovery.
+            Layout evolved from linear to looping so players could fold back through clue
+            zones, find ritual doorways, and surface the <em>Taoist</em> horror through the
+            environment itself.
+          </p>
+        </div>
+        <div class="project-summary__col">
+          <p class="label">Contributions</p>
+          <ol class="project-contribs">
+            <li>
+              <span><strong>Circular dungeon</strong> with loops that let players fold back
+                through earlier clue zones.</span>
+            </li>
+            <li>
+              <span><strong>Zoned pacing</strong> with dedicated puzzle, combat, and
+                exploration beats and clean checkpoints.</span>
+            </li>
+            <li>
+              <span><strong>Atmospheric lighting</strong> that carries the
+                Taoist exorcism tone without UI.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="project-chapter">
+        <header class="project-chapter__head">
+          <span class="label">Chapter 01</span>
+          <h2>Design <em>Goals</em></h2>
+        </header>
+        <div class="project-chapter__body">
+          <div class="spread">
+            <div class="spread__media">
+              <img
+                src="/assets/images/epitaph-screenshot3.png"
+                alt="Initial layout"
+                loading="lazy"
+              />
+              <p class="cap">Step 01 · initial layout</p>
+            </div>
+            <div class="spread__text">
+              <h3>Three things to earn</h3>
+              <p>
+                Every corridor had to pay one of three rents: puzzle, combat, or atmosphere.
+                If a room didn't serve one of those, I cut it or folded it into the loop.
+              </p>
+              <ol class="project-contribs">
+                <li>
+                  <span><strong>Puzzle &amp; exploration</strong> for logical navigation and
+                    earned clue discovery.</span>
+                </li>
+                <li>
+                  <span><strong>Combat support</strong> from layouts that complement spell-craft
+                    mechanics.</span>
+                </li>
+                <li>
+                  <span><strong>Atmospheric tension</strong> built from environmental storytelling for
+                    Taoist exorcism themes.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-chapter">
+        <header class="project-chapter__head">
+          <span class="label">Chapter 02</span>
+          <h2>Design <em>Process</em></h2>
+        </header>
+        <div class="project-chapter__body">
+          <div class="spread">
+            <div class="spread__media">
+              <img
+                src="/assets/images/epitaph-screenshot4.png"
+                alt="Iterated layout"
+                loading="lazy"
+              />
+              <img
+                src="/assets/images/epitaph-screenshot5.png"
+                alt="Layout connections"
+                loading="lazy"
+              />
+              <p class="cap">Step 02 · iterated shape and connections</p>
+            </div>
+            <div class="spread__text">
+              <h3>Linear → circular</h3>
+              <p>
+                The first pass was <em>linear</em>. Players read it once, never came back.
+                The second pass broke the spine into a loop with short connections. Now
+                earlier rooms had a reason to be revisited, and clues could land on the
+                <em>second</em> pass instead of the first.
+              </p>
+            </div>
+          </div>
+
+          <div class="spread">
+            <div class="spread__media">
+              <img
+                src="/assets/images/epitaph-screenshot6.png"
+                alt="Final implementation"
+                loading="lazy"
+              />
+              <p class="cap">Step 03 · final implementation</p>
+            </div>
+            <div class="spread__text">
+              <h3>Zones, checkpoints, light</h3>
+              <p>
+                The final pass gave each arc of the loop a single purpose, whether puzzle,
+                combat, or exploration, and placed <em>checkpoints</em> between them.
+                Intuitive lighting guides the player through without a minimap.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-chapter">
+        <header class="project-chapter__head">
+          <span class="label">Chapter 03</span>
+          <h2><em>Playthrough</em></h2>
+        </header>
+        <div class="project-chapter__body">
+          <div class="spread">
+            <div class="spread__media">
+              <div class="v">
+                <iframe
+                  src="https://www.youtube.com/embed/ngIlkz6EvuU"
+                  allowfullscreen
+                  loading="lazy"
+                  title="Epitaph 1997 · playthrough"
+                ></iframe>
+              </div>
+              <p class="cap">Full playthrough of the dungeon</p>
+            </div>
+            <div class="spread__text">
+              <h3>End-to-end run</h3>
+              <p>
+                A recorded walkthrough of the circular layout in play: puzzle zones,
+                combat rooms, and the loops that tie them together.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-next">
+        <span class="label">Next · 13 / 16</span>
+        <a href="/projects/zhuang-zhou-ld.html" data-cursor="Next">Zhuang Zhou · Butterfly LD →</a>
+      </section>
+    </main>
+  </body>
+</html>
