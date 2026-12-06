@@ -28,8 +28,7 @@ export default defineConfig({
         zhuangZhou: resolve(__dirname, 'projects/zhuang-zhou-ld.html'),
         portal2: resolve(__dirname, 'projects/portal2-light-bridge-ld.html'),
         flashlightLd: resolve(__dirname, 'projects/flashlight-ld.html'),
-        myHeroAcademia: resolve(__dirname, 'projects/my-hero-academia.html'),
-        companionBots: resolve(__dirname, 'projects/companion-bots.html')
+        myHeroAcademia: resolve(__dirname, 'projects/my-hero-academia.html')
       }
     }
   },
