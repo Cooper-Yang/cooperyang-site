@@ -10,28 +10,22 @@
     <title>SYNCED: Off Planet · Cooper Yang</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
     <link rel="alternate icon" href="/assets/images/favicon.ico" />
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <script type="module" src="/src/js/app.js"></script>
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-
     <header class="top-bar">
-      <a href="/" class="brand brand--mark">C·<em>Y</em></a>
+      <a href="/" class="brand">Cooper Yang</a>
       <nav>
-        <a href="/about.html">About</a>
-        <a href="/">Work</a>
+        <a href="/" class="is-active">Work</a>
         <a href="/archive.html">Archive</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/Resume_CooperYang.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:yangcooper@me.com">Contact</a>
       </nav>
     </header>
@@ -86,36 +80,32 @@
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            SYNCED is a co-op looter shooter developed by NExT Studios where players fight
-            alongside tamed Nano companions. I joined the combat team for Season 1 and stayed
-            through the Season 2 content update.
+            SYNCED is a co-op looter shooter from NExT Studios where players fight alongside
+            tamed Nano companions. I was a combat designer on the feature team from Season 1
+            through the live updates, taking bosses from idea to ship.
           </p>
           <p>
-            My work concentrated on three pillars: bosses that close the main story beats, a
-            procedural <em>Rift</em> system that reshapes the endgame loop, and a VR Training
-            space that teaches the game without a single tooltip.
+            My Season 1 finale boss came with a <strong>20% rise in player retention</strong>
+            after the main campaign. In our player feedback survey, players picked it as the
+            most challenging yet most enjoyable fight in the game.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I owned</p>
           <ol class="project-contribs">
             <li>
-              <span
-                >Multiple <strong>boss fights</strong> for PvE, including the Season 1
-                final boss <em>Lambent Mind</em> and Season 2 additions.</span
-              >
+              <span><strong>6 boss encounters</strong> and multiple common enemies, including
+              the Season 1 finale boss <em>Lambent Mind</em>, plus enhanced versions for live
+              updates.</span>
             </li>
             <li>
-              <span
-                >Designed the <strong>Rift system</strong>, the core endgame feature in the
-                main PvE level.</span
-              >
+              <span>The <strong>Rift system</strong> for Season 1: 30 mini-game dungeons with
+              co-op objectives and dynamic loot, built in Unreal Blueprints. Co-inventor on 7
+              related patents.</span>
             </li>
             <li>
-              <span
-                ><strong>VR Training</strong> level: tutorial, loadout sandbox, and
-                leaderboard challenges in one.</span
-              >
+              <span>The <strong>VR Training</strong> level: tutorial, loadout sandbox and
+              leaderboard challenges in one room.</span>
             </li>
           </ol>
         </div>
@@ -142,15 +132,42 @@
             <div class="spread__text">
               <h3>Design approach</h3>
               <p>
-                Boss attacks are designed <em>around</em> the core combat system: firearms,
-                AI companions, and the nano leap. Bosses close distances and
-                switch targets fast, forcing strategic movement and positioning over
-                hold-the-trigger play.
+                Every fight is built around the player skill it tests. Bosses close distance
+                and switch targets fast, so the squad has to move and position instead of
+                holding the trigger.
               </p>
-              <p>
-                Vulnerable parts create puzzles inside the fight; they reward precision and
-                timing, and punish players who try to brute-force the health bar.
-              </p>
+              <details class="more" data-label="synced-approach">
+                <summary>How I built and tuned the fights</summary>
+                <div class="more__body">
+                  <p>Each boss tests one of three things:</p>
+                  <ul>
+                    <li><strong>Team sequencing and focus fire:</strong> who takes what, and in which order.</li>
+                    <li><strong>Movement through the arena:</strong> using the space, the nano leap and cover.</li>
+                    <li><strong>Clearly signaled damage checks:</strong> the team knows a big hit is coming and has to answer it.</li>
+                  </ul>
+                  <p>
+                    Attacks are designed around the core combat kit: firearms, AI companions and
+                    the nano leap. Vulnerable parts turn the fight into a puzzle that rewards
+                    precision and timing instead of brute-forcing the health bar.
+                  </p>
+                  <p>
+                    I split every attack into anticipation, attack and recovery. There is no
+                    formula, only a minimum frame count for each phase; the timing has to fit
+                    the boss's identity and the flavor of the move. How attacks are sequenced,
+                    and how much pressure a player can take, came partly from design and mostly
+                    from playtests.
+                  </p>
+                  <p>
+                    <strong>Example: the gravity pull.</strong> One boss pulls players in, then
+                    deals heavy damage to anyone close. We started with realistic physics.
+                    Playtests showed far players were barely affected while near players could
+                    hardly escape, and tuning the force only fixed one side or the other. I
+                    switched to a near-linear pull that depends little on distance, and split
+                    it over time: strong at the start and middle, weaker at the end, so a
+                    player who escapes feels they made it out at the last second.
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -217,10 +234,19 @@
             <div class="spread__text">
               <h3>Additional bosses</h3>
               <p>
-                Other PvE bosses I contributed across Season 1 &amp; 2. Each is built on the
-                same <em>puzzle-inside-the-fight</em> principle: vulnerable states, telegraphed
-                windows, and cooperative interruption.
+                Other bosses I designed across Season 1 and the live updates, built on the
+                same puzzle-inside-the-fight idea.
               </p>
+              <details class="more" data-label="synced-enhanced">
+                <summary>Enhanced bosses for live updates</summary>
+                <div class="more__body">
+                  <p>
+                    For live updates I designed enhanced versions of existing bosses for top
+                    players. The goal was to teach new ways to fight, with new attacks and
+                    vulnerable states, rather than only raising health and damage.
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -257,14 +283,21 @@
             <div class="spread__text">
               <h3>Launched · Sept 8, 2023</h3>
               <p>
-                Rifts are controlled, sub-level challenges layered into the open-world Dead
-                Sector. Each Rift introduces randomized mechanics and drops narrative
-                fragments that uncover the origins of Nano creatures.
+                Rifts are short, controlled challenges inside the open-world Dead Sector:
+                30 mini-game dungeons with co-op objectives and dynamic loot, which I built in
+                Unreal Blueprints.
               </p>
-              <p>
-                Placement and completion order are randomized, so every player assembles the
-                story in a <em>different sequence</em>.
-              </p>
+              <details class="more" data-label="synced-rift">
+                <summary>How Rifts tell the story</summary>
+                <div class="more__body">
+                  <p>
+                    Each Rift adds randomized mechanics and drops narrative fragments that
+                    uncover the origins of the Nano creatures. Placement and completion order
+                    are randomized, so every player assembles the story in a different
+                    sequence. I am a co-inventor on 7 patents related to this work.
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
 

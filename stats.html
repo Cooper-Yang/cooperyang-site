@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Visits · Cooper Yang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap"
+    />
+    <style>
+      :root { --ink:#000; --soft:#6b6b6b; --line:#000; --hair:#d9d9d9; --bg:#fff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 'Libre Franklin', system-ui, sans-serif; }
+      header { display:flex; justify-content:space-between; align-items:baseline; padding: 20px 32px; border-bottom: 1px solid var(--line); }
+      header a { color: inherit; text-decoration: none; font-weight: 700; }
+      main { padding: 32px; max-width: 1280px; }
+      h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; margin: 0 0 8px; }
+      .sub { color: var(--soft); margin: 0 0 32px; }
+      table { width: 100%; border-collapse: collapse; }
+      th { text-align: left; font-weight: 500; color: var(--soft); font-size: 13px; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+      td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+      td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+      tr.row { cursor: pointer; }
+      tr.row:hover td { background: #f5f5f5; }
+      .code { font-weight: 700; font-variant-numeric: tabular-nums; }
+      .muted { color: var(--soft); }
+      .hot { font-weight: 700; }
+      input, button { font: inherit; }
+      input[type=text], input[type=password] { border: 1px solid var(--ink); padding: 8px 10px; min-width: 260px; }
+      button { border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 8px 14px; cursor: pointer; }
+      button.ghost { background: #fff; color: var(--ink); }
+      .bar { display:flex; gap:12px; align-items:center; flex-wrap: wrap; margin: 0 0 28px; }
+      .detail td { background: #fafafa; }
+      .visit { padding: 6px 0; border-top: 1px solid var(--hair); }
+      .visit:first-child { border-top: 0; }
+      .path { display:inline-block; margin-right: 8px; }
+      h2 { font-size: 1.4rem; font-weight: 800; margin: 48px 0 12px; }
+      .new-link { font-weight: 700; user-select: all; }
+      #err { color: #b00020; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">Cooper Yang</a>
+      <span class="muted">Private · not linked from the site</span>
+    </header>
+    <main>
+      <h1>Portfolio visits</h1>
+      <p class="sub">One row per tracked application link (cooperyang.com/p/NNNN). Times are your local time.</p>
+
+      <div id="login" class="bar" hidden>
+        <input id="key" type="password" placeholder="Stats key" autocomplete="current-password" />
+        <button id="go">Open</button>
+        <span id="err"></span>
+      </div>
+
+      <div id="app" hidden>
+        <div class="bar">
+          <input id="newLabel" type="text" placeholder="New link for… e.g. EA · Gameplay Bots" />
+          <button id="mk">Make link</button>
+          <span id="made"></span>
+          <button class="ghost" id="refresh">Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Link</th><th>Application</th><th class="n">Visits</th><th class="n">Pages</th>
+              <th class="n">Time</th><th class="n">Resume</th><th>Last visit</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <h2>Latest visits</h2>
+        <table>
+          <thead><tr><th>When</th><th>Link</th><th>Pages, in order</th><th class="n">Time</th><th>From</th></tr></thead>
+          <tbody id="recent"></tbody>
+        </table>
+        <p class="muted" id="foot"></p>
+      </div>
+    </main>
+    <script>
+      // Your own browser never counts as a visitor once you've opened this page.
+      try { localStorage.setItem('cy_owner', '1'); } catch (e) {}
+
+      const $ = (id) => document.getElementById(id);
+      let KEY = '';
+      try { KEY = localStorage.getItem('cy_stats_key') || ''; } catch (e) {}
+      let data = null;
+      const open = new Set();
+
+      const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const dur = (ms) => {
+        if (!ms) return '—';
+        const s = Math.round(ms / 1000);
+        return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`;
+      };
+      const when = (t) => {
+        if (!t) return '<span class="muted">not opened yet</span>';
+        const d = new Date(t);
+        const ago = (Date.now() - t) / 3600000;
+        const rel = ago < 1 ? `${Math.max(1, Math.round(ago * 60))} min ago` : ago < 48 ? `${Math.round(ago)} h ago` : `${Math.round(ago / 24)} days ago`;
+        return `${d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} <span class="muted">· ${rel}</span>`;
+      };
+      const where = (v) => [v.rg, v.co].filter(Boolean).join(', ') + (v.ref ? ` · via ${v.ref}` : '');
+
+      async function api(method = 'GET', body) {
+        const r = await fetch('/api/stats', {
+          method,
+          headers: { 'x-stats-key': KEY, 'Content-Type': 'application/json' },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        if (r.status === 401) throw new Error('That key did not work.');
+        if (r.status === 503) throw new Error('Storage is not connected yet (Vercel → Storage).');
+        if (!r.ok) throw new Error(`Error ${r.status}`);
+        return r.json();
+      }
+
+      function render() {
+        const rows = [];
+        for (const g of data.codes) {
+          const top = Object.entries(g.pages).sort((a, b) => b[1] - a[1]).map(([p, n]) => `${esc(p)}${n > 1 ? ` ×${n}` : ''}`).join(' · ');
+          rows.push(`<tr class="row" data-code="${esc(g.code)}">
+            <td class="code">${g.code ? '/p/' + esc(g.code) : '—'}</td>
+            <td>${esc(g.label) || '<span class="muted">unnamed</span>'}</td>
+            <td class="n ${g.visits ? 'hot' : ''}">${g.visits}</td>
+            <td class="n">${g.pageViews}</td>
+            <td class="n">${dur(g.ms)}</td>
+            <td class="n ${g.resume ? 'hot' : ''}">${g.resume || '—'}</td>
+            <td>${when(g.last)}</td></tr>`);
+          if (open.has(g.code)) {
+            const vs = data.recent.filter((v) => (v.code || '') === g.code);
+            rows.push(`<tr class="detail"><td></td><td colspan="6">
+              <div class="muted">Pages: ${top || '—'}</div>
+              ${vs.map((v) => `<div class="visit">${when(v.last)} — ${v.pages.map((p) => `<span class="path">${esc(p)}</span>`).join('→ ')} <span class="muted">${[v.ms ? dur(v.ms) : '', where(v), v.resume ? 'opened resume' : '', v.expands ? `opened ${v.expands} “read more”` : ''].filter(Boolean).map(esc).join(' · ')}</span></div>`).join('') || '<span class="muted">No visits yet.</span>'}
+              ${g.code ? `<div style="margin-top:10px"><button class="ghost" data-rename="${esc(g.code)}">Rename</button></div>` : ''}
+            </td></tr>`);
+          }
+        }
+        $('rows').innerHTML = rows.join('') || '<tr><td colspan="7" class="muted">No visits yet.</td></tr>';
+        $('recent').innerHTML = data.recent.slice(0, 40).map((v) => `<tr>
+          <td>${when(v.last)}</td><td class="code">${v.code ? '/p/' + esc(v.code) : '—'}</td>
+          <td>${v.pages.map(esc).join(' → ')}${v.resume ? ' <b>· resume</b>' : ''}</td>
+          <td class="n">${dur(v.ms)}</td><td class="muted">${esc(where(v))}</td></tr>`).join('');
+        $('foot').textContent = `${data.totalEvents} events stored. Your own visits from this browser are not counted.`;
+      }
+
+      async function load() {
+        try {
+          data = await api();
+          try { localStorage.setItem('cy_stats_key', KEY); } catch (e) {}
+          $('login').hidden = true;
+          $('app').hidden = false;
+          render();
+        } catch (e) {
+          $('app').hidden = true;
+          $('login').hidden = false;
+          $('err').textContent = KEY ? e.message : '';
+        }
+      }
+
+      $('go').onclick = () => { KEY = $('key').value.trim(); load(); };
+      $('key').onkeydown = (e) => { if (e.key === 'Enter') $('go').click(); };
+      $('refresh').onclick = load;
+      $('rows').onclick = async (e) => {
+        const rn = e.target.closest('[data-rename]');
+        if (rn) {
+          const code = rn.dataset.rename;
+          const cur = (data.codes.find((g) => g.code === code) || {}).label || '';
+          const label = prompt(`Name for /p/${code}`, cur);
+          if (label !== null) { await api('POST', { code, label }); load(); }
+          return;
+        }
+        const tr = e.target.closest('tr.row');
+        if (!tr) return;
+        const c = tr.dataset.code;
+        open.has(c) ? open.delete(c) : open.add(c);
+        render();
+      };
+      $('mk').onclick = async () => {
+        const label = $('newLabel').value.trim();
+        if (!label) return;
+        const used = new Set(data.codes.map((g) => g.code));
+        let code;
+        do { code = String(Math.floor(1000 + Math.random() * 9000)); } while (used.has(code));
+        await api('POST', { code, label });
+        $('newLabel').value = '';
+        $('made').innerHTML = `Link: <span class="new-link">https://cooperyang.com/p/${code}</span>`;
+        load();
+      };
+      load();
+    </script>
+  </body>
+</html>

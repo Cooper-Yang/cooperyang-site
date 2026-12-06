@@ -2,5 +2,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/p/:code(\\d{4})", "destination": "/index.html" }],
+  "headers": [
+    { "source": "/p/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/stats", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
 }

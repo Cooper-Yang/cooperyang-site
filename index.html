@@ -11,172 +11,86 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
     <link rel="alternate icon" href="/assets/images/favicon.ico" />
 
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
     <script type="module" src="/src/js/app.js"></script>
   </head>
   <body class="home">
-    <div class="grain" aria-hidden="true"></div>
-
     <header class="top-bar">
-      <a href="/" class="brand">Cooper Yang &mdash; '26</a>
+      <a href="/" class="brand">Cooper Yang</a>
       <nav>
-        <a href="/about.html">About</a>
         <a href="/" class="is-active">Work</a>
         <a href="/archive.html">Archive</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/Resume_CooperYang.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:yangcooper@me.com">Contact</a>
       </nav>
     </header>
 
-    <section class="marquee-top" aria-label="Practice areas">
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <span>Combat Design</span><span class="dot">&diams;</span>
-          <span>Level Design</span><span class="dot">&diams;</span>
-          <span>Boss Fights</span><span class="dot">&diams;</span>
-          <span>Unreal Engine</span><span class="dot">&diams;</span>
-          <span>USC Games</span><span class="dot">&diams;</span>
-          <span>NExT Studios</span><span class="dot">&diams;</span>
-          <span>Combat Design</span><span class="dot">&diams;</span>
-          <span>Level Design</span><span class="dot">&diams;</span>
-          <span>Boss Fights</span><span class="dot">&diams;</span>
-          <span>Unreal Engine</span><span class="dot">&diams;</span>
-          <span>USC Games</span><span class="dot">&diams;</span>
-          <span>NExT Studios</span><span class="dot">&diams;</span>
-        </div>
-      </div>
-    </section>
 
-    <main class="home-stage">
-      <!-- Compact intro -->
-      <section class="home-intro">
-        <div class="home-intro__meta">
-          <span>Portfolio &mdash; 25 / 26</span>
-          <span>Technical &amp; Combat Designer</span>
-          <span>Austin, TX</span>
+    <main class="mm-home">
+      <section class="mm-intro">
+        <h1>Cooper Yang</h1>
+        <p class="mm-intro__role">Technical Designer</p>
+        <p class="mm-intro__line">
+          Technical designer at Masterworks Studios; previously combat designer at NExT
+          Studios (Tencent). Combat, bosses, enemy AI and the systems behind them. Austin, TX.
+        </p>
+        <div class="mm-intro__links">
+          <a class="mm-link" href="mailto:yangcooper@me.com">Available for work &#8599;</a>
+          <a class="mm-link" href="/assets/Resume_CooperYang.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <a class="mm-link" href="https://www.linkedin.com/in/cooper-yang/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-        <div class="home-intro__body">
-          <h1 class="home-intro__name">
-            Cooper <em>Yang</em>
-          </h1>
-          <p class="home-intro__tagline">
-            Building tactile, feel-first combat systems, bosses, and spaces. Technical designer at
-            Masterworks Studios; previously combat designer at NExT Studios (Tencent).
-          </p>
-          <a class="home-intro__cta" href="mailto:yangcooper@me.com" data-cursor="Write">
-            Available for work &#8599;
+      </section>
+
+      <section aria-label="Selected work">
+        <div class="mm-section-head"><span>Selected work</span><span class="mm-muted">6</span></div>
+        <div class="mm-grid">
+          <a class="mm-card mm-card--feature" href="/projects/masterworks-of-horror.html">
+            <div class="mm-card__img"><img src="/assets/images/moh-thumb.gif" alt="" loading="lazy" /></div>
+            <h3 class="mm-card__title">Masterworks of Horror</h3>
+            <p class="mm-card__meta">Technical Design · Enemy AI · Netcode <span>· 2025–</span></p>
+          </a>
+          <a class="mm-card mm-card--feature" href="/projects/synced.html">
+            <div class="mm-card__img"><img src="/assets/images/synced-thumb.gif" alt="" loading="lazy" /></div>
+            <h3 class="mm-card__title">SYNCED: Off Planet</h3>
+            <p class="mm-card__meta">Combat · Boss Design · NExT Studios (Tencent) <span>· 2022–24</span></p>
+          </a>
+          <a class="mm-card" href="/projects/vect0r.html">
+            <div class="mm-card__img"><img src="/assets/images/vect0r-thumb.gif" alt="" loading="lazy" /></div>
+            <h3 class="mm-card__title">VECT0R</h3>
+            <p class="mm-card__meta">Game Design · Movement <span>· 2025</span></p>
+          </a>
+          <a class="mm-card" href="/projects/epitaph-1997.html">
+            <div class="mm-card__img"><img src="/assets/images/epitaph-thumb.gif" alt="" loading="lazy" /></div>
+            <h3 class="mm-card__title">Epitaph 1997</h3>
+            <p class="mm-card__meta">Game Design · Producer <span>· 2021–22</span></p>
+          </a>
+          <a class="mm-card" href="/projects/flashlight.html">
+            <div class="mm-card__img"><img src="/assets/images/flashlight-thumb.gif" alt="" loading="lazy" /></div>
+            <h3 class="mm-card__title">Flashlight</h3>
+            <p class="mm-card__meta">Game Design <span>· 2019</span></p>
+          </a>
+          <a class="mm-card" href="/projects/vamp.html">
+            <div class="mm-card__img"><img src="/assets/images/vamp-thumb.gif" alt="" loading="lazy" /></div>
+            <h3 class="mm-card__title">Vamp</h3>
+            <p class="mm-card__meta">Game Design · Hardware <span>· 2024</span></p>
           </a>
         </div>
       </section>
 
-      <!-- Bento grid of 5 works + archive -->
-      <section class="bento" aria-label="Selected work">
-        <a
-          class="tile tile--feature tile--moh"
-          href="/projects/masterworks-of-horror.html"
-          data-cursor="View"
-        >
-          <div class="tile__media">
-            <img src="/assets/images/moh-thumb.gif" alt="" loading="lazy" />
-          </div>
-          <div class="tile__overlay">
-            <span class="tile__num">01</span>
-            <div class="tile__foot">
-              <h3 class="tile__title">Masterworks of <em>Horror</em></h3>
-              <span class="tile__meta">Technical Design &middot; Enemy AI &middot; Netcode &mdash; 2025</span>
-            </div>
-          </div>
-        </a>
-
-        <a
-          class="tile tile--feature tile--synced"
-          href="/projects/synced.html"
-          data-cursor="View"
-        >
-          <div class="tile__media">
-            <img src="/assets/images/synced-thumb.gif" alt="" loading="lazy" />
-          </div>
-          <div class="tile__overlay">
-            <span class="tile__num">02</span>
-            <div class="tile__foot">
-              <h3 class="tile__title">SYNCED: <em>Off Planet</em></h3>
-              <span class="tile__meta">Combat &middot; Boss Design &mdash; 2022&ndash;24</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tile" href="/projects/vect0r.html" data-cursor="View">
-          <div class="tile__media">
-            <img src="/assets/images/vect0r-thumb.gif" alt="" loading="lazy" />
-          </div>
-          <div class="tile__overlay">
-            <span class="tile__num">03</span>
-            <div class="tile__foot">
-              <h3 class="tile__title">VECT0R</h3>
-              <span class="tile__meta">Game Design &middot; Movement &mdash; 2025</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tile" href="/projects/epitaph-1997.html" data-cursor="View">
-          <div class="tile__media">
-            <img src="/assets/images/epitaph-thumb.gif" alt="" loading="lazy" />
-          </div>
-          <div class="tile__overlay">
-            <span class="tile__num">04</span>
-            <div class="tile__foot">
-              <h3 class="tile__title">Epitaph <em>1997</em></h3>
-              <span class="tile__meta">Game Design &middot; Producer &mdash; 2021&ndash;22</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tile" href="/projects/flashlight.html" data-cursor="View">
-          <div class="tile__media">
-            <img src="/assets/images/flashlight-thumb.gif" alt="" loading="lazy" />
-          </div>
-          <div class="tile__overlay">
-            <span class="tile__num">05</span>
-            <div class="tile__foot">
-              <h3 class="tile__title">Flashlight</h3>
-              <span class="tile__meta">Game Design &mdash; 2019</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tile" href="/projects/vamp.html" data-cursor="View">
-          <div class="tile__media">
-            <img src="/assets/images/vamp-thumb.gif" alt="" loading="lazy" />
-          </div>
-          <div class="tile__overlay">
-            <span class="tile__num">06</span>
-            <div class="tile__foot">
-              <h3 class="tile__title"><em>Vamp</em></h3>
-              <span class="tile__meta">Game Design &middot; Hardware &mdash; 2024</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tile tile--archive" href="/archive.html" data-cursor="Archive">
-          <div class="tile__overlay tile__overlay--solid">
-            <span class="tile__num">&mdash;</span>
-            <div class="tile__foot">
-              <h3 class="tile__title">See the <em>rest</em> &#8599;</h3>
-              <span class="tile__meta">Archive &middot; 10 pieces</span>
-            </div>
-          </div>
-        </a>
+      <section class="mm-more">
+        <a href="/archive.html">Archive <small>10 more projects &rarr;</small></a>
       </section>
     </main>
+    <footer class="mm-footer">
+      <span>Cooper Yang · Technical Designer · Austin, TX</span>
+      <span><a href="mailto:yangcooper@me.com">yangcooper@me.com</a></span>
+    </footer>
   </body>
 </html>

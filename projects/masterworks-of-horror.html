@@ -5,33 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Masterworks of Horror: The Prologue — technical design and network/gameplay engineering case study by Cooper Yang. A real-time, server-authoritative PvP card game in Unity, and the AI-agent production pipeline behind it."
+      content="Masterworks of Horror: The Prologue — technical design case study by Cooper Yang: the PvE opponent bot, server-authoritative netcode, client prediction and the game economy of a real-time PvP card game in Unity."
     />
     <title>Masterworks of Horror · Cooper Yang</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
     <link rel="alternate icon" href="/assets/images/favicon.ico" />
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <script type="module" src="/src/js/app.js"></script>
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-
     <header class="top-bar">
-      <a href="/" class="brand brand--mark">C·<em>Y</em></a>
+      <a href="/" class="brand">Cooper Yang</a>
       <nav>
-        <a href="/about.html">About</a>
-        <a href="/">Work</a>
+        <a href="/" class="is-active">Work</a>
         <a href="/archive.html">Archive</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/Resume_CooperYang.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:yangcooper@me.com">Contact</a>
       </nav>
     </header>
@@ -46,7 +40,7 @@
         <dl class="project-head__meta">
           <div>
             <dt>Role</dt>
-            <dd>Technical Designer · Network <em>/ Gameplay Engineering</em></dd>
+            <dd>Technical Designer</dd>
           </div>
           <div>
             <dt>Context</dt>
@@ -86,240 +80,154 @@
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            Masterworks of Horror is a <em>real-time PvP card battler</em> set in the
-            public-domain horror canon of Lovecraft, Poe, and others. It runs
+            Masterworks of Horror is a real-time 1v1 PvP card battler set in the
+            public-domain horror canon of Lovecraft, Poe and others. It runs
             server-authoritative on dedicated servers, so a competitive match is decided by
             the server, never the client.
           </p>
           <p>
-            I joined as <strong>technical producer</strong> and engineer. I own the online
-            layer and the build and release pipeline, and I built the studio's tooling for
-            running a team of human engineers alongside AI coding agents.
+            I am the technical designer and the top code contributor. I designed the PvE
+            opponent, built the netcode that keeps a real-time match fair, and owned the
+            economy and the build pipeline.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I owned</p>
           <ol class="project-contribs">
-            <li>
-              <span
-                >Production tooling for the <em>AI-agent era</em>: an autonomous coding agent
-                and the team's board.</span
-              >
-            </li>
-            <li>
-              <span
-                >Server-authoritative <em>netcode</em>, and the live server migration to
-                <em>Microsoft Azure PlayFab</em>.</span
-              >
-            </li>
-            <li>
-              <span
-                >Client-side <em>prediction</em> so a server-authoritative game still feels
-                instant.</span
-              >
-            </li>
-            <li>
-              <span
-                >The multi-platform <em>build and deploy</em> pipeline across five
-                targets.</span
-              >
-            </li>
+            <li><span>The <strong>PvE opponent bot</strong>: a scoring system that plays without cheating, with adjustable difficulty.</span></li>
+            <li><span><strong>Server-authoritative netcode</strong> with client-side prediction, at a 50&nbsp;Hz server tick.</span></li>
+            <li><span>The <strong>meta progression, shop, card packs</strong> and in-game economy.</span></li>
+            <li><span>The <strong>build and release pipeline</strong> for iOS, Android, PC and Mac, and the move to Azure PlayFab.</span></li>
           </ol>
         </div>
       </section>
 
-      <!-- Effort band: contribution heat graph -->
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">The effort</span>
-          <h2>A year, in <em>commits</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="moh-heat">
-            <div class="moh-heat__graph">
-              <img
-                src="/assets/images/moh-heatmap.svg"
-                alt="Calendar heatmap of Cooper Yang's Masterworks of Horror commits, June 2025 to May 2026, ramping to a dense crunch through February to April 2026"
-                loading="lazy"
-              />
-            </div>
-            <div class="moh-stats">
-              <div class="moh-stat">
-                <p class="n"><em>1,392</em></p>
-                <p class="l">authored commits (+575 merges)</p>
-              </div>
-              <div class="moh-stat">
-                <p class="n"><em>~40%</em></p>
-                <p class="l">of the whole project · #1 of 25+</p>
-              </div>
-              <div class="moh-stat">
-                <p class="n"><em>55%</em></p>
-                <p class="l">of all days active · 189 / 342</p>
-              </div>
-              <div class="moh-stat">
-                <p class="n"><em>14</em></p>
-                <p class="l">day streak · peak 47 in one day</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== Chapter 01 — Producing humans + AI agents (centerpiece) ===== -->
+      <!-- ===== Chapter 01 — The bot ===== -->
       <section class="project-chapter">
         <header class="project-chapter__head">
           <span class="label">Chapter 01</span>
-          <h2>Producing humans <em>and</em> agents</h2>
+          <h2>The <em>opponent</em> bot</h2>
         </header>
         <div class="project-chapter__body">
-          <p class="type-pullquote" style="max-width: 30ch">
-            I treated every AI failure mode as a producer problem, not a model problem.
-          </p>
-          <p class="moh-lead" style="margin-top: 1.5rem">
-            As AI coding agents arrived, the new friction was not the code they wrote. It
-            was the seams: where an agent hands off to a human and the handoff breaks. As
-            technical producer I built the tooling that closes those seams. It runs entirely
-            on a Mac mini behind a tunnel, with a local database and zero cloud cost.
-          </p>
+          <div class="spread">
+            <figure class="spread__media moh-figure">
+              <svg viewBox="0 0 440 310" role="img" aria-label="Diagram of the bot's decision loop: a game event triggers it to score every legal play (generic value by card type plus a hand-tuned branch for about forty named cards), it plays the highest score, and difficulty sets how fast it acts">
+                <defs>
+                  <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
+                  </marker>
+                </defs>
+                <g font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">
+                  <rect x="100" y="10" width="240" height="46" fill="#ffffff" stroke="#000000" />
+                  <text x="220" y="32" font-size="12.5" fill="#000000">Game event</text>
+                  <text x="220" y="46" font-size="8.5" fill="#6b6b6b">card moved · combat · inspiration</text>
 
-          <h3 style="margin-top: 2rem">The pipeline I built and proved on the real game</h3>
-          <div class="moh-pipe" aria-label="The coding-agent pipeline, from idea to merge">
-            <div class="moh-pipe__step" data-actor="human">
-              <p class="moh-pipe__n">01 · human</p>
-              <p class="moh-pipe__t">Idea</p>
-              <p class="moh-pipe__s">Raw text. No AI runs.</p>
-            </div>
-            <div class="moh-pipe__step" data-actor="human">
-              <p class="moh-pipe__n">02 · human</p>
-              <p class="moh-pipe__t">Diagnose</p>
-              <p class="moh-pipe__s">Opt-in Opus enrich, then queue.</p>
-            </div>
-            <div class="moh-pipe__step" data-actor="agent">
-              <p class="moh-pipe__n">03 · agent</p>
-              <p class="moh-pipe__t">Implement</p>
-              <p class="moh-pipe__s">Isolated branch, commit per step.</p>
-            </div>
-            <div class="moh-pipe__step" data-actor="agent">
-              <p class="moh-pipe__n">04 · agent</p>
-              <p class="moh-pipe__t">Review + fix</p>
-              <p class="moh-pipe__s">Second Opus pass, one auto-fix.</p>
-            </div>
-            <div class="moh-pipe__step" data-actor="loop">
-              <p class="moh-pipe__n">05 · stuck?</p>
-              <p class="moh-pipe__t">One question</p>
-              <p class="moh-pipe__s">Asks, then re-enters the queue.</p>
-            </div>
-            <div class="moh-pipe__step" data-actor="human">
-              <p class="moh-pipe__n">06 · human</p>
-              <p class="moh-pipe__t">Clean PR</p>
-              <p class="moh-pipe__s">First human contact is a reviewed PR.</p>
+                  <line x1="220" y1="56" x2="220" y2="80" stroke="#000000" marker-end="url(#ahb)" />
+
+                  <rect x="40" y="84" width="360" height="62" fill="#f2f2f2" stroke="#000000" stroke-width="2" />
+                  <text x="220" y="106" font-size="12.5" fill="#000000">Score every legal play</text>
+                  <text x="220" y="122" font-size="8.5" fill="#000000">generic value, by card type</text>
+                  <text x="220" y="135" font-size="8.5" fill="#000000">+ a hand-tuned branch for ~40 cards</text>
+
+                  <line x1="220" y1="146" x2="220" y2="170" stroke="#000000" marker-end="url(#ahb)" />
+
+                  <rect x="100" y="174" width="240" height="44" fill="#f2f2f2" stroke="#000000" stroke-width="2" />
+                  <text x="220" y="201" font-size="12.5" fill="#000000">Play the highest score</text>
+
+                  <line x1="220" y1="218" x2="220" y2="242" stroke="#000000" marker-end="url(#ahb)" />
+
+                  <rect x="60" y="246" width="320" height="54" fill="#ffffff" stroke="#000000" />
+                  <text x="220" y="268" font-size="11.5" fill="#000000">Difficulty sets how fast it acts</text>
+                  <text x="220" y="285" font-size="8.5" fill="#6b6b6b">Easy 10s · Hard 4s · Extreme 2s</text>
+                </g>
+              </svg>
+              <figcaption>The bot · score every play, take the best</figcaption>
+            </figure>
+            
+            <div class="spread__text">
+              <h3>How the bot decides</h3>
+              <p>
+                I designed the PvE opponent as a scoring system, not a search. On every game
+                event it scores each legal play and takes the best one. It weighs the
+                player's threat, its own combos and an educated guess at the player's
+                strategy, and it never reads hidden information.
+              </p>
+              <details class="more" data-label="moh-bot">
+                <summary>Difficulty, and what "no cheating" means</summary>
+                <div class="more__body">
+                  <p>
+                    The bot sees only what a human opponent would see: the board, its own hand
+                    and what has been played. Its guess at your strategy comes from your
+                    plays so far, not from your hand.
+                  </p>
+                  <p>
+                    Difficulty is adjustable. The settings change how quickly the bot acts in
+                    the real-time match (about 10 seconds on Easy, 4 on Hard, 2 on Extreme).
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
-          <div class="moh-legend">
-            <span><i style="background: #c98a2a"></i> Human</span>
-            <span><i style="background: #4d84c4"></i> Agent</span>
-            <span><i style="background: #b0473d"></i> Question loop</span>
-          </div>
 
-          <div class="spread spread--full" style="margin-top: 2rem">
+          <div class="spread">
             <div class="spread__media">
-              <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: center">
-                <img src="/assets/images/moh-taskpanel.jpg" alt="The task intake list" loading="lazy" style="max-height: 460px; max-width: 100%; border: 1px solid var(--color-line)" />
-                <img src="/assets/images/moh-taskdetail.jpg" alt="A task opened and diagnosed" loading="lazy" style="max-height: 460px; max-width: 100%; border: 1px solid var(--color-line)" />
+              <div class="code-block">
+                <div class="code-block-header">
+                  <div class="dots"><span></span><span></span><span></span></div>
+                  <span class="filename">BotBehaviorProfile.cs · the bug I traced</span>
+                </div>
+                <div class="code-block-body">
+                  <table><tr><td class="line-num">1</td><td class="line-code"><span class="cmt">// The "frozen bot": at a full hand, drawing</span></td></tr>
+<tr><td class="line-num">2</td><td class="line-code"><span class="cmt">// should be worthless. A one-character typo</span></td></tr>
+<tr><td class="line-num">3</td><td class="line-code"><span class="cmt">// made it the bot's favorite move.</span></td></tr>
+<tr><td class="line-num">4</td><td class="line-code"></td></tr>
+<tr><td class="line-num">5</td><td class="line-code"><span class="kw">float</span> <span class="fn">DrawScore</span>(<span class="typ">BoardState</span> board)</td></tr>
+<tr><td class="line-num">6</td><td class="line-code">{</td></tr>
+<tr><td class="line-num">7</td><td class="line-code">    <span class="kw">float</span> value = <span class="num">0f</span>;</td></tr>
+<tr><td class="line-num">8</td><td class="line-code">    <span class="kw">if</span> (board.HandSize &gt;= board.HandCap)</td></tr>
+<tr><td class="line-num">9</td><td class="line-code">        value -= <span class="num">-5000</span>;   <span class="cmt">// BUG: -= -5000 ADDS 5000.</span></td></tr>
+<tr><td class="line-num">10</td><td class="line-code">    <span class="kw">return</span> value;         <span class="cmt">// Bot draws to lock-up, then freezes.</span></td></tr>
+<tr><td class="line-num">11</td><td class="line-code">}</td></tr>
+<tr><td class="line-num">12</td><td class="line-code"></td></tr>
+<tr><td class="line-num">13</td><td class="line-code"><span class="cmt">// FIX: value -= 5000;  and read board.Hand.Count</span></td></tr>
+<tr><td class="line-num">14</td><td class="line-code"><span class="cmt">// live, not a HandSize cache draw never refreshed.</span></td></tr>
+                  </table>
+                </div>
+                <div class="code-block-footer">
+                  <span>The one-character fix</span>
+                  <span>C#</span>
+                </div>
               </div>
-              <p class="cap" style="text-align: center; margin-top: 0.6rem">The intake · capture a task, diagnose it, then queue it to the agent</p>
+            </div>
+            <div class="spread__text">
+              <h3>Hunting a frozen bot</h3>
+              <p>
+                A real-time match finds every edge case. My favorite: one typo,
+                <code>value -= -5000</code>, made the bot love drawing when its hand was
+                already full, so it drew past its cap and then refused to play.
+              </p>
+              <details class="more" data-label="moh-frozen">
+                <summary>The fix, and the tool that found it</summary>
+                <div class="more__body">
+                  <p>
+                    The fix was one sign and a live hand count instead of a cache that drawing
+                    never refreshed. I also untangled a stack overflow in its graveyard scoring
+                    and a stale cache that stalled its turn.
+                  </p>
+                  <p>
+                    To see these bugs at all, I built an in-game spectator and free-camera
+                    tool that is invisible in shipped builds. One feature mirrors your board
+                    to show exactly what your opponent sees, so we could debug a real-time
+                    duel from both sides at once.
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
-
-          <h3 style="margin-top: 2.25rem">Five seams, five fixes</h3>
-          <div class="moh-friction">
-            <div class="moh-fric">
-              <div class="moh-fric__p">
-                <span class="k">Friction</span>
-                <p>Agents fail silently and dump noise on the human.</p>
-              </div>
-              <div class="moh-fric__f">
-                <span class="k">Mechanism</span>
-                <p>
-                  The agent writes one focused question and re-opens the loop. In its own words:
-                  <em>turn attention from a dead end into a conversation.</em>
-                </p>
-              </div>
-            </div>
-            <div class="moh-fric">
-              <div class="moh-fric__p">
-                <span class="k">Friction</span>
-                <p>Parallel agents collide on the git index and ref locks.</p>
-              </div>
-              <div class="moh-fric__f">
-                <span class="k">Mechanism</span>
-                <p>A worktree per task plus a serialized git mutex, born from a real three-worker collision.</p>
-              </div>
-            </div>
-            <div class="moh-fric">
-              <div class="moh-fric__p">
-                <span class="k">Friction</span>
-                <p>An autonomous agent can burn unbounded tokens.</p>
-              </div>
-              <div class="moh-fric__f">
-                <span class="k">Mechanism</span>
-                <p>A hard ceiling of two to four Opus calls per task: one work, one review, an optional fix and re-review.</p>
-              </div>
-            </div>
-            <div class="moh-fric">
-              <div class="moh-fric__p">
-                <span class="k">Friction</span>
-                <p>An AI call on every captured idea taxes capture itself.</p>
-              </div>
-              <div class="moh-fric__f">
-                <span class="k">Mechanism</span>
-                <p>Raw text saves with zero AI. Enrichment is a separate, opt-in click.</p>
-              </div>
-            </div>
-            <div class="moh-fric">
-              <div class="moh-fric__p">
-                <span class="k">Friction</span>
-                <p>Reviewing AI-generated code is the biggest human cost.</p>
-              </div>
-              <div class="moh-fric__f">
-                <span class="k">Mechanism</span>
-                <p>The agent runs its own review and one auto-fix before a human ever opens the PR.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="moh-stats">
-            <div class="moh-stat"><p class="n"><em>2–4</em></p><p class="l">Opus calls per task</p></div>
-            <div class="moh-stat"><p class="n"><em>406</em></p><p class="l">pull requests merged</p></div>
-            <div class="moh-stat"><p class="n"><em>362</em></p><p class="l">branches integrated</p></div>
-            <div class="moh-stat"><p class="n"><em>921</em></p><p class="l">AI co-authored commits gated</p></div>
-            <div class="moh-stat"><p class="n"><em>$0</em></p><p class="l">per month · self-hosted</p></div>
-          </div>
-
-          <div class="moh-proof">
-            <p class="cmd">d666b414d  fix review issues — prevent orphaned popup coroutines on disable/match-end</p>
-            <p class="by">committed by the coding agent · Co-Authored-By: Claude Opus · CardEffectNotificationController.cs</p>
-            <p class="cap">
-              Not a demo. The agent's own review caught and fixed a coroutine leak on live
-              game code, before a human ever opened the pull request.
-            </p>
-          </div>
-
-          <h3 style="margin-top: 2.5rem">Two sides, one site</h3>
-          <p class="type-body" style="max-width: 64ch">
-            The tooling has two sides. On one, I capture a raw idea and hand it to the
-            <strong>coding agent</strong>, which branches, implements, reviews, and opens a
-            pull request. On the other, a <strong>team board</strong> with sprints, epics, and
-            SQL-computed velocity and burndown holds the human engineers' work.
-          </p>
-          <p class="type-body" style="max-width: 64ch; margin-top: 0.6rem">
-            An idea captured on the agent side can be promoted straight onto the team board, so
-            a solo experiment graduates into the team's plan.
-          </p>
         </div>
       </section>
 
-      <!-- ===== Chapter 02 — Competitive integrity / server authority ===== -->
+      <!-- ===== Chapter 02 — Netcode ===== -->
       <section class="project-chapter">
         <header class="project-chapter__head">
           <span class="label">Chapter 02</span>
@@ -331,47 +239,47 @@
               <svg viewBox="0 0 440 452" role="img" aria-label="Diagram of the server-authoritative flow: a player's ServerRpc reaches the server, which validates and performs the action immediately; it then sends a per-recipient redacted payload and replicates the 50Hz tick via a NetworkVariable; clients queue the action by tick and replay it in a catch-up loop">
                 <defs>
                   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#0e0e0e" />
+                    <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
                   </marker>
                 </defs>
                 <g font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">
-                  <rect x="110" y="10" width="220" height="44" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="220" y="31" font-size="12.5" fill="#0e0e0e">You play a card</text>
+                  <rect x="110" y="10" width="220" height="44" fill="#ffffff" stroke="#000000" />
+                  <text x="220" y="31" font-size="12.5" fill="#000000">You play a card</text>
                   <text x="220" y="46" font-size="8.5" fill="#6b6b6b">ServerRpc · a bot calls the server directly</text>
 
-                  <line x1="220" y1="54" x2="220" y2="80" stroke="#0e0e0e" marker-end="url(#ah)" />
+                  <line x1="220" y1="54" x2="220" y2="80" stroke="#000000" marker-end="url(#ah)" />
 
-                  <rect x="30" y="84" width="380" height="50" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" />
-                  <text x="220" y="106" font-size="12.5" fill="#0e0e0e">Server validates + performs NOW</text>
-                  <text x="220" y="122" font-size="9" fill="#5a7a14">authoritative · never waits for clients</text>
+                  <rect x="30" y="84" width="380" height="50" fill="#f2f2f2" stroke="#000000" stroke-width="2" />
+                  <text x="220" y="106" font-size="12.5" fill="#000000">Server validates + performs NOW</text>
+                  <text x="220" y="122" font-size="9" fill="#000000">authoritative · never waits for clients</text>
 
-                  <line x1="150" y1="134" x2="120" y2="164" stroke="#0e0e0e" marker-end="url(#ah)" />
-                  <line x1="290" y1="134" x2="320" y2="164" stroke="#0e0e0e" marker-end="url(#ah)" />
+                  <line x1="150" y1="134" x2="120" y2="164" stroke="#000000" marker-end="url(#ah)" />
+                  <line x1="290" y1="134" x2="320" y2="164" stroke="#000000" marker-end="url(#ah)" />
 
-                  <rect x="18" y="166" width="200" height="52" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="118" y="188" font-size="11" fill="#0e0e0e">50Hz tick</text>
+                  <rect x="18" y="166" width="200" height="52" fill="#ffffff" stroke="#000000" />
+                  <text x="118" y="188" font-size="11" fill="#000000">50Hz tick</text>
                   <text x="118" y="205" font-size="8" fill="#6b6b6b">NetworkVariable&lt;GameTicks&gt;</text>
 
-                  <rect x="222" y="166" width="200" height="52" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="322" y="188" font-size="11" fill="#0e0e0e">action, per recipient</text>
+                  <rect x="222" y="166" width="200" height="52" fill="#ffffff" stroke="#000000" />
+                  <text x="322" y="188" font-size="11" fill="#000000">action, per recipient</text>
                   <text x="322" y="205" font-size="8" fill="#6b6b6b">you: full · foe: hidden</text>
 
-                  <line x1="118" y1="218" x2="200" y2="250" stroke="#0e0e0e" marker-end="url(#ah)" />
-                  <line x1="322" y1="218" x2="240" y2="250" stroke="#0e0e0e" marker-end="url(#ah)" />
+                  <line x1="118" y1="218" x2="200" y2="250" stroke="#000000" marker-end="url(#ah)" />
+                  <line x1="322" y1="218" x2="240" y2="250" stroke="#000000" marker-end="url(#ah)" />
 
-                  <rect x="90" y="252" width="260" height="44" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="220" y="279" font-size="11.5" fill="#0e0e0e">Client queues actions by tick</text>
+                  <rect x="90" y="252" width="260" height="44" fill="#ffffff" stroke="#000000" />
+                  <text x="220" y="279" font-size="11.5" fill="#000000">Client queues actions by tick</text>
 
-                  <line x1="220" y1="296" x2="220" y2="322" stroke="#0e0e0e" marker-end="url(#ah)" />
+                  <line x1="220" y1="296" x2="220" y2="322" stroke="#000000" marker-end="url(#ah)" />
 
-                  <rect x="30" y="326" width="380" height="52" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" />
-                  <text x="220" y="348" font-size="12" fill="#0e0e0e">Catch-up loop: replay tick-by-tick</text>
-                  <text x="220" y="364" font-size="9" fill="#5a7a14">&#8804; 200 ticks/frame · warns if &gt; 50 behind</text>
+                  <rect x="30" y="326" width="380" height="52" fill="#f2f2f2" stroke="#000000" stroke-width="2" />
+                  <text x="220" y="348" font-size="12" fill="#000000">Catch-up loop: replay tick-by-tick</text>
+                  <text x="220" y="364" font-size="9" fill="#000000">&#8804; 200 ticks/frame · warns if &gt; 50 behind</text>
 
-                  <line x1="220" y1="378" x2="220" y2="404" stroke="#0e0e0e" marker-end="url(#ah)" />
+                  <line x1="220" y1="378" x2="220" y2="404" stroke="#000000" marker-end="url(#ah)" />
 
-                  <rect x="66" y="408" width="308" height="40" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="220" y="433" font-size="10.5" fill="#0e0e0e">Same logic both sides · visuals client-only</text>
+                  <rect x="66" y="408" width="308" height="40" fill="#ffffff" stroke="#000000" />
+                  <text x="220" y="433" font-size="10.5" fill="#000000">Same logic both sides · visuals client-only</text>
                 </g>
               </svg>
               <figcaption>Server authority · perform now, replay by tick</figcaption>
@@ -384,14 +292,25 @@
                 real-time, not turn-based, so it also has to feel instant under a player's
                 hands. Those two goals pull against each other.
               </p>
-              <p>
+              <details class="more" data-label="moh-netcode">
+                <summary>How the server stays in charge</summary>
+                <div class="more__body">
+                  <p>
                 Built on Unity Netcode for GameObjects with a dedicated-server build, over
                 plain UDP. Every player intent is a <strong>server RPC</strong>: ready a
                 deck, mulligan, play, concede, rematch. The server is the only thing that
                 mutates state, validates it, and rejects bad requests, then broadcasts the
-                result. I am the top author of the player command surface and the replicated
-                match model.
+                result.
               </p>
+                  <p>
+                    The server runs a clock and never blocks. It ticks at 50&nbsp;Hz and performs
+                    every action immediately. Under latency a client falls a few ticks behind,
+                    then a catch-up loop replays the queued actions tick by tick until it
+                    reaches the server. It is deterministic, and capped so a network hitch can
+                    never spiral.
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -404,7 +323,7 @@
         </div>
       </section>
 
-      <!-- ===== Chapter 03 — Client prediction ===== -->
+      <!-- ===== Chapter 03 — Prediction ===== -->
       <section class="project-chapter">
         <header class="project-chapter__head">
           <span class="label">Chapter 03</span>
@@ -416,46 +335,46 @@
               <svg viewBox="0 0 440 430" role="img" aria-label="Diagram of client prediction: a card is checked against displayed resources, then the local animation and the server RPC fork in parallel; the result reconciles through the tick queue, branching to confirm (refresh the card, no re-animate) or reject (roll back to hand), with a 5 second timeout">
                 <defs>
                   <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#0e0e0e" />
+                    <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
                   </marker>
                 </defs>
                 <g font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">
-                  <rect x="110" y="8" width="220" height="40" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="220" y="33" font-size="12" fill="#0e0e0e">Drag a card onto a zone</text>
+                  <rect x="110" y="8" width="220" height="40" fill="#ffffff" stroke="#000000" />
+                  <text x="220" y="33" font-size="12" fill="#000000">Drag a card onto a zone</text>
 
-                  <line x1="220" y1="48" x2="220" y2="70" stroke="#0e0e0e" marker-end="url(#ah2)" />
+                  <line x1="220" y1="48" x2="220" y2="70" stroke="#000000" marker-end="url(#ah2)" />
 
-                  <rect x="50" y="74" width="340" height="44" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="220" y="95" font-size="11.5" fill="#0e0e0e">Affordable?</text>
+                  <rect x="50" y="74" width="340" height="44" fill="#ffffff" stroke="#000000" />
+                  <text x="220" y="95" font-size="11.5" fill="#000000">Affordable?</text>
                   <text x="220" y="110" font-size="8.5" fill="#6b6b6b">displayed = model &#8722; pending reservations</text>
 
-                  <line x1="220" y1="118" x2="120" y2="150" stroke="#0e0e0e" marker-end="url(#ah2)" />
-                  <line x1="220" y1="118" x2="320" y2="150" stroke="#0e0e0e" marker-end="url(#ah2)" />
+                  <line x1="220" y1="118" x2="120" y2="150" stroke="#000000" marker-end="url(#ah2)" />
+                  <line x1="220" y1="118" x2="320" y2="150" stroke="#000000" marker-end="url(#ah2)" />
 
-                  <rect x="18" y="152" width="200" height="52" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" />
-                  <text x="118" y="175" font-size="11" fill="#0e0e0e">Predict: animate now</text>
-                  <text x="118" y="192" font-size="8.5" fill="#5a7a14">Pending · visual only</text>
+                  <rect x="18" y="152" width="200" height="52" fill="#f2f2f2" stroke="#000000" stroke-width="2" />
+                  <text x="118" y="175" font-size="11" fill="#000000">Predict: animate now</text>
+                  <text x="118" y="192" font-size="8.5" fill="#000000">Pending · visual only</text>
 
-                  <rect x="222" y="152" width="200" height="52" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="322" y="175" font-size="11" fill="#0e0e0e">Server: validate</text>
-                  <text x="322" y="192" font-size="11" fill="#0e0e0e">+ perform</text>
+                  <rect x="222" y="152" width="200" height="52" fill="#ffffff" stroke="#000000" />
+                  <text x="322" y="175" font-size="11" fill="#000000">Server: validate</text>
+                  <text x="322" y="192" font-size="11" fill="#000000">+ perform</text>
 
-                  <line x1="118" y1="204" x2="200" y2="234" stroke="#0e0e0e" marker-end="url(#ah2)" />
-                  <line x1="322" y1="204" x2="240" y2="234" stroke="#0e0e0e" marker-end="url(#ah2)" />
+                  <line x1="118" y1="204" x2="200" y2="234" stroke="#000000" marker-end="url(#ah2)" />
+                  <line x1="322" y1="204" x2="240" y2="234" stroke="#000000" marker-end="url(#ah2)" />
 
-                  <rect x="90" y="236" width="260" height="44" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="220" y="257" font-size="11" fill="#0e0e0e">Reconcile via the tick queue</text>
+                  <rect x="90" y="236" width="260" height="44" fill="#ffffff" stroke="#000000" />
+                  <text x="220" y="257" font-size="11" fill="#000000">Reconcile via the tick queue</text>
                   <text x="220" y="272" font-size="8.5" fill="#6b6b6b">not a callback</text>
 
-                  <line x1="220" y1="280" x2="120" y2="310" stroke="#0e0e0e" marker-end="url(#ah2)" />
-                  <line x1="220" y1="280" x2="320" y2="310" stroke="#0e0e0e" marker-end="url(#ah2)" />
+                  <line x1="220" y1="280" x2="120" y2="310" stroke="#000000" marker-end="url(#ah2)" />
+                  <line x1="220" y1="280" x2="320" y2="310" stroke="#000000" marker-end="url(#ah2)" />
 
-                  <rect x="16" y="312" width="200" height="56" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" />
-                  <text x="116" y="336" font-size="11.5" fill="#0e0e0e">✓ Confirm</text>
+                  <rect x="16" y="312" width="200" height="56" fill="#f2f2f2" stroke="#000000" stroke-width="2" />
+                  <text x="116" y="336" font-size="11.5" fill="#000000">✓ Confirm</text>
                   <text x="116" y="354" font-size="8.5" fill="#6b6b6b">refresh card · no re-animate</text>
 
-                  <rect x="224" y="312" width="200" height="56" fill="#fbfaf5" stroke="#b0473d" stroke-width="2" />
-                  <text x="324" y="336" font-size="11.5" fill="#0e0e0e">✗ Reject</text>
+                  <rect x="224" y="312" width="200" height="56" fill="#ffffff" stroke="#b0473d" stroke-width="2" />
+                  <text x="324" y="336" font-size="11.5" fill="#000000">✗ Reject</text>
                   <text x="324" y="354" font-size="8.5" fill="#6b6b6b">roll back to hand</text>
 
                   <text x="220" y="392" font-size="8.5" fill="#6b6b6b">5s unconfirmed &#8594; timed out, kept to reconcile late</text>
@@ -475,12 +394,17 @@
                 server rejects, the card rolls back to your hand. It only ever touches
                 visuals, never the authoritative model.
               </p>
-              <p>
+              <details class="more" data-label="moh-predict">
+                <summary>Why prediction is safe here</summary>
+                <div class="more__body">
+                  <p>
                 The piece that makes prediction free: I removed the old habit of pausing the
                 server to wait for client animations. The simulation now ticks continuously
                 at 50&nbsp;Hz and animations are purely cosmetic, so they can never block or
                 desync the real game state.
               </p>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -493,11 +417,109 @@
         </div>
       </section>
 
-      <!-- ===== Chapter 04 — Server migration + fleet ===== -->
+      <!-- ===== Chapter 04 — Economy & bugs ===== -->
       <section class="project-chapter">
         <header class="project-chapter__head">
           <span class="label">Chapter 04</span>
-          <h2>From Unity GS to <em>Azure PlayFab</em></h2>
+          <h2>Economy, progression, <em>hard bugs</em></h2>
+        </header>
+        <div class="project-chapter__body">
+          <p class="type-body" style="margin-bottom: 0.5rem">
+            Past the netcode: the economy players live in, and the bugs that only show up
+            in a live match.
+          </p>
+          <div class="moh-wars">
+            <div class="moh-war">
+              <h4>An economy from a spreadsheet</h4>
+              <p>
+                I built the metagame economy from scratch: a <strong>weighted-distribution</strong>
+                roll engine with pity and guarantee rules, duplicate-to-currency conversion so a
+                pull is never wasted, two currencies, and a soul exchange. All of it tuned from a
+                designer spreadsheet, with no code changes to rebalance.
+              </p>
+              <span class="ev"><b>433045f5b</b> · StoreManager.cs · ~2,400 lines</span>
+            </div>
+            <div class="moh-war">
+              <h4>Progression and the shop</h4>
+              <p>
+                I owned the meta progression (level and match rewards), the shop and the
+                card-pack system, so the economy has a loop: play, earn, open, build a deck.
+              </p>
+            </div>
+            <div class="moh-war">
+              <h4>The blank, invincible card</h4>
+              <p>
+                A random server crash spawned cards as a blank card nobody could kill. I traced
+                it to instance IDs being reset when cards moved from the graveyard back to the
+                hand or the field.
+              </p>
+            </div>
+          </div>
+          <details class="more" data-label="moh-perf">
+                <summary>Performance and security work</summary>
+                <div class="more__body">
+          <div class="moh-wars">
+            <div class="moh-war">
+              <h4>14,000 materials, then 9</h4>
+              <p>
+                Every card cloned its own material to drive glow, corruption, and sweep, which
+                broke Unity's SRP Batcher and pinned a CPU core on the render path. I baked
+                seventeen shared per-rarity variants and routed every per-card property through
+                one <strong>MaterialPropertyBlock</strong>, so the shared material is never
+                mutated. Runtime material count fell from about fourteen thousand to nine.
+              </p>
+              <span class="ev"><b>59a92dba7</b> · Card3D · PR #635</span>
+            </div>
+            <div class="moh-war">
+              <h4>A deck grid that doesn't grow</h4>
+              <p>
+                The collection grid spawned a full Card3D for every card you own, and Card3D is
+                an 8,600-line object with meshes, VFX, and animation. I rebuilt it as a
+                <strong>virtual scroll</strong>: only the visible window plus a small buffer is
+                ever materialized, recycled through a pool with a proper reset. Its cost is now
+                constant in collection size.
+              </p>
+              <span class="ev"><b>42e07fd87</b> · DeckEditorCardPoolManager · PR #462</span>
+            </div>
+            <div class="moh-war">
+              <h4>Saves you can't edit</h4>
+              <p>
+                Account data was a plaintext JSON anyone could edit for free currency. I wrote a
+                proper <strong>Encrypt-then-MAC</strong> module: AES-256-CBC plus HMAC-SHA256,
+                keys derived with PBKDF2 at 200k iterations, a constant-time tag compare, atomic
+                writes, and zero-touch migration of existing saves, with an honest threat model
+                for what it does and doesn't stop.
+              </p>
+              <span class="ev"><b>446c42037</b> · EncryptedJsonFile.cs</span>
+            </div>
+            <div class="moh-war">
+              <h4>The hot path</h4>
+              <p>
+                Every action runs through a 50&nbsp;Hz server broadcast. I replaced reflective
+                instantiation with cached factory delegates, cut the per-recipient JSON from one
+                payload per player to two, removed a LINQ allocation in the loop, and fixed a
+                visual queue that iterated but never drained, so it leaked all match.
+              </p>
+              <span class="ev"><b>8e02ff8c7</b> · GameStateChangeAction</span>
+            </div>
+          </div>
+                </div>
+          </details>
+
+          <div class="spread spread--full">
+            <div class="spread__media">
+              <video src="/assets/images/moh-deckbuilding.mp4" autoplay muted loop playsinline></video>
+              <p class="cap">The deck editor</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Chapter 05 — Online & release ===== -->
+      <section class="project-chapter">
+        <header class="project-chapter__head">
+          <span class="label">Chapter 05</span>
+          <h2>Online services and <em>release</em></h2>
         </header>
         <div class="project-chapter__body">
           <div class="spread">
@@ -538,13 +560,18 @@
                 <strong>Microsoft Azure PlayFab</strong>, on a game that already had players
                 in it.
               </p>
-              <p>
+              <details class="more" data-label="moh-backend">
+                <summary>How the swap stayed safe</summary>
+                <div class="more__body">
+                  <p>
                 I made the swap safe by hiding both backends behind one interface. The whole
                 dedicated-server lifecycle, auth, heartbeat, allocation, and shutdown, sits
                 behind <em>IServerHostHandler</em>, with the matchmaker behind its own. The
                 game calls the interface and never knows the backend. We ran both in
                 parallel, cut traffic over to PlayFab, then deleted the Unity path.
               </p>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -553,39 +580,39 @@
               <svg viewBox="0 0 440 300" role="img" aria-label="Diagram of the fleet: the client ladder (anonymous login, create ticket, poll every six seconds, matched to an IP and port, start client) runs in parallel with the server ladder (boot as server, GSDK callbacks and heartbeat, ready for players standing by, await allocation, bind transport and start server); the two meet at a UDP connect that starts the match">
                 <defs>
                   <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#0e0e0e" />
+                    <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
                   </marker>
                 </defs>
                 <g font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">
-                  <text x="110" y="16" font-size="9" fill="#5a7a14" letter-spacing="1.5">CLIENT</text>
-                  <text x="330" y="16" font-size="9" fill="#5a7a14" letter-spacing="1.5">SERVER</text>
+                  <text x="110" y="16" font-size="9" fill="#000000" letter-spacing="1.5">CLIENT</text>
+                  <text x="330" y="16" font-size="9" fill="#000000" letter-spacing="1.5">SERVER</text>
 
-                  <rect x="14" y="26" width="192" height="32" fill="#fbfaf5" stroke="#0e0e0e" /><text x="110" y="46" font-size="9.5" fill="#0e0e0e">Anon login · EntityToken</text>
-                  <rect x="14" y="64" width="192" height="32" fill="#fbfaf5" stroke="#0e0e0e" /><text x="110" y="84" font-size="9.5" fill="#0e0e0e">Create ticket</text>
-                  <rect x="14" y="102" width="192" height="32" fill="#fbfaf5" stroke="#0e0e0e" /><text x="110" y="122" font-size="9.5" fill="#0e0e0e">Poll status · every 6s</text>
-                  <rect x="14" y="140" width="192" height="32" fill="#fbfaf5" stroke="#0e0e0e" /><text x="110" y="160" font-size="9.5" fill="#0e0e0e">Matched &#8594; IP : port</text>
-                  <rect x="14" y="178" width="192" height="32" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" /><text x="110" y="198" font-size="9.5" fill="#0e0e0e">StartClient</text>
+                  <rect x="14" y="26" width="192" height="32" fill="#ffffff" stroke="#000000" /><text x="110" y="46" font-size="9.5" fill="#000000">Anon login · EntityToken</text>
+                  <rect x="14" y="64" width="192" height="32" fill="#ffffff" stroke="#000000" /><text x="110" y="84" font-size="9.5" fill="#000000">Create ticket</text>
+                  <rect x="14" y="102" width="192" height="32" fill="#ffffff" stroke="#000000" /><text x="110" y="122" font-size="9.5" fill="#000000">Poll status · every 6s</text>
+                  <rect x="14" y="140" width="192" height="32" fill="#ffffff" stroke="#000000" /><text x="110" y="160" font-size="9.5" fill="#000000">Matched &#8594; IP : port</text>
+                  <rect x="14" y="178" width="192" height="32" fill="#f2f2f2" stroke="#000000" stroke-width="2" /><text x="110" y="198" font-size="9.5" fill="#000000">StartClient</text>
 
-                  <rect x="234" y="26" width="192" height="32" fill="#fbfaf5" stroke="#0e0e0e" /><text x="330" y="46" font-size="9.5" fill="#0e0e0e">Boot · role = Server</text>
-                  <rect x="234" y="64" width="192" height="32" fill="#fbfaf5" stroke="#0e0e0e" /><text x="330" y="84" font-size="9.5" fill="#0e0e0e">GSDK callbacks + heartbeat</text>
-                  <rect x="234" y="102" width="192" height="32" fill="#fbfaf5" stroke="#0e0e0e" /><text x="330" y="122" font-size="9.5" fill="#0e0e0e">ReadyForPlayers · StandingBy</text>
-                  <rect x="234" y="140" width="192" height="32" fill="#fbfaf5" stroke="#0e0e0e" /><text x="330" y="160" font-size="9.5" fill="#0e0e0e">Await allocation</text>
-                  <rect x="234" y="178" width="192" height="32" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" /><text x="330" y="198" font-size="9.5" fill="#0e0e0e">Bind UTP · StartServer</text>
+                  <rect x="234" y="26" width="192" height="32" fill="#ffffff" stroke="#000000" /><text x="330" y="46" font-size="9.5" fill="#000000">Boot · role = Server</text>
+                  <rect x="234" y="64" width="192" height="32" fill="#ffffff" stroke="#000000" /><text x="330" y="84" font-size="9.5" fill="#000000">GSDK callbacks + heartbeat</text>
+                  <rect x="234" y="102" width="192" height="32" fill="#ffffff" stroke="#000000" /><text x="330" y="122" font-size="9.5" fill="#000000">ReadyForPlayers · StandingBy</text>
+                  <rect x="234" y="140" width="192" height="32" fill="#ffffff" stroke="#000000" /><text x="330" y="160" font-size="9.5" fill="#000000">Await allocation</text>
+                  <rect x="234" y="178" width="192" height="32" fill="#f2f2f2" stroke="#000000" stroke-width="2" /><text x="330" y="198" font-size="9.5" fill="#000000">Bind UTP · StartServer</text>
 
-                  <line x1="110" y1="58" x2="110" y2="64" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <line x1="110" y1="96" x2="110" y2="102" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <line x1="110" y1="134" x2="110" y2="140" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <line x1="110" y1="172" x2="110" y2="178" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <line x1="330" y1="58" x2="330" y2="64" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <line x1="330" y1="96" x2="330" y2="102" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <line x1="330" y1="134" x2="330" y2="140" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <line x1="330" y1="172" x2="330" y2="178" stroke="#0e0e0e" marker-end="url(#ah3)" />
+                  <line x1="110" y1="58" x2="110" y2="64" stroke="#000000" marker-end="url(#ah3)" />
+                  <line x1="110" y1="96" x2="110" y2="102" stroke="#000000" marker-end="url(#ah3)" />
+                  <line x1="110" y1="134" x2="110" y2="140" stroke="#000000" marker-end="url(#ah3)" />
+                  <line x1="110" y1="172" x2="110" y2="178" stroke="#000000" marker-end="url(#ah3)" />
+                  <line x1="330" y1="58" x2="330" y2="64" stroke="#000000" marker-end="url(#ah3)" />
+                  <line x1="330" y1="96" x2="330" y2="102" stroke="#000000" marker-end="url(#ah3)" />
+                  <line x1="330" y1="134" x2="330" y2="140" stroke="#000000" marker-end="url(#ah3)" />
+                  <line x1="330" y1="172" x2="330" y2="178" stroke="#000000" marker-end="url(#ah3)" />
 
-                  <line x1="110" y1="210" x2="110" y2="236" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <line x1="330" y1="210" x2="330" y2="236" stroke="#0e0e0e" marker-end="url(#ah3)" />
-                  <rect x="50" y="238" width="340" height="44" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" />
-                  <text x="220" y="259" font-size="11" fill="#0e0e0e">UDP connect &#8594; match starts</text>
-                  <text x="220" y="274" font-size="8.5" fill="#5a7a14">30s idle-timeout if no client joins</text>
+                  <line x1="110" y1="210" x2="110" y2="236" stroke="#000000" marker-end="url(#ah3)" />
+                  <line x1="330" y1="210" x2="330" y2="236" stroke="#000000" marker-end="url(#ah3)" />
+                  <rect x="50" y="238" width="340" height="44" fill="#f2f2f2" stroke="#000000" stroke-width="2" />
+                  <text x="220" y="259" font-size="11" fill="#000000">UDP connect &#8594; match starts</text>
+                  <text x="220" y="274" font-size="8.5" fill="#000000">30s idle-timeout if no client joins</text>
                 </g>
               </svg>
               <figcaption>The fleet · two ladders meet at the connect</figcaption>
@@ -599,7 +626,10 @@
                 machine. Matchmaking runs through PlayFab queues for ranked, private, and
                 solo-versus-bot.
               </p>
-              <p>
+              <details class="more" data-label="moh-deploy">
+                <summary>The release tool</summary>
+                <div class="more__body">
+                  <p>
                 Releasing all of that is a single 910-line Python tool I wrote. It packages
                 the Linux server, uploads it, creates the build, and flips the live
                 matchmaking queues over, with subcommands to scale capacity, SSH into a hot
@@ -608,6 +638,14 @@
                 failures with backoff, and idle servers shut themselves down after thirty
                 seconds.
               </p>
+                  <p>
+                    Builds for every platform come out of one Build Console window in the Unity
+                    editor: pick Dev or Prod, the targets and the build flags, then build,
+                    package and deploy. Device builds strip about 1.5&nbsp;GB of card art they
+                    don't need.
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -617,154 +655,6 @@
               <p class="cap">Loading into a match · matchmade, allocated, connected</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- ===== Chapter 05 — War stories ===== -->
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 05</span>
-          <h2>Optimization &amp; <em>systems</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <p class="type-body" style="margin-bottom: 0.5rem">
-            Past the netcode, the work I am most proud of: rendering and memory, save
-            encryption, and the metagame economy.
-          </p>
-          <div class="moh-wars">
-            <div class="moh-war">
-              <h4>14,000 materials, then 9</h4>
-              <p>
-                Every card cloned its own material to drive glow, corruption, and sweep, which
-                broke Unity's SRP Batcher and pinned a CPU core on the render path. I baked
-                seventeen shared per-rarity variants and routed every per-card property through
-                one <strong>MaterialPropertyBlock</strong>, so the shared material is never
-                mutated. Runtime material count fell from about fourteen thousand to nine.
-              </p>
-              <span class="ev"><b>59a92dba7</b> · Card3D · PR #635</span>
-            </div>
-            <div class="moh-war">
-              <h4>A deck grid that doesn't grow</h4>
-              <p>
-                The collection grid spawned a full Card3D for every card you own, and Card3D is
-                an 8,600-line object with meshes, VFX, and animation. I rebuilt it as a
-                <strong>virtual scroll</strong>: only the visible window plus a small buffer is
-                ever materialized, recycled through a pool with a proper reset. Its cost is now
-                constant in collection size.
-              </p>
-              <span class="ev"><b>42e07fd87</b> · DeckEditorCardPoolManager · PR #462</span>
-            </div>
-            <div class="moh-war">
-              <h4>Saves you can't edit</h4>
-              <p>
-                Account data was a plaintext JSON anyone could edit for free currency. I wrote a
-                proper <strong>Encrypt-then-MAC</strong> module: AES-256-CBC plus HMAC-SHA256,
-                keys derived with PBKDF2 at 200k iterations, a constant-time tag compare, atomic
-                writes, and zero-touch migration of existing saves, with an honest threat model
-                for what it does and doesn't stop.
-              </p>
-              <span class="ev"><b>446c42037</b> · EncryptedJsonFile.cs</span>
-            </div>
-            <div class="moh-war">
-              <h4>An economy from a spreadsheet</h4>
-              <p>
-                I built the metagame economy from scratch: a <strong>weighted-distribution</strong>
-                roll engine with pity and guarantee rules, duplicate-to-currency conversion so a
-                pull is never wasted, two currencies, and a soul exchange. All of it tuned from a
-                designer spreadsheet, with no code changes to rebalance.
-              </p>
-              <span class="ev"><b>433045f5b</b> · StoreManager.cs · ~2,400 lines</span>
-            </div>
-            <div class="moh-war">
-              <h4>The hot path</h4>
-              <p>
-                Every action runs through a 50&nbsp;Hz server broadcast. I replaced reflective
-                instantiation with cached factory delegates, cut the per-recipient JSON from one
-                payload per player to two, removed a LINQ allocation in the loop, and fixed a
-                visual queue that iterated but never drained, so it leaked all match.
-              </p>
-              <span class="ev"><b>8e02ff8c7</b> · GameStateChangeAction</span>
-            </div>
-          </div>
-
-          <h3 style="margin-top: 2.5rem">Two systems, up close</h3>
-
-          <div class="spread" style="margin-top: 1.75rem">
-            <figure class="spread__media moh-figure">
-              <svg viewBox="0 0 440 258" role="img" aria-label="Diagram of the 50Hz tick: the server clock ticks continuously and never blocks, replicating the server tick via a NetworkVariable; the client runs a few ticks behind and a catch-up loop replays the queued ticks until it reaches the server tick">
-                <defs>
-                  <marker id="ahd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#0e0e0e" />
-                  </marker>
-                </defs>
-                <g font-family="'JetBrains Mono', ui-monospace, monospace">
-                  <text x="12" y="24" font-size="12" fill="#5a7a14">SERVER CLOCK · ticks at 50Hz</text>
-                  <rect x="12" y="36" width="356" height="36" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" />
-                  <line x1="80" y1="36" x2="80" y2="72" stroke="#5a7a14" /><line x1="140" y1="36" x2="140" y2="72" stroke="#5a7a14" /><line x1="200" y1="36" x2="200" y2="72" stroke="#5a7a14" /><line x1="260" y1="36" x2="260" y2="72" stroke="#5a7a14" /><line x1="320" y1="36" x2="320" y2="72" stroke="#5a7a14" />
-                  <text x="376" y="59" font-size="10" fill="#6b6b6b">now</text>
-
-                  <line x1="190" y1="74" x2="190" y2="122" stroke="#0e0e0e" marker-end="url(#ahd)" />
-                  <text x="204" y="95" font-size="9" fill="#6b6b6b">NetworkVariable&lt;GameTicks&gt;</text>
-                  <text x="204" y="108" font-size="9" fill="#6b6b6b">replicates serverTick</text>
-
-                  <text x="12" y="148" font-size="12" fill="#0e0e0e">CLIENT · a few ticks behind</text>
-                  <rect x="12" y="160" width="244" height="36" fill="#0e0e0e" />
-                  <rect x="266" y="160" width="102" height="36" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <line x1="80" y1="160" x2="80" y2="196" stroke="#f2efe8" /><line x1="140" y1="160" x2="140" y2="196" stroke="#f2efe8" /><line x1="200" y1="160" x2="200" y2="196" stroke="#f2efe8" />
-                  <text x="317" y="182" font-size="9" fill="#6b6b6b" text-anchor="middle">queued</text>
-
-                  <line x1="266" y1="210" x2="368" y2="210" stroke="#6b6b6b" />
-                  <text x="317" y="226" font-size="9" fill="#6b6b6b" text-anchor="middle">catch-up &#8594; serverTick</text>
-                  <text x="12" y="250" font-size="8.5" fill="#6b6b6b">&#8804; 200 ticks/frame · warns if &gt; 50 behind · FastLane first</text>
-                </g>
-              </svg>
-              <figcaption>The 50 Hz tick · the server never waits</figcaption>
-            </figure>
-            <div class="spread__text">
-              <h3>How it stays in sync</h3>
-              <p>
-                The server runs a clock and never blocks. It ticks at 50&nbsp;Hz and performs
-                every action immediately. Under latency a client falls a few ticks behind, then
-                a catch-up loop replays the queued actions tick-by-tick until it reaches the
-                server's tick. Deterministic, and capped so a network hitch can never spiral.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread" style="margin-top: 2rem">
-            <figure class="spread__media moh-figure">
-              <svg viewBox="0 0 440 412" role="img" aria-label="Diagram of the build pipeline as a vertical flow: Build Console to config swap to preprocess to build five targets to postprocess to package to deploy to PlayFab">
-                <defs>
-                  <marker id="ahe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#0e0e0e" />
-                  </marker>
-                </defs>
-                <g font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">
-                  <rect x="70" y="8" width="300" height="44" fill="#fbfaf5" stroke="#0e0e0e" /><text x="220" y="27" font-size="12" fill="#0e0e0e">Build Console</text><text x="220" y="43" font-size="8.5" fill="#6b6b6b">env · flags</text>
-                  <rect x="70" y="66" width="300" height="44" fill="#fbfaf5" stroke="#0e0e0e" /><text x="220" y="85" font-size="12" fill="#0e0e0e">Config swap</text><text x="220" y="101" font-size="8.5" fill="#6b6b6b">Dev / Prod</text>
-                  <rect x="70" y="124" width="300" height="44" fill="#fbfaf5" stroke="#0e0e0e" /><text x="220" y="143" font-size="12" fill="#0e0e0e">Preprocess</text><text x="220" y="159" font-size="8.5" fill="#6b6b6b">strip · stamp</text>
-                  <rect x="70" y="182" width="300" height="44" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" /><text x="220" y="201" font-size="12" fill="#0e0e0e">Build · 5 targets</text><text x="220" y="217" font-size="8.5" fill="#5a7a14">iOS Android Win Mac Linux</text>
-                  <rect x="70" y="240" width="300" height="44" fill="#fbfaf5" stroke="#0e0e0e" /><text x="220" y="259" font-size="12" fill="#0e0e0e">Postprocess</text><text x="220" y="275" font-size="8.5" fill="#6b6b6b">sign · notarize</text>
-                  <rect x="70" y="298" width="300" height="44" fill="#fbfaf5" stroke="#0e0e0e" /><text x="220" y="317" font-size="12" fill="#0e0e0e">Package</text><text x="220" y="333" font-size="8.5" fill="#6b6b6b">.tar.gz</text>
-                  <rect x="70" y="356" width="300" height="44" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" /><text x="220" y="375" font-size="12" fill="#0e0e0e">Deploy</text><text x="220" y="391" font-size="8.5" fill="#5a7a14">PlayFab MPS · flip queues</text>
-
-                  <line x1="220" y1="52" x2="220" y2="66" stroke="#0e0e0e" marker-end="url(#ahe)" /><line x1="220" y1="110" x2="220" y2="124" stroke="#0e0e0e" marker-end="url(#ahe)" /><line x1="220" y1="168" x2="220" y2="182" stroke="#0e0e0e" marker-end="url(#ahe)" /><line x1="220" y1="226" x2="220" y2="240" stroke="#0e0e0e" marker-end="url(#ahe)" /><line x1="220" y1="284" x2="220" y2="298" stroke="#0e0e0e" marker-end="url(#ahe)" /><line x1="220" y1="342" x2="220" y2="356" stroke="#0e0e0e" marker-end="url(#ahe)" />
-                </g>
-              </svg>
-              <figcaption>The pipeline · one window to a live deploy</figcaption>
-            </figure>
-            <div class="spread__text">
-              <h3>One window to a live fleet</h3>
-              <p>
-                Shipping to five platforms is one window. The Build Console swaps Dev or Prod
-                config, strips about 1.5&nbsp;GB of card art per device build, builds each
-                target (the server strips its own client assets), then packages and deploys the
-                Linux server to the live PlayFab fleet, flipping the matchmaking queues over.
-                The coding agent can run the whole thing headless.
-              </p>
-            </div>
-          </div>
-
           <div class="spread spread--reverse">
             <div class="spread__media">
               <img src="/assets/images/moh-buildconsole.jpg" alt="The MOH Build Console in the Unity editor" loading="lazy" style="width: auto; max-height: 600px; display: block; margin: 0 auto" />
@@ -773,135 +663,18 @@
             <div class="spread__text">
               <h3>One window, for real</h3>
               <p>
-                The diagram, as the actual editor tool: pick Dev or Prod, the client targets,
-                and the build flags (skip tutorial, unlock cards, the cheat manager), then
-                build, package, and deploy to PlayFab in one click.
+                The release tool as it looks in the editor: environment, targets and build
+                flags, then build, package and deploy in one click.
               </p>
-            </div>
-          </div>
-
-          <div class="spread spread--full">
-            <div class="spread__media">
-              <video src="/assets/images/moh-deckbuilding.mp4" autoplay muted loop playsinline></video>
-              <p class="cap">The deck editor · the grid stays cheap no matter how big the collection</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ===== Chapter 06 — Debugging the bot + tooling ===== -->
+      <!-- ===== Chapter 06 — Shown in the wild ===== -->
       <section class="project-chapter">
         <header class="project-chapter__head">
           <span class="label">Chapter 06</span>
-          <h2>Debugging the <em>bot</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <div class="code-block">
-                <div class="code-block-header">
-                  <div class="dots"><span></span><span></span><span></span></div>
-                  <span class="filename">BotBehaviorProfile.cs · the bug I traced</span>
-                </div>
-                <div class="code-block-body">
-                  <table><tr><td class="line-num">1</td><td class="line-code"><span class="cmt">// The "frozen bot": at a full hand, drawing</span></td></tr>
-<tr><td class="line-num">2</td><td class="line-code"><span class="cmt">// should be worthless. A one-character typo</span></td></tr>
-<tr><td class="line-num">3</td><td class="line-code"><span class="cmt">// made it the bot's favorite move.</span></td></tr>
-<tr><td class="line-num">4</td><td class="line-code"></td></tr>
-<tr><td class="line-num">5</td><td class="line-code"><span class="kw">float</span> <span class="fn">DrawScore</span>(<span class="typ">BoardState</span> board)</td></tr>
-<tr><td class="line-num">6</td><td class="line-code">{</td></tr>
-<tr><td class="line-num">7</td><td class="line-code">    <span class="kw">float</span> value = <span class="num">0f</span>;</td></tr>
-<tr><td class="line-num">8</td><td class="line-code">    <span class="kw">if</span> (board.HandSize &gt;= board.HandCap)</td></tr>
-<tr><td class="line-num">9</td><td class="line-code">        value -= <span class="num">-5000</span>;   <span class="cmt">// BUG: -= -5000 ADDS 5000.</span></td></tr>
-<tr><td class="line-num">10</td><td class="line-code">    <span class="kw">return</span> value;         <span class="cmt">// Bot draws to lock-up, then freezes.</span></td></tr>
-<tr><td class="line-num">11</td><td class="line-code">}</td></tr>
-<tr><td class="line-num">12</td><td class="line-code"></td></tr>
-<tr><td class="line-num">13</td><td class="line-code"><span class="cmt">// FIX: value -= 5000;  and read board.Hand.Count</span></td></tr>
-<tr><td class="line-num">14</td><td class="line-code"><span class="cmt">// live, not a HandSize cache draw never refreshed.</span></td></tr>
-                  </table>
-                </div>
-                <div class="code-block-footer">
-                  <span>The one-character fix</span>
-                  <span>C#</span>
-                </div>
-              </div>
-            </div>
-            <div class="spread__text">
-              <h3>Hunting a frozen bot</h3>
-              <p>
-                The opponent bot is a hand-tuned scoring engine the team built, around 4,300
-                lines across two files. My job was to keep it from breaking in a real-time
-                match, which meant living in its edge cases.
-              </p>
-              <p>
-                My favorite catch: a single typo, <code>value -= -5000</code>, made the bot
-                value drawing at +5000 when its hand was already full, so it drew over its
-                own cap and then refused to play. The infamous frozen bot, fixed by one sign
-                and a live hand count. I also untangled a stack-overflow in its graveyard
-                scoring and a stale cache that stalled its turn.
-              </p>
-              <h3>A hidden observation tool</h3>
-              <p>
-                I also built an in-game spectator and free-cam suite, invisible in shipped
-                builds, flipped on by a build flag and a backquote key so it never shows in a
-                screenshot. One feature mirrors your own board to render exactly what your
-                opponent sees, which is how we debugged a real-time duel from both sides at
-                once.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <figure class="spread__media moh-figure">
-              <svg viewBox="0 0 440 310" role="img" aria-label="Diagram of the bot's decision loop: a game event triggers it to score every legal play (generic value by card type plus a hand-tuned branch for about forty named cards), it plays the highest score, and difficulty sets how fast it acts">
-                <defs>
-                  <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-                    <path d="M0,0 L10,5 L0,10 z" fill="#0e0e0e" />
-                  </marker>
-                </defs>
-                <g font-family="'JetBrains Mono', ui-monospace, monospace" text-anchor="middle">
-                  <rect x="100" y="10" width="240" height="46" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="220" y="32" font-size="12.5" fill="#0e0e0e">Game event</text>
-                  <text x="220" y="46" font-size="8.5" fill="#6b6b6b">card moved · combat · inspiration</text>
-
-                  <line x1="220" y1="56" x2="220" y2="80" stroke="#0e0e0e" marker-end="url(#ahb)" />
-
-                  <rect x="40" y="84" width="360" height="62" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" />
-                  <text x="220" y="106" font-size="12.5" fill="#0e0e0e">Score every legal play</text>
-                  <text x="220" y="122" font-size="8.5" fill="#5a7a14">generic value, by card type</text>
-                  <text x="220" y="135" font-size="8.5" fill="#5a7a14">+ a hand-tuned branch for ~40 cards</text>
-
-                  <line x1="220" y1="146" x2="220" y2="170" stroke="#0e0e0e" marker-end="url(#ahb)" />
-
-                  <rect x="100" y="174" width="240" height="44" fill="#f3f8e6" stroke="#5a7a14" stroke-width="2" />
-                  <text x="220" y="201" font-size="12.5" fill="#0e0e0e">Play the highest score</text>
-
-                  <line x1="220" y1="218" x2="220" y2="242" stroke="#0e0e0e" marker-end="url(#ahb)" />
-
-                  <rect x="60" y="246" width="320" height="54" fill="#fbfaf5" stroke="#0e0e0e" />
-                  <text x="220" y="268" font-size="11.5" fill="#0e0e0e">Difficulty sets how fast it acts</text>
-                  <text x="220" y="285" font-size="8.5" fill="#6b6b6b">Easy 10s · Hard 4s · Extreme 2s</text>
-                </g>
-              </svg>
-              <figcaption>The bot · score every play, take the best</figcaption>
-            </figure>
-            <div class="spread__text">
-              <h3>How the bot decides</h3>
-              <p>
-                The bot the team built is a hand-tuned scoring engine, not a search. On every
-                game event it scores each legal play, generic value by card type plus a specific
-                branch for about forty named cards, and plays the highest score. Difficulty only
-                changes how fast it acts. My job was finding where that scoring broke.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== Chapter 07 — Shown in the wild ===== -->
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 07</span>
           <h2>Shown in the <em>wild</em></h2>
         </header>
         <div class="project-chapter__body">
@@ -926,8 +699,9 @@
               <h3>Played by real people</h3>
               <p class="moh-lead">
                 Masterworks of Horror has been on the floor at GDC and an expo, with a
-                playable build in front of strangers, which is the only test that really
-                counts.
+                playable build in front of strangers. Recognition: DevGAMM 2026 nominee,
+                Student Games Festival finalist, Game Foundry at Summer Game Fest 2026,
+                and GDC 2026.
               </p>
             </div>
             <div class="moh-gdc">
@@ -952,9 +726,8 @@
               <h3>What I take from it</h3>
               <p>
                 The interesting work here was not one feature. It was holding competitive
-                integrity and real-time feel together, shipping the result to three stores,
-                and building the production pipeline that let a small team move at the speed
-                AI agents promised without losing the thread.
+                integrity and real-time feel together, and building an opponent that plays
+                fair and still feels like a person on the other side of the table.
               </p>
             </div>
           </div>

@@ -1,41 +1,40 @@
 import '../css/app.css';
-import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initCursor } from './cursor.js';
 import { initReveal } from './reveal.js';
 import { initIndexPreview } from './indexPreview.js';
 import { initReel } from './reel.js';
 import { initCodeBlocks } from './codeblock.js';
 import { initChapterNav } from './chapterNav.js';
+import { initTrack } from './track.js';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const lenis = new Lenis({
-  duration: 1.1,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
-  smoothTouch: false
-});
-
-function raf(time) {
-  lenis.raf(time);
-  requestAnimationFrame(raf);
-}
-requestAnimationFrame(raf);
-
-lenis.on('scroll', ScrollTrigger.update);
-
-gsap.ticker.add((time) => lenis.raf(time * 1000));
-gsap.ticker.lagSmoothing(0);
+// Plain native scrolling and the system cursor: the site should feel like a
+// museum catalogue, not a demo reel. (Lenis smooth-scroll and the custom
+// cursor were removed in the Dec 2026 restyle.)
 
 document.addEventListener('DOMContentLoaded', () => {
-  initCursor();
+  initTrack();
   initReveal();
   initIndexPreview();
   initReel();
   initCodeBlocks();
-  initChapterNav(lenis);
+  initChapterNav(null);
+  initMoreToggles();
 });
 
-export { lenis };
+// "Read more" sections: <details class="more"> blocks hold the in-depth
+// explanation; the summary paragraph and pictures stay visible. Opening one
+// is remembered for the session so Back doesn't collapse it again.
+function initMoreToggles() {
+  const all = Array.from(document.querySelectorAll('details.more'));
+  all.forEach((d, i) => {
+    const key = `more:${location.pathname}:${i}`;
+    try {
+      if (sessionStorage.getItem(key) === '1') d.open = true;
+    } catch (e) {}
+    d.addEventListener('toggle', () => {
+      try {
+        sessionStorage.setItem(key, d.open ? '1' : '0');
+      } catch (e) {}
+      if (d.open && window.__cyTrack) window.__cyTrack('expand', { label: d.dataset.label || String(i) });
+    });
+  });
+}
