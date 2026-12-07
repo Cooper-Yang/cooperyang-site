@@ -16,8 +16,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <script type="module" crossorigin src="/assets/app-DH6stZnF.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-D2e5nSJ6.css">
+    <script type="module" crossorigin src="/assets/app-DSvd_Js9.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app-B1ZzbglD.css">
   </head>
   <body>
     <header class="top-bar">
@@ -26,7 +26,6 @@
         <a href="/" class="is-active">Work</a>
         <a href="/archive.html">Archive</a>
         <a href="/about.html">About</a>
-        <a href="/assets/Resume_CooperYang.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:yangcooper@me.com">Contact</a>
       </nav>
     </header>
@@ -35,7 +34,7 @@
       <section class="project-head">
         <div class="project-head__top">
           <span>Case Study · 02 / 06</span>
-          <span>Aug 2022 – Jun 2024</span>
+          <span>Internship May – Aug 2021 · Aug 2022 – Jun 2024</span>
         </div>
         <h1 class="project-head__title">SYNCED: <em>Off Planet</em></h1>
         <dl class="project-head__meta">
@@ -66,48 +65,30 @@
         </dl>
       </section>
 
-      <section class="project-trailer">
-        <div class="project-trailer__frame">
-          <iframe
-            src="https://www.youtube.com/embed/_4LxdQZhHys"
-            allowfullscreen
-            loading="lazy"
-            title="SYNCED trailer"
-          ></iframe>
-        </div>
-      </section>
-
       <section class="project-summary">
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
             SYNCED is a co-op looter shooter from NExT Studios where players fight alongside
-            tamed Nano companions. I was a combat designer on the feature team from Season 1
-            through the live updates, taking bosses from idea to ship.
+            tamed Nano companions. I was a combat designer on the boss feature team from
+            pre-launch to Season 2, and I interned on the game in 2021.
           </p>
           <p>
-            My Season 1 finale boss came with a <strong>20% rise in player retention</strong>
-            after the main campaign. In our player feedback survey, players picked it as the
-            most challenging yet most enjoyable fight in the game.
+            One of my bosses, Lambent Mind, was the Season 1 finale. After Season 1, the
+            number of players staying after the main story went up <strong>20%</strong> compared
+            to launch. The boss is only part of the reason, but in our player survey it was voted
+            the most challenging but most fun boss fight in the game.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">What I owned</p>
+          <p class="label">What I worked on</p>
           <ol class="project-contribs">
-            <li>
-              <span><strong>6 boss encounters</strong> and multiple common enemies, including
-              the Season 1 finale boss <em>Lambent Mind</em>, plus enhanced versions for live
-              updates.</span>
-            </li>
-            <li>
-              <span>The <strong>Rift system</strong> for Season 1: 30 mini-game dungeons with
-              co-op objectives and dynamic loot, built in Unreal Blueprints. Co-inventor on 7
-              related patents.</span>
-            </li>
-            <li>
-              <span>The <strong>VR Training</strong> level: tutorial, loadout sandbox and
-              leaderboard challenges in one room.</span>
-            </li>
+            <li><span><strong>6 boss encounters</strong> and multiple common enemies, including the
+              Season 1 finale boss <em>Lambent Mind</em>, plus enhanced versions for the end game.</span></li>
+            <li><span>The <strong>Rift system</strong> for Season 1: 30 mini-game dungeons with co-op
+              objectives and dynamic loot, built in Unreal Blueprints.</span></li>
+            <li><span>The <strong>VR Training</strong> level during my internship: tutorial, loadout
+              testing and leaderboard challenges in one room.</span></li>
           </ol>
         </div>
       </section>
@@ -119,7 +100,7 @@
         </header>
         <div class="project-chapter__body">
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/HALd-z7TjXM"
@@ -132,48 +113,47 @@
             </div>
             <div class="spread__text">
               <h3>Design approach</h3>
-              <p>
-                Every fight is built around the player skill it tests. Bosses close distance
-                and switch targets fast, so the squad has to move and position instead of
-                holding the trigger.
-              </p>
+              <p>I design every boss around the experience I want players to have and the player skill I want to test. SYNCED bosses close distance and switch targets fast, so the squad has to keep moving and positioning instead of standing still and shooting.</p>
               <details class="more" data-label="synced-approach">
-                <summary>How I built and tuned the fights</summary>
+                <summary>How I build a fight</summary>
                 <div class="more__body">
-                  <p>Each boss tests one of three things:</p>
-                  <ul>
-                    <li><strong>Team sequencing and focus fire:</strong> who takes what, and in which order.</li>
-                    <li><strong>Movement through the arena:</strong> using the space, the nano leap and cover.</li>
-                    <li><strong>Clearly signaled damage checks:</strong> the team knows a big hit is coming and has to answer it.</li>
-                  </ul>
-                  <p>
-                    Attacks are designed around the core combat kit: firearms, AI companions and
-                    the nano leap. Vulnerable parts turn the fight into a puzzle that rewards
-                    precision and timing instead of brute-forcing the health bar.
-                  </p>
-                  <p>
-                    I split every attack into anticipation, attack and recovery. There is no
-                    formula, only a minimum frame count for each phase; the timing has to fit
-                    the boss's identity and the flavor of the move. How attacks are sequenced,
-                    and how much pressure a player can take, came partly from design and mostly
-                    from playtests.
-                  </p>
-                  <p>
-                    <strong>Example: the gravity pull.</strong> One boss pulls players in, then
-                    deals heavy damage to anyone close. We started with realistic physics.
-                    Playtests showed far players were barely affected while near players could
-                    hardly escape, and tuning the force only fixed one side or the other. I
-                    switched to a near-linear pull that depends little on distance, and split
-                    it over time: strong at the start and middle, weaker at the end, so a
-                    player who escapes feels they made it out at the last second.
-                  </p>
+                    <p>It starts with the skill I want to test:</p>
+                    <ul>
+                      <li><strong>Team work:</strong> attacks that need teammates to sequence their actions, shoot the same target in a short window, or shoot different targets at different times.</li>
+                      <li><strong>Movement:</strong> I use the level a lot, with telegraphs and attacks from different positions and obstacles that block players.</li>
+                      <li><strong>DPS checks:</strong> the big move is very clear visually, and I make sure under-leveled players don't get stuck in a fight they can't win but can't lose either, so it reads clearly as a DPS check.</li>
+                    </ul>
+                    <p>Enemies have weak points, which turns the fight into a puzzle. Precision and timing pay off more than just shooting down the health bar.</p>
+                    <p>Every attack is split into anticipation, attack and recovery. There is no formula, but each phase has a minimum frame count, and the timing has to fit the boss's identity and the flavor of the move. How attacks are sequenced, and how much a player can take, comes partly from design and a lot from playtests.</p>
+                </div>
+              </details>
+              <details class="more" data-label="synced-gravity">
+                <summary>Example: tuning a gravity pull</summary>
+                <div class="more__body">
+                    <p>One boss pulls players toward it, then deals huge damage to anyone nearby. The mechanic was fine, but the pull force was tricky.</p>
+                    <p>We started with a realistic physics simulation. In playtests, far players were barely affected, and near players could hardly escape. Tweaking the force value only fixed one side or the other.</p>
+                    <p>In the end we went with a mostly linear pull that doesn't change much with distance, and split it over time: strong at the start and the middle, weaker at the end. That way players feel like they made it out alive at the last second.</p>
+                </div>
+              </details>
+              <details class="more" data-label="synced-pipeline">
+                <summary>How a boss goes from idea to ship</summary>
+                <div class="more__body">
+                    <p>At NExT we worked as a feature team. I start with the system designer, figuring out what the boss does in the progression loop, since this is a looter shooter. Then I work with concept artists and animators on the boss concept.</p>
+                    <p>Next I build a local demo with existing assets and Blueprints to iterate on. Once it's approved, artists start modeling, rigging and mocap, engineers give me new Blueprint nodes and help with technical problems, and I assemble the boss as a playable demo.</p>
+                    <p>After the second milestone we keep iterating on the moves and animation timing while art adds VFX and sound. When the boss is done, I start on its variations, which is a smaller iteration of its own.</p>
                 </div>
               </details>
             </div>
           </div>
 
+          <div class="mm-subhead">
+            <p class="label">Boss design example</p>
+            <h3>Lambent Mind, the Season 1 finale</h3>
+            <p>A two-phase fight: first two bosses that work together, then one merged boss that tests everything from phase 1.</p>
+          </div>
+
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <img
                 src="/assets/images/synced-boss1.gif"
                 alt="Lambent Mind phase 1"
@@ -186,17 +166,19 @@
               />
             </div>
             <div class="spread__text">
-              <h3>Lambent Mind · Phase 01</h3>
-              <p>
-                <strong>Two bosses</strong>: one close-range bruiser, one long-range
-                punisher. They heal each other, flank together, and force the squad to split
-                attention. Players who ignore one get punished by the other.
-              </p>
+              <h3>Phase 1: two bosses</h3>
+              <p>A close-range bruiser and a long-range punisher fight together.</p>
+              <details class="more" data-label="synced-p1">
+                <summary>How phase 1 plays</summary>
+                <div class="more__body">
+                    <p>They heal each other and flank together, so the squad has to split its attention. If players ignore one of them, the other one punishes them.</p>
+                </div>
+              </details>
             </div>
           </div>
 
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <img
                 src="/assets/images/synced-thumb.gif"
                 alt="Lambent Mind phase 2"
@@ -209,18 +191,19 @@
               />
             </div>
             <div class="spread__text">
-              <h3>Lambent Mind · Phase 02</h3>
-              <p>
-                The two bosses <strong>merge</strong> into a single, larger entity: faster,
-                stronger, and carrying combined attack patterns from both earlier forms. The
-                fight escalates into a <em>combined exam</em> of everything the player
-                learned in phase 01.
-              </p>
+              <h3>Phase 2: merged</h3>
+              <p>The two bosses merge into one bigger, faster boss.</p>
+              <details class="more" data-label="synced-p2">
+                <summary>How phase 2 plays</summary>
+                <div class="more__body">
+                    <p>It keeps the attack patterns from both earlier forms, so the fight becomes a final test of everything players learned in phase 1.</p>
+                </div>
+              </details>
             </div>
           </div>
 
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <img
                 src="/assets/images/synced-gameplay2.gif"
                 alt="Additional boss"
@@ -234,18 +217,12 @@
             </div>
             <div class="spread__text">
               <h3>Additional bosses</h3>
-              <p>
-                Other bosses I designed across Season 1 and the live updates, built on the
-                same puzzle-inside-the-fight idea.
-              </p>
+              <p>Other bosses I designed for Season 1 and the live updates, built on the same idea of a puzzle inside the fight.</p>
               <details class="more" data-label="synced-enhanced">
-                <summary>Enhanced bosses for live updates</summary>
+                <summary>Enhanced bosses for the end game</summary>
                 <div class="more__body">
-                  <p>
-                    For live updates I designed enhanced versions of existing bosses for top
-                    players. The goal was to teach new ways to fight, with new attacks and
-                    vulnerable states, rather than only raising health and damage.
-                  </p>
+                    <p>For seasoned players looking for a challenge in the end game, I designed enhanced versions of existing bosses.</p>
+                    <p>Players don't like a pure stat increase, but a stat increase that changes how they play is a good thing. Players also come in with an idea of how to fight a boss they know, so the enhanced version needs new mechanics, within budget, that teach them new ways to fight it.</p>
                 </div>
               </details>
             </div>
@@ -260,7 +237,7 @@
         </header>
         <div class="project-chapter__body">
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/4JwVanDnpWw"
@@ -282,28 +259,19 @@
               </p>
             </div>
             <div class="spread__text">
-              <h3>Launched · Sept 8, 2023</h3>
-              <p>
-                Rifts are short, controlled challenges inside the open-world Dead Sector:
-                30 mini-game dungeons with co-op objectives and dynamic loot, which I built in
-                Unreal Blueprints.
-              </p>
+              <h3>Launched Sept 8, 2023</h3>
+              <p>Rifts are short challenges inside the open-world Dead Sector: 30 mini-game dungeons with co-op objectives and dynamic loot, which I built in Unreal Blueprints.</p>
               <details class="more" data-label="synced-rift">
-                <summary>How Rifts tell the story</summary>
+                <summary>Patents</summary>
                 <div class="more__body">
-                  <p>
-                    Each Rift adds randomized mechanics and drops narrative fragments that
-                    uncover the origins of the Nano creatures. Placement and completion order
-                    are randomized, so every player assembles the story in a different
-                    sequence. I am a co-inventor on 7 patents related to this work.
-                  </p>
+                    <p>I'm a co-inventor on 7 patents related to this work, mainly the Rift system and the mini-game mechanics.</p>
                 </div>
               </details>
             </div>
           </div>
 
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <img
                 src="/assets/images/synced-gameplay4.gif"
                 alt="Rift gameplay"
@@ -317,16 +285,18 @@
             </div>
             <div class="spread__text">
               <h3>Experience goal</h3>
-              <p>
-                Enrich PvE gameplay by offering <strong>controlled, sub-level
-                challenges</strong> beyond the standard open-world combat in the Dead
-                Sector, a <em>second loop</em> inside the main map.
-              </p>
+              <p>A second loop inside the main map.</p>
+              <details class="more" data-label="synced-goal">
+                <summary>More</summary>
+                <div class="more__body">
+                    <p>Rifts give PvE players controlled challenges on top of the regular open-world combat in the Dead Sector.</p>
+                </div>
+              </details>
             </div>
           </div>
 
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <img
                 src="/assets/images/synced-dynamic-rifts.png"
                 alt="Dynamic Rifts game flow"
@@ -335,13 +305,14 @@
               <p class="cap">Dynamic Rifts, core game flow</p>
             </div>
             <div class="spread__text">
-              <h3>Dynamic rifts</h3>
-              <p>
-                Each Rift introduces randomized mechanics to keep gameplay fresh. Players
-                collect <strong>narrative fragments</strong> to uncover Nano origins.
-                Randomized placement and completion order yield <em>unique story
-                interpretations</em> per player.
-              </p>
+              <h3>Dynamic Rifts</h3>
+              <p>Random mechanics keep each Rift fresh, and each one drops a piece of the story.</p>
+              <details class="more" data-label="synced-dyn">
+                <summary>How the story works</summary>
+                <div class="more__body">
+                    <p>The story pieces uncover where the Nano creatures came from. Where Rifts show up and the order players clear them are random, so every player puts the story together in a different order.</p>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -349,12 +320,12 @@
 
       <section class="project-chapter">
         <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
+          <span class="label">Chapter 03 · Internship</span>
           <h2>VR <em>Training</em></h2>
         </header>
         <div class="project-chapter__body">
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/FGch9E5f5Fk"
@@ -366,16 +337,13 @@
             </div>
             <div class="spread__text">
               <h3>Three functions, one room</h3>
-              <p>
-                I conceptualized and refined the VR Training level, a space where players
-                test loadouts and tackle a variety of challenges. Three core functions, no
-                tooltips.
-              </p>
+              <p>During my internship I designed the VR Training level: one room where players learn the game, test loadouts and take on challenges.</p>
+
             </div>
           </div>
 
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <img
                 src="/assets/images/synced-vr-onboarding.gif"
                 alt="VR Training onboarding"
@@ -383,17 +351,19 @@
               />
             </div>
             <div class="spread__text">
-              <h3>01 · Onboarding</h3>
-              <p>
-                Acquaints players with nanos, perks, and weapons. A concise
-                <em>tutorial</em> ensures players extract maximum value from the VR Training
-                space.
-              </p>
+              <h3>1. Onboarding</h3>
+              <p>Teaches nanos, perks and weapons.</p>
+              <details class="more" data-label="synced-vr1">
+                <summary>More</summary>
+                <div class="more__body">
+                    <p>A short tutorial so players know how to get the most out of the VR Training room.</p>
+                </div>
+              </details>
             </div>
           </div>
 
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <img
                 src="/assets/images/synced-vr-loadout.gif"
                 alt="VR Training loadout"
@@ -401,17 +371,19 @@
               />
             </div>
             <div class="spread__text">
-              <h3>02 · Loadout Testing</h3>
-              <p>
-                Players evaluate chosen combinations of perks and weapons against test
-                dummies. The VR also <em>previews</em> weapons and perks they haven't
-                unlocked yet, letting them <em>experiment</em> before committing.
-              </p>
+              <h3>2. Loadout testing</h3>
+              <p>Try any combination of perks and weapons on test dummies.</p>
+              <details class="more" data-label="synced-vr2">
+                <summary>More</summary>
+                <div class="more__body">
+                    <p>It also previews weapons and perks players haven't unlocked yet, so they can try them before they commit.</p>
+                </div>
+              </details>
             </div>
           </div>
 
           <div class="spread">
-            <div class="spread__media">
+<div class="spread__media">
               <img
                 src="/assets/images/synced-vr-challenges.gif"
                 alt="VR Training challenges"
@@ -419,12 +391,14 @@
               />
             </div>
             <div class="spread__text">
-              <h3>03 · Skill Challenges</h3>
-              <p>
-                Mobility tests and combat scenarios, each tied to a
-                <strong>leaderboard</strong>. Competition replaces tutorial fatigue.
-                Players stay to post a <em>time</em> instead of ticking a checkbox.
-              </p>
+              <h3>3. Skill challenges</h3>
+              <p>Movement and combat challenges, each with a leaderboard.</p>
+              <details class="more" data-label="synced-vr3">
+                <summary>More</summary>
+                <div class="more__body">
+                    <p>The leaderboards give players a reason to come back and improve their time.</p>
+                </div>
+              </details>
             </div>
           </div>
         </div>
