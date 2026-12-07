@@ -2644,3 +2644,63 @@ details.cs-deep > summary { font-size: 1.05rem; padding: 0.9rem 0; }
   .cs-row__media { order: -1; }
 }
 .cs-sub__text ul, details.more .more__body ul { list-style: disc; }
+
+/* Chapter expandables stacked under the summary row */
+.project-chapter.cs > details.more { margin-top: 0; }
+.project-chapter.cs > details.more:first-of-type { margin-top: 1.5rem; }
+.project-chapter.cs > details.more:last-of-type { border-bottom: 1px solid #000; }
+.project-chapter.cs > details.more > summary { font-size: 1.05rem; padding: 0.9rem 0; }
+.project-chapter.cs > details.more .more__body { max-width: 980px; }
+.project-chapter.cs > details.more .more__body > img { max-width: 560px; width: 100%; display: block; margin: 0 0 1rem; }
+.project-chapter.cs > details.more h4 { font-size: 1.1rem; font-weight: 800; margin: 1.25rem 0 0.5rem; }
+.project-chapter.cs .v { position: relative; aspect-ratio: 16 / 9; max-width: 720px; margin: 0 0 1rem; }
+.project-chapter.cs .v iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Two things side by side (e.g. boss phases) */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; margin: 0.5rem 0 1rem; }
+.pair__col img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.pair__col h4 { margin-top: 0.75rem !important; }
+
+/* Attack timeline diagram */
+.atk { margin: 0.5rem 0 1.25rem; }
+.atk__bar { display: flex; gap: 3px; }
+.atk__seg { padding: 0.75rem 0.8rem; min-height: 6.5rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; line-height: 1.35; }
+.atk__seg b { font-size: 0.95rem; }
+.atk__seg--a { background: #f0f0f0; }
+.atk__seg--h { background: #000; color: #fff; }
+.atk__seg--r { background: #f0f0f0; border-left: 0; }
+
+/* Step flow diagram */
+.flow { list-style: none !important; padding: 0 !important; margin: 0.5rem 0 1.25rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; counter-reset: flow; }
+.flow li { counter-increment: flow; border: 1px solid #000; padding: 0.6rem 0.7rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; line-height: 1.35; position: relative; }
+.flow li::before { content: counter(flow); font-weight: 800; font-size: 0.8rem; color: var(--color-ink-soft); }
+.flow li b { font-size: 0.95rem; }
+
+/* Bot rules diagram */
+.bot-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid #000; margin-top: 1.5rem; }
+.br-col { padding: 1rem 1.1rem; border-left: 1px solid #000; }
+.br-col:first-child { border-left: 0; }
+.br-col--no { background: #f4f4f4; }
+.br-h { font-weight: 800; margin: 0 0 0.6rem; }
+.br-col ul { list-style: disc; margin: 0; padding-left: 1.1rem; }
+.br-col li { margin: 0 0 0.3rem; }
+.br-note { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--color-ink-soft); }
+.br-bar { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: 0.5rem; margin: 0 0 0.45rem; font-size: 0.9rem; }
+.br-bar i { display: block; height: 0.7rem; background: #000; }
+.br-bar b { text-align: right; font-weight: 600; }
+
+/* Shown in the wild */
+.wild-grid { display: grid; grid-template-columns: 1.3fr 1.3fr 0.8fr; gap: 1rem; margin-top: 1.25rem; align-items: start; }
+.wild-grid figure { margin: 0; }
+.wild-grid img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.wild-grid figure:last-child img { aspect-ratio: auto; max-height: 360px; object-fit: cover; object-position: top; }
+.wild-grid figcaption { font-size: 0.85rem; color: var(--color-ink-soft); margin-top: 0.4rem; }
+
+@media (max-width: 800px) {
+  .pair, .bot-rules, .wild-grid { grid-template-columns: minmax(0, 1fr); }
+  .br-col { border-left: 0; border-top: 1px solid #000; }
+  .br-col:first-child { border-top: 0; }
+  .flow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .atk__bar { flex-direction: column; }
+  .atk__seg { min-height: 0; }
+}

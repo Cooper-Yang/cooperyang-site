@@ -147,60 +147,23 @@
               <figcaption>The bot · score every play, take the best</figcaption>
             </figure></div>
         </div>
-        <details class="more cs-deep" data-label="deep-01">
-          <summary>Bot breakdown</summary>
-          <div class="more__body">
-              <div class="cs-sub cs-sub--text">
-                <div class="cs-sub__text">
-                  <h4>No cheating, and difficulty</h4>
-                  <p>The bot only sees the board, its own hand and the cards that have been played. It guesses your strategy from what you've played so far, not from your hand.</p>
-                  <p>Difficulty changes how fast it acts in the real-time match: about 10 seconds on Easy, 4 on Hard and 2 on Extreme.</p>
-                </div>
-              </div>
-              <div class="cs-sub">
-                <div class="cs-sub__media"><div class="more__media">
-              <div class="code-block">
-                <div class="code-block-header">
-                  <div class="dots"><span></span><span></span><span></span></div>
-                  <span class="filename">BotBehaviorProfile.cs · the bug I traced</span>
-                </div>
-                <div class="code-block-body">
-                  <table><tr><td class="line-num">1</td><td class="line-code"><span class="cmt">// The "frozen bot": at a full hand, drawing</span></td></tr>
-<tr><td class="line-num">2</td><td class="line-code"><span class="cmt">// should be worthless. A one-character typo</span></td></tr>
-<tr><td class="line-num">3</td><td class="line-code"><span class="cmt">// made it the bot's favorite move.</span></td></tr>
-<tr><td class="line-num">4</td><td class="line-code"></td></tr>
-<tr><td class="line-num">5</td><td class="line-code"><span class="kw">float</span> <span class="fn">DrawScore</span>(<span class="typ">BoardState</span> board)</td></tr>
-<tr><td class="line-num">6</td><td class="line-code">{</td></tr>
-<tr><td class="line-num">7</td><td class="line-code">    <span class="kw">float</span> value = <span class="num">0f</span>;</td></tr>
-<tr><td class="line-num">8</td><td class="line-code">    <span class="kw">if</span> (board.HandSize &gt;= board.HandCap)</td></tr>
-<tr><td class="line-num">9</td><td class="line-code">        value -= <span class="num">-5000</span>;   <span class="cmt">// BUG: -= -5000 ADDS 5000.</span></td></tr>
-<tr><td class="line-num">10</td><td class="line-code">    <span class="kw">return</span> value;         <span class="cmt">// Bot draws to lock-up, then freezes.</span></td></tr>
-<tr><td class="line-num">11</td><td class="line-code">}</td></tr>
-<tr><td class="line-num">12</td><td class="line-code"></td></tr>
-<tr><td class="line-num">13</td><td class="line-code"><span class="cmt">// FIX: value -= 5000;  and read board.Hand.Count</span></td></tr>
-<tr><td class="line-num">14</td><td class="line-code"><span class="cmt">// live, not a HandSize cache draw never refreshed.</span></td></tr>
-                  </table>
-                </div>
-                <div class="code-block-footer">
-                  <span>The one-character fix</span>
-                  <span>C#</span>
-                </div>
-              </div>
-            </div></div>
-                <div class="cs-sub__text">
-                  <h4>Bug hunt: the frozen bot</h4>
-                  <p>In playtests the bot would sometimes just stop playing. It turned out to be a one-character typo: <code>value -= -5000</code> made drawing worth +5000 when its hand was already full, so it kept drawing past the hand limit and then froze.</p>
-                  <p>I fixed the sign and made it read the live hand count instead of a cached one. I also fixed a stack overflow in its graveyard scoring and a stale cache that stalled its turn.</p>
-                </div>
-              </div>
-              <div class="cs-sub cs-sub--text">
-                <div class="cs-sub__text">
-                  <h4>The debug tool I built for it</h4>
-                  <p>To find bugs like this, I built an in-game spectator and free camera that only exists in dev builds. One feature mirrors your board to show exactly what your opponent sees, so we could debug a match from both sides.</p>
-                </div>
-              </div>
+        <div class="bot-rules" role="img" aria-label="What the bot sees and how difficulty works">
+          <div class="br-col">
+            <p class="br-h">What the bot sees</p>
+            <ul><li>The board</li><li>Its own hand</li><li>Cards that have been played</li></ul>
           </div>
-        </details>
+          <div class="br-col br-col--no">
+            <p class="br-h">What it never sees</p>
+            <ul><li>Your hand</li><li>Your deck</li></ul>
+            <p class="br-note">It guesses your strategy from what you've played so far.</p>
+          </div>
+          <div class="br-col">
+            <p class="br-h">Difficulty sets how fast it acts</p>
+            <div class="br-bar"><span>Easy</span><i style="width:100%"></i><b>~10s</b></div>
+            <div class="br-bar"><span>Hard</span><i style="width:40%"></i><b>~4s</b></div>
+            <div class="br-bar"><span>Extreme</span><i style="width:20%"></i><b>~2s</b></div>
+          </div>
+        </div>
       </section>
 
       <section class="project-chapter cs">
@@ -464,6 +427,42 @@
                 <p>After a lot of debugging and playtests we found that a card's instance ID got reset when it moved from the graveyard back to the hand or the field. The instance ID is how the server knows which card is which, so the card lost all its info and fell back to the default art, which is Azathoth.</p>
               </div>
             </details>
+            <details class="more" data-label="moh-fact-frozen">
+              <summary>The bot that froze</summary>
+              <div class="more__body">
+                <p>In playtests the bot would sometimes just stop playing. It turned out to be a one-character typo: <code>value -= -5000</code> made drawing worth +5000 when its hand was already full, so it kept drawing past the hand limit and then froze.</p>
+                <p>I fixed the sign and made it read the live hand count instead of a cached one. I also fixed a stack overflow in its graveyard scoring and a stale cache that stalled its turn.</p>
+<div class="more__media">
+              <div class="code-block">
+                <div class="code-block-header">
+                  <div class="dots"><span></span><span></span><span></span></div>
+                  <span class="filename">BotBehaviorProfile.cs · the bug I traced</span>
+                </div>
+                <div class="code-block-body">
+                  <table><tr><td class="line-num">1</td><td class="line-code"><span class="cmt">// The "frozen bot": at a full hand, drawing</span></td></tr>
+<tr><td class="line-num">2</td><td class="line-code"><span class="cmt">// should be worthless. A one-character typo</span></td></tr>
+<tr><td class="line-num">3</td><td class="line-code"><span class="cmt">// made it the bot's favorite move.</span></td></tr>
+<tr><td class="line-num">4</td><td class="line-code"></td></tr>
+<tr><td class="line-num">5</td><td class="line-code"><span class="kw">float</span> <span class="fn">DrawScore</span>(<span class="typ">BoardState</span> board)</td></tr>
+<tr><td class="line-num">6</td><td class="line-code">{</td></tr>
+<tr><td class="line-num">7</td><td class="line-code">    <span class="kw">float</span> value = <span class="num">0f</span>;</td></tr>
+<tr><td class="line-num">8</td><td class="line-code">    <span class="kw">if</span> (board.HandSize &gt;= board.HandCap)</td></tr>
+<tr><td class="line-num">9</td><td class="line-code">        value -= <span class="num">-5000</span>;   <span class="cmt">// BUG: -= -5000 ADDS 5000.</span></td></tr>
+<tr><td class="line-num">10</td><td class="line-code">    <span class="kw">return</span> value;         <span class="cmt">// Bot draws to lock-up, then freezes.</span></td></tr>
+<tr><td class="line-num">11</td><td class="line-code">}</td></tr>
+<tr><td class="line-num">12</td><td class="line-code"></td></tr>
+<tr><td class="line-num">13</td><td class="line-code"><span class="cmt">// FIX: value -= 5000;  and read board.Hand.Count</span></td></tr>
+<tr><td class="line-num">14</td><td class="line-code"><span class="cmt">// live, not a HandSize cache draw never refreshed.</span></td></tr>
+                  </table>
+                </div>
+                <div class="code-block-footer">
+                  <span>The one-character fix</span>
+                  <span>C#</span>
+                </div>
+              </div>
+            </div>
+              </div>
+            </details>
             <details class="more" data-label="moh-fact-materials">
               <summary>14,000 materials down to 9</summary>
               <div class="more__body">
@@ -499,16 +498,11 @@
           <h2>Shown in the wild</h2>
         </header>
         <p class="cs-lead">We showed playable builds at GDC 2026 and an expo, in front of strangers. The game was a DevGAMM 2026 nominee, a Student Games Festival finalist and part of Game Foundry at Summer Game Fest 2026.</p>
-        <div class="moh-gdc">
-              <figure class="moh-gdc__item moh-gdc__item--portrait">
-                <img src="/assets/images/moh-gdc-1.jpg" alt="The Masterworks of Horror booth on the GDC show floor" loading="lazy" />
-                <figcaption class="cap">GDC · the booth</figcaption>
-              </figure>
-              <figure class="moh-gdc__item moh-gdc__item--landscape">
-                <img src="/assets/images/moh-gdc-2.jpg" alt="The team at the GDC booth" loading="lazy" />
-                <figcaption class="cap">GDC · the team on the floor</figcaption>
-              </figure>
-            </div>
+        <div class="wild-grid">
+          <figure><img src="/assets/images/moh-gdc-2.jpg" alt="The team at GDC 2026" loading="lazy" /><figcaption>GDC 2026, the team on the floor</figcaption></figure>
+          <figure><img src="/assets/images/moh-gamefoundry.jpg" alt="Masterworks of Horror at Game Foundry early access, with the life-size Necronomicon display" loading="lazy" /><figcaption>Game Foundry early access at Summer Game Fest, with our life-size Necronomicon display</figcaption></figure>
+          <figure><a href="https://studentgamesfestival.com" target="_blank" rel="noopener"><img src="/assets/images/moh-sgf.jpg" alt="Masterworks of Horror listed on the Student Games Festival site" loading="lazy" /></a><figcaption>Student Games Festival listing &#8599;</figcaption></figure>
+        </div>
       </section>
 
       <section class="project-next">
