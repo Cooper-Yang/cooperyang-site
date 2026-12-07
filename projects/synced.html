@@ -92,315 +92,195 @@
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2><em>Boss</em> Design</h2>
+          <span class="label">01</span>
+          <h2>Boss design</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-<div class="spread__media">
-              <div class="v">
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">I design every boss around the experience I want players to have and the player skill I want to test. SYNCED bosses close distance and switch targets fast, so the squad has to keep moving instead of standing still and shooting.</p>
+            <ul class="cs-facts">
+            <li>6 boss encounters and multiple common enemies, built with behavior trees in Unreal Blueprints</li>
+            <li>The Season 1 finale boss, <strong>Lambent Mind</strong></li>
+            <li>Enhanced boss versions for seasoned players in the end game</li>
+            </ul>
+          </div>
+          <div class="cs-row__media"><img src="/assets/images/synced-boss1.gif" alt="Lambent Mind, phase 1" loading="lazy" /></div>
+        </div>
+        <details class="more cs-deep" data-label="deep-01">
+          <summary>Boss design breakdown</summary>
+          <div class="more__body">
+              <div class="cs-sub">
+                <div class="cs-sub__media"><div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/HALd-z7TjXM"
                   allowfullscreen
                   loading="lazy"
                   title="Lambent Mind walkthrough"
                 ></iframe>
+              </div></div>
+                <div class="cs-sub__text">
+                  <h4>How I build a fight</h4>
+                  <p>It starts with the skill I want to test:</p>
+                  <ul>
+                    <li><strong>Team work:</strong> attacks that need teammates to sequence their actions, shoot the same target in a short window, or shoot different targets at different times.</li>
+                    <li><strong>Movement:</strong> I use the level a lot, with telegraphs and attacks from different positions and obstacles that block players.</li>
+                    <li><strong>DPS checks:</strong> the big move is very clear visually, and under-leveled players don't get stuck in a fight they can't win but can't lose either.</li>
+                  </ul>
+                  <p>Enemies have weak points, which turns the fight into a puzzle. Precision and timing pay off more than just shooting down the health bar.</p>
+                  <p>Every attack is split into anticipation, attack and recovery. There is no formula, but each phase has a minimum frame count, and the timing has to fit the boss's identity and the flavor of the move. How attacks are sequenced, and how much a player can take, comes partly from design and a lot from playtests.</p>
+                </div>
               </div>
-              <p class="cap">Lambent Mind, final boss walkthrough</p>
-            </div>
-            <div class="spread__text">
-              <h3>Design approach</h3>
-              <p>I design every boss around the experience I want players to have and the player skill I want to test. SYNCED bosses close distance and switch targets fast, so the squad has to keep moving and positioning instead of standing still and shooting.</p>
-              <details class="more" data-label="synced-approach">
-                <summary>How I build a fight</summary>
-                <div class="more__body">
-                    <p>It starts with the skill I want to test:</p>
-                    <ul>
-                      <li><strong>Team work:</strong> attacks that need teammates to sequence their actions, shoot the same target in a short window, or shoot different targets at different times.</li>
-                      <li><strong>Movement:</strong> I use the level a lot, with telegraphs and attacks from different positions and obstacles that block players.</li>
-                      <li><strong>DPS checks:</strong> the big move is very clear visually, and I make sure under-leveled players don't get stuck in a fight they can't win but can't lose either, so it reads clearly as a DPS check.</li>
-                    </ul>
-                    <p>Enemies have weak points, which turns the fight into a puzzle. Precision and timing pay off more than just shooting down the health bar.</p>
-                    <p>Every attack is split into anticipation, attack and recovery. There is no formula, but each phase has a minimum frame count, and the timing has to fit the boss's identity and the flavor of the move. How attacks are sequenced, and how much a player can take, comes partly from design and a lot from playtests.</p>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><img src="/assets/images/synced-boss2.gif" alt="Lambent Mind, phase 1" loading="lazy" /></div>
+                <div class="cs-sub__text">
+                  <h4>Lambent Mind, phase 1: two bosses</h4>
+                  <p>A close-range bruiser and a long-range punisher fight together. They heal each other and flank together, so the squad has to split its attention. If players ignore one of them, the other one punishes them.</p>
                 </div>
-              </details>
-              <details class="more" data-label="synced-gravity">
-                <summary>Example: tuning a gravity pull</summary>
-                <div class="more__body">
-                    <p>One boss pulls players toward it, then deals huge damage to anyone nearby. The mechanic was fine, but the pull force was tricky.</p>
-                    <p>We started with a realistic physics simulation. In playtests, far players were barely affected, and near players could hardly escape. Tweaking the force value only fixed one side or the other.</p>
-                    <p>In the end we went with a mostly linear pull that doesn't change much with distance, and split it over time: strong at the start and the middle, weaker at the end. That way players feel like they made it out alive at the last second.</p>
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><img src="/assets/images/synced-thumb.gif" alt="Lambent Mind, phase 2" loading="lazy" /></div>
+                <div class="cs-sub__text">
+                  <h4>Lambent Mind, phase 2: merged</h4>
+                  <p>The two bosses merge into one bigger, faster boss that keeps the attack patterns from both earlier forms, so the fight becomes a final test of everything players learned in phase 1.</p>
                 </div>
-              </details>
-              <details class="more" data-label="synced-pipeline">
-                <summary>How a boss goes from idea to ship</summary>
-                <div class="more__body">
-                    <p>At NExT we worked as a feature team. I start with the system designer, figuring out what the boss does in the progression loop, since this is a looter shooter. Then I work with concept artists and animators on the boss concept.</p>
-                    <p>Next I build a local demo with existing assets and Blueprints to iterate on. Once it's approved, artists start modeling, rigging and mocap, engineers give me new Blueprint nodes and help with technical problems, and I assemble the boss as a playable demo.</p>
-                    <p>After the second milestone we keep iterating on the moves and animation timing while art adds VFX and sound. When the boss is done, I start on its variations, which is a smaller iteration of its own.</p>
+              </div>
+              <div class="cs-sub cs-sub--text">
+                <div class="cs-sub__text">
+                  <h4>Example: tuning a gravity pull</h4>
+                  <p>One boss pulls players toward it, then deals huge damage to anyone nearby. The mechanic was fine, but the pull force was tricky.</p>
+                  <p>We started with a realistic physics simulation. In playtests, far players were barely affected, and near players could hardly escape. Tweaking the force value only fixed one side or the other.</p>
+                  <p>In the end we went with a mostly linear pull that doesn't change much with distance, and split it over time: strong at the start and the middle, weaker at the end. That way players feel like they made it out alive at the last second.</p>
                 </div>
-              </details>
-            </div>
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><img src="/assets/images/synced-gameplay2.gif" alt="Additional boss" loading="lazy" /></div>
+                <div class="cs-sub__text">
+                  <h4>Enhanced bosses for the end game</h4>
+                  <p>For seasoned players looking for a challenge in the end game, I designed enhanced versions of existing bosses.</p>
+                  <p>Players don't like a pure stat increase, but a stat increase that changes how they play is a good thing. Players also come in with an idea of how to fight a boss they know, so the enhanced version needs new mechanics, within budget, that teach them new ways to fight it.</p>
+                </div>
+              </div>
+              <div class="cs-sub cs-sub--text">
+                <div class="cs-sub__text">
+                  <h4>How a boss goes from idea to ship</h4>
+                  <p>At NExT we worked as a feature team. I start with the system designer, figuring out what the boss does in the progression loop, since this is a looter shooter. Then I work with concept artists and animators on the boss concept.</p>
+                  <p>Next I build a local demo with existing assets and Blueprints to iterate on. Once it's approved, artists start modeling, rigging and mocap, engineers give me new Blueprint nodes and help with technical problems, and I assemble the boss as a playable demo.</p>
+                  <p>After the second milestone we keep iterating on the moves and animation timing while art adds VFX and sound. When the boss is done, I start on its variations, which is a smaller iteration of its own.</p>
+                </div>
+              </div>
           </div>
-
-          <div class="mm-subhead">
-            <p class="label">Boss design example</p>
-            <h3>Lambent Mind, the Season 1 finale</h3>
-            <p>A two-phase fight: first two bosses that work together, then one merged boss that tests everything from phase 1.</p>
-          </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img
-                src="/assets/images/synced-boss1.gif"
-                alt="Lambent Mind phase 1"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/synced-boss2.gif"
-                alt="Lambent Mind phase 1"
-                loading="lazy"
-              />
-            </div>
-            <div class="spread__text">
-              <h3>Phase 1: two bosses</h3>
-              <p>A close-range bruiser and a long-range punisher fight together.</p>
-              <details class="more" data-label="synced-p1">
-                <summary>How phase 1 plays</summary>
-                <div class="more__body">
-                    <p>They heal each other and flank together, so the squad has to split its attention. If players ignore one of them, the other one punishes them.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img
-                src="/assets/images/synced-thumb.gif"
-                alt="Lambent Mind phase 2"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/synced-gameplay1.gif"
-                alt="Lambent Mind phase 2"
-                loading="lazy"
-              />
-            </div>
-            <div class="spread__text">
-              <h3>Phase 2: merged</h3>
-              <p>The two bosses merge into one bigger, faster boss.</p>
-              <details class="more" data-label="synced-p2">
-                <summary>How phase 2 plays</summary>
-                <div class="more__body">
-                    <p>It keeps the attack patterns from both earlier forms, so the fight becomes a final test of everything players learned in phase 1.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img
-                src="/assets/images/synced-gameplay2.gif"
-                alt="Additional boss"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/synced-gameplay3.gif"
-                alt="Additional boss"
-                loading="lazy"
-              />
-            </div>
-            <div class="spread__text">
-              <h3>Additional bosses</h3>
-              <p>Other bosses I designed for Season 1 and the live updates, built on the same idea of a puzzle inside the fight.</p>
-              <details class="more" data-label="synced-enhanced">
-                <summary>Enhanced bosses for the end game</summary>
-                <div class="more__body">
-                    <p>For seasoned players looking for a challenge in the end game, I designed enhanced versions of existing bosses.</p>
-                    <p>Players don't like a pure stat increase, but a stat increase that changes how they play is a good thing. Players also come in with an idea of how to fight a boss they know, so the enhanced version needs new mechanics, within budget, that teach them new ways to fight it.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2>The <em>Rift</em> System</h2>
+          <span class="label">02</span>
+          <h2>The Rift system</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-<div class="spread__media">
-              <div class="v">
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">Rifts are short challenges inside the open-world Dead Sector, a second loop on top of the regular PvE combat. Each one has random mechanics and drops a piece of the story.</p>
+            <ul class="cs-facts">
+            <li>30 mini-game dungeons with co-op objectives and dynamic loot, built in Unreal Blueprints</li>
+            <li>Launched Sept 8, 2023</li>
+            <li>Co-inventor on 7 patents, mainly the Rift system and the mini-game mechanics</li>
+            </ul>
+          </div>
+          <div class="cs-row__media"><img src="/assets/images/synced-rift1.gif" alt="Rift system" loading="lazy" /></div>
+        </div>
+        <details class="more cs-deep" data-label="deep-02">
+          <summary>Rift breakdown</summary>
+          <div class="more__body">
+              <div class="cs-sub">
+                <div class="cs-sub__media"><img src="/assets/images/synced-dynamic-rifts.png" alt="Dynamic Rifts game flow" loading="lazy" /></div>
+                <div class="cs-sub__text">
+                  <h4>Dynamic Rifts and the story</h4>
+                  <p>The story pieces uncover where the Nano creatures came from. Where Rifts show up and the order players clear them are random, so every player puts the story together in a different order.</p>
+                </div>
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><img src="/assets/images/synced-gameplay4.gif" alt="Rift gameplay" loading="lazy" /></div>
+                <div class="cs-sub__text">
+                  <h4>Experience goal</h4>
+                  <p>Give PvE players controlled challenges on top of the regular open-world combat in the Dead Sector.</p>
+                </div>
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/4JwVanDnpWw"
                   allowfullscreen
                   loading="lazy"
                   title="Rift gameplay"
                 ></iframe>
-              </div>
-              <div class="v">
+              </div><div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/CWS9euqsh7I"
                   allowfullscreen
                   loading="lazy"
                   title="Rift Chaser story"
                 ></iframe>
+              </div></div>
+                <div class="cs-sub__text">
+                  <h4>Gameplay and story trailer</h4>
+                  <p>Rift gameplay footage, and the Rift Chaser story trailer.</p>
+                </div>
               </div>
-              <p class="cap">
-                Rift gameplay (top) · Rift Chaser story trailer (bottom)
-              </p>
-            </div>
-            <div class="spread__text">
-              <h3>Launched Sept 8, 2023</h3>
-              <p>Rifts are short challenges inside the open-world Dead Sector: 30 mini-game dungeons with co-op objectives and dynamic loot, which I built in Unreal Blueprints.</p>
-              <details class="more" data-label="synced-rift">
-                <summary>Patents</summary>
-                <div class="more__body">
-                    <p>I'm a co-inventor on 7 patents related to this work, mainly the Rift system and the mini-game mechanics.</p>
-                </div>
-              </details>
-            </div>
           </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img
-                src="/assets/images/synced-gameplay4.gif"
-                alt="Rift gameplay"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/synced-rift1.gif"
-                alt="Rift system"
-                loading="lazy"
-              />
-            </div>
-            <div class="spread__text">
-              <h3>Experience goal</h3>
-              <p>A second loop inside the main map.</p>
-              <details class="more" data-label="synced-goal">
-                <summary>More</summary>
-                <div class="more__body">
-                    <p>Rifts give PvE players controlled challenges on top of the regular open-world combat in the Dead Sector.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img
-                src="/assets/images/synced-dynamic-rifts.png"
-                alt="Dynamic Rifts game flow"
-                loading="lazy"
-              />
-              <p class="cap">Dynamic Rifts, core game flow</p>
-            </div>
-            <div class="spread__text">
-              <h3>Dynamic Rifts</h3>
-              <p>Random mechanics keep each Rift fresh, and each one drops a piece of the story.</p>
-              <details class="more" data-label="synced-dyn">
-                <summary>How the story works</summary>
-                <div class="more__body">
-                    <p>The story pieces uncover where the Nano creatures came from. Where Rifts show up and the order players clear them are random, so every player puts the story together in a different order.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 03 · Internship</span>
-          <h2>VR <em>Training</em></h2>
+          <span class="label">03</span>
+          <h2>VR Training <em>(internship)</em></h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-<div class="spread__media">
-              <div class="v">
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">During my 2021 internship I designed the VR Training level: one room where players learn the game, test loadouts and take on challenges.</p>
+            <ul class="cs-facts">
+            <li>Onboarding for nanos, perks and weapons</li>
+            <li>Loadout testing on dummies, including gear players haven't unlocked yet</li>
+            <li>Movement and combat challenges with leaderboards</li>
+            </ul>
+          </div>
+          <div class="cs-row__media"><img src="/assets/images/synced-vr-challenges.gif" alt="VR Training challenges" loading="lazy" /></div>
+        </div>
+        <details class="more cs-deep" data-label="deep-03">
+          <summary>VR Training breakdown</summary>
+          <div class="more__body">
+              <div class="cs-sub">
+                <div class="cs-sub__media"><img src="/assets/images/synced-vr-onboarding.gif" alt="VR Training onboarding" loading="lazy" /></div>
+                <div class="cs-sub__text">
+                  <h4>Onboarding</h4>
+                  <p>A short tutorial on nanos, perks and weapons, so players know how to get the most out of the room.</p>
+                </div>
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><img src="/assets/images/synced-vr-loadout.gif" alt="VR Training loadout" loading="lazy" /></div>
+                <div class="cs-sub__text">
+                  <h4>Loadout testing</h4>
+                  <p>Players try any combination of perks and weapons on test dummies. It also previews gear they haven't unlocked yet, so they can try it before they commit.</p>
+                </div>
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/FGch9E5f5Fk"
                   allowfullscreen
                   loading="lazy"
                   title="VR Training"
                 ></iframe>
+              </div></div>
+                <div class="cs-sub__text">
+                  <h4>Walkthrough</h4>
+                  <p>A video of the whole room.</p>
+                </div>
               </div>
-            </div>
-            <div class="spread__text">
-              <h3>Three functions, one room</h3>
-              <p>During my internship I designed the VR Training level: one room where players learn the game, test loadouts and take on challenges.</p>
-
-            </div>
           </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img
-                src="/assets/images/synced-vr-onboarding.gif"
-                alt="VR Training onboarding"
-                loading="lazy"
-              />
-            </div>
-            <div class="spread__text">
-              <h3>1. Onboarding</h3>
-              <p>Teaches nanos, perks and weapons.</p>
-              <details class="more" data-label="synced-vr1">
-                <summary>More</summary>
-                <div class="more__body">
-                    <p>A short tutorial so players know how to get the most out of the VR Training room.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img
-                src="/assets/images/synced-vr-loadout.gif"
-                alt="VR Training loadout"
-                loading="lazy"
-              />
-            </div>
-            <div class="spread__text">
-              <h3>2. Loadout testing</h3>
-              <p>Try any combination of perks and weapons on test dummies.</p>
-              <details class="more" data-label="synced-vr2">
-                <summary>More</summary>
-                <div class="more__body">
-                    <p>It also previews weapons and perks players haven't unlocked yet, so they can try them before they commit.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img
-                src="/assets/images/synced-vr-challenges.gif"
-                alt="VR Training challenges"
-                loading="lazy"
-              />
-            </div>
-            <div class="spread__text">
-              <h3>3. Skill challenges</h3>
-              <p>Movement and combat challenges, each with a leaderboard.</p>
-              <details class="more" data-label="synced-vr3">
-                <summary>More</summary>
-                <div class="more__body">
-                    <p>The leaderboards give players a reason to come back and improve their time.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
 
       <section class="project-next">

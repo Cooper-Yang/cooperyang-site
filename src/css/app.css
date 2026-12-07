@@ -2608,3 +2608,39 @@ details.more[open] > summary::after { content: '\2212'; }
 .mm-facts details.more > summary { font-size: 1.15rem; font-weight: 800; padding: 1rem 0; }
 .more__media { margin: 0.5rem 0 1rem; }
 .moh-war details.more { margin-top: 0.75rem; }
+
+/* ---------- Case-study chapters (Dec 7): one summary row per chapter, breakdown collapsed ---------- */
+.project-chapter.cs { padding: clamp(2rem, 4vw, 3rem) 0 0; }
+.project-chapter.cs .project-chapter__head {
+  display: flex; align-items: baseline; gap: 1rem; justify-content: flex-start;
+  border-top: 1px solid #000; border-bottom: 0; padding: 1rem 0 1.25rem; margin: 0;
+}
+.project-chapter.cs .project-chapter__head h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); text-align: left; margin: 0; line-height: 1.1; }
+.cs-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.cs-lead { font-size: 1.08rem; line-height: 1.55; margin: 0 0 1rem; max-width: 60ch; }
+.cs-facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--mm-hair); }
+.cs-facts li { padding: 0.6rem 0; border-bottom: 1px solid var(--mm-hair); line-height: 1.45; }
+.cs-row__media img, .cs-row__media video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #f2f2f2; }
+.cs-row__media .moh-figure, .cs-sub__media .moh-figure { margin: 0; border: 1px solid var(--mm-hair); padding: 0.75rem; background: #fff; }
+.cs-row__media svg, .cs-sub__media svg { width: 100%; height: auto; display: block; }
+details.cs-deep { margin-top: 1.5rem; }
+details.cs-deep > summary { font-size: 1.05rem; padding: 0.9rem 0; }
+.cs-sub { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1rem, 2.5vw, 2rem); padding: 1.25rem 0; border-top: 1px solid var(--mm-hair); }
+.cs-sub:first-child { border-top: 0; }
+.cs-sub--text { grid-template-columns: minmax(0, 1fr); }
+.cs-sub--text .cs-sub__text { max-width: 68ch; }
+.cs-sub__text h4 { font-size: 1.1rem; font-weight: 800; margin: 0 0 0.5rem; }
+.cs-sub__text p { margin: 0 0 0.75rem; line-height: 1.55; }
+.cs-sub__text ul { margin: 0 0 0.75rem; padding-left: 1.1rem; }
+.cs-sub__text li { margin: 0 0 0.35rem; }
+.cs-sub__media img { width: 100%; display: block; }
+.cs-sub__media .v { position: relative; aspect-ratio: 16 / 9; margin-bottom: 0.5rem; }
+.cs-sub__media .v iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cs-sub__media .more__media { margin: 0; }
+.project-chapter.cs .mm-facts { margin-top: 0; }
+.project-chapter.cs .moh-gdc { margin-top: 1.25rem; max-width: 900px; }
+@media (max-width: 800px) {
+  .cs-row, .cs-sub { grid-template-columns: minmax(0, 1fr); }
+  .cs-row__media { order: -1; }
+}
+.cs-sub__text ul, details.more .more__body ul { list-style: disc; }

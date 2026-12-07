@@ -99,14 +99,21 @@
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2>The PvE <em>bot</em></h2>
+          <span class="label">01</span>
+          <h2>The PvE bot</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-<figure class="spread__media moh-figure">
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">I designed the bot as a scoring system. Every time something happens in the match, it scores every play it could make and picks the best one.</p>
+            <ul class="cs-facts">
+            <li>Weighs how threatening the player is, its own combos, and a guess at the player's strategy</li>
+            <li>No cheating: it only sees what a player would see</li>
+            <li>Adjustable difficulty</li>
+            </ul>
+          </div>
+          <div class="cs-row__media"><figure class="moh-figure">
               <svg viewBox="0 0 440 310" role="img" aria-label="Diagram of the bot's decision loop: a game event triggers it to score every legal play (generic value by card type plus a hand-tuned branch for about forty named cards), it plays the highest score, and difficulty sets how fast it acts">
                 <defs>
                   <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -138,23 +145,20 @@
                 </g>
               </svg>
               <figcaption>The bot · score every play, take the best</figcaption>
-            </figure>
-            <div class="spread__text">
-              <h3>How the bot decides</h3>
-              <p>I designed the bot as a scoring system. Every time something happens in the match, it scores every play it could make and picks the best one. It looks at how threatening the player is, what combos it can make, and makes a guess at the player's strategy.</p>
-              <details class="more" data-label="moh-bot">
-                <summary>No cheating, and difficulty</summary>
-                <div class="more__body">
-                    <p>The bot only sees what a player would see: the board, its own hand and the cards that have been played. It guesses your strategy from what you've played so far, not from your hand.</p>
-                    <p>Difficulty changes how fast it acts in the real-time match: about 10 seconds on Easy, 4 on Hard and 2 on Extreme.</p>
+            </figure></div>
+        </div>
+        <details class="more cs-deep" data-label="deep-01">
+          <summary>Bot breakdown</summary>
+          <div class="more__body">
+              <div class="cs-sub cs-sub--text">
+                <div class="cs-sub__text">
+                  <h4>No cheating, and difficulty</h4>
+                  <p>The bot only sees the board, its own hand and the cards that have been played. It guesses your strategy from what you've played so far, not from your hand.</p>
+                  <p>Difficulty changes how fast it acts in the real-time match: about 10 seconds on Easy, 4 on Hard and 2 on Extreme.</p>
                 </div>
-              </details>
-              <details class="more" data-label="moh-frozen">
-                <summary>Bug hunt: the frozen bot</summary>
-                <div class="more__body">
-                    <p>In playtests the bot would sometimes just stop playing. It turned out to be a one-character typo: <code>value -= -5000</code> made drawing worth +5000 when its hand was already full, so it kept drawing past the hand limit and then froze.</p>
-                    <p>I fixed the sign and made it read the live hand count instead of a cached one. I also fixed a stack overflow in its graveyard scoring and a stale cache that stalled its turn.</p>
-<div class="more__media">
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><div class="more__media">
               <div class="code-block">
                 <div class="code-block-header">
                   <div class="dots"><span></span><span></span><span></span></div>
@@ -182,64 +186,64 @@
                   <span>C#</span>
                 </div>
               </div>
-            </div>
+            </div></div>
+                <div class="cs-sub__text">
+                  <h4>Bug hunt: the frozen bot</h4>
+                  <p>In playtests the bot would sometimes just stop playing. It turned out to be a one-character typo: <code>value -= -5000</code> made drawing worth +5000 when its hand was already full, so it kept drawing past the hand limit and then froze.</p>
+                  <p>I fixed the sign and made it read the live hand count instead of a cached one. I also fixed a stack overflow in its graveyard scoring and a stale cache that stalled its turn.</p>
                 </div>
-              </details>
-              <details class="more" data-label="moh-spectator">
-                <summary>The debug tool I built for it</summary>
-                <div class="more__body">
-                    <p>To find bugs like this, I built an in-game spectator and free camera that only exists in dev builds. One feature mirrors your board to show exactly what your opponent sees, so we could debug a match from both sides.</p>
+              </div>
+              <div class="cs-sub cs-sub--text">
+                <div class="cs-sub__text">
+                  <h4>The debug tool I built for it</h4>
+                  <p>To find bugs like this, I built an in-game spectator and free camera that only exists in dev builds. One feature mirrors your board to show exactly what your opponent sees, so we could debug a match from both sides.</p>
                 </div>
-              </details>
-            </div>
+              </div>
           </div>
+        </details>
+      </section>
+
+      <section class="project-chapter cs">
+        <header class="project-chapter__head">
+          <span class="label">02</span>
+          <h2>Economy and progression</h2>
+        </header>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">I built the economy and progression around one loop: play matches, earn rewards, open packs, build a better deck.</p>
+            <ul class="cs-facts">
+            <li>Card packs with weighted odds plus pity and guarantee rules</li>
+            <li>Duplicates turn into currency, so a pull is never wasted; two currencies and a soul exchange</li>
+            <li>Level rewards, match rewards and the shop</li>
+            <li>Everything tuned from a designer spreadsheet, so we can rebalance without touching code</li>
+            </ul>
+          </div>
+          <div class="cs-row__media"><video src="/assets/images/moh-deckbuilding.mp4" autoplay muted loop playsinline></video></div>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2>Economy and <em>progression</em></h2>
+          <span class="label">03</span>
+          <h2>Competitive integrity, online and build</h2>
         </header>
-        <div class="project-chapter__body">
-          <p class="type-body" style="margin-bottom: 0.5rem">
-            I built the economy and progression around one loop: play matches, earn rewards, open packs, build a better deck.
-          </p>
-
-          <div class="moh-wars">
-            <div class="moh-war">
-              <h4>Card packs and currencies</h4>
-              <p>Packs roll with weighted odds plus pity and guarantee rules. Duplicates turn into currency, so a pull is never wasted. There are two currencies and a soul exchange.</p>
-              <details class="more" data-label="moh-econ">
-                <summary>How it's tuned</summary>
-                <div class="more__body">
-                    <p>Everything is tuned from a designer spreadsheet, so we can rebalance without touching code.</p>
-                </div>
-              </details>
-            </div>
-            <div class="moh-war">
-              <h4>Progression and the shop</h4>
-              <p>Level rewards, match rewards, the shop and the card pack system.</p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">A competitive card game has to be cheat-proof, so the server owns the game state. But this game is real-time, so it also has to feel instant. Most of my netcode work was about balancing those two.</p>
+            <ul class="cs-facts">
+            <li>Server-authoritative netcode in Unity Netcode for GameObjects, at a 50&nbsp;Hz server tick</li>
+            <li>Client-side prediction so playing a card feels instant</li>
+            <li>Moved hosting and matchmaking from Unity Gaming Services to Azure PlayFab while the game had players</li>
+            <li>One-click builds for iOS, Android, PC and Mac</li>
+            </ul>
           </div>
-
-<div class="spread spread--full">
-            <div class="spread__media">
-              <video src="/assets/images/moh-deckbuilding.mp4" autoplay muted loop playsinline></video>
-              <p class="cap">The deck editor</p>
-            </div>
-          </div>
+          <div class="cs-row__media"><video src="/assets/images/moh-combat.mp4" autoplay muted loop playsinline></video></div>
         </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
-          <h2>Competitive integrity, online and <em>build</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-<figure class="spread__media moh-figure">
+        <details class="more cs-deep" data-label="deep-03">
+          <summary>Netcode and online breakdown</summary>
+          <div class="more__body">
+              <div class="cs-sub">
+                <div class="cs-sub__media"><figure class="moh-figure">
               <svg viewBox="0 0 440 452" role="img" aria-label="Diagram of the server-authoritative flow: a player's ServerRpc reaches the server, which validates and performs the action immediately; it then sends a per-recipient redacted payload and replicates the 50Hz tick via a NetworkVariable; clients queue the action by tick and replay it in a catch-up loop">
                 <defs>
                   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -287,29 +291,15 @@
                 </g>
               </svg>
               <figcaption>Server authority · perform now, replay by tick</figcaption>
-            </figure>
-            <div class="spread__text">
-              <h3>Keeping a real-time match fair</h3>
-              <p>A competitive card game has to be cheat-proof, so the server owns the game state. But this game is real-time, so it also has to feel instant. Those two goals pull against each other, and most of my netcode work was about balancing them.</p>
-              <details class="more" data-label="moh-netcode">
-                <summary>How the server side works</summary>
-                <div class="more__body">
-                    <p>It's built on Unity Netcode for GameObjects with a dedicated server. Every player action is a request to the server, which checks it, runs it and sends the result back. Each player only gets the information they're allowed to see.</p>
-                    <p>The server ticks at 50&nbsp;Hz and doesn't wait for animations. If a client falls a few ticks behind, it catches up by replaying the actions it missed in order, with a cap so a bad connection can't snowball.</p>
+            </figure></div>
+                <div class="cs-sub__text">
+                  <h4>How the server side works</h4>
+                  <p>Every player action is a request to the server, which checks it, runs it and sends the result back. Each player only gets the information they're allowed to see.</p>
+                  <p>The server ticks at 50&nbsp;Hz and doesn't wait for animations. If a client falls a few ticks behind, it catches up by replaying the actions it missed in order, with a cap so a bad connection can't snowball.</p>
                 </div>
-              </details>
-            </div>
-          </div>
-
-<div class="spread spread--full">
-            <div class="spread__media">
-              <video src="/assets/images/moh-combat.mp4" autoplay muted loop playsinline></video>
-              <p class="cap">On the board · a real-time 1v1 the server decides</p>
-            </div>
-          </div>
-
-          <div class="spread">
-<figure class="spread__media moh-figure">
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><figure class="moh-figure">
               <svg viewBox="0 0 440 430" role="img" aria-label="Diagram of client prediction: a card is checked against displayed resources, then the local animation and the server RPC fork in parallel; the result reconciles through the tick queue, branching to confirm (refresh the card, no re-animate) or reject (roll back to hand), with a 5 second timeout">
                 <defs>
                   <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -360,22 +350,15 @@
                 </g>
               </svg>
               <figcaption>Client prediction · predict in parallel, reconcile by tick</figcaption>
-            </figure>
-            <div class="spread__text">
-              <h3>Making it feel instant</h3>
-              <p>When you play a card, it plays on your screen right away while the server checks it.</p>
-              <details class="more" data-label="moh-predict">
-                <summary>Confirm or roll back</summary>
-                <div class="more__body">
-                    <p>If the server confirms, the card swaps to the real one without playing the animation again. If the server rejects it, the card goes back to your hand. Prediction only changes visuals, never the real game state.</p>
-                    <p>To make this work, I removed the old setup where the server paused to wait for client animations.</p>
+            </figure></div>
+                <div class="cs-sub__text">
+                  <h4>Client-side prediction</h4>
+                  <p>When you play a card, it plays on your screen right away while the server checks it. If the server confirms, the card swaps to the real one without playing the animation again. If the server rejects it, the card goes back to your hand. Prediction only changes visuals, never the real game state.</p>
+                  <p>To make this work, I removed the old setup where the server paused to wait for client animations.</p>
                 </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="spread">
-<div class="spread__media">
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><div class="spread__media">
               <div class="code-block">
                 <div class="code-block-header">
                   <div class="dots"><span></span><span></span><span></span></div>
@@ -403,21 +386,14 @@
                   <span>C#</span>
                 </div>
               </div>
-            </div>
-            <div class="spread__text">
-              <h3>Moving to Azure PlayFab</h3>
-              <p>Partway through development we moved hosting and matchmaking from Unity Gaming Services to Azure PlayFab, while the game already had players.</p>
-              <details class="more" data-label="moh-backend">
-                <summary>How the move stayed safe</summary>
-                <div class="more__body">
-                    <p>I put both backends behind one interface, so the game never knew which one it was running on. We ran both side by side, moved traffic over to PlayFab, then removed the Unity path.</p>
+            </div></div>
+                <div class="cs-sub__text">
+                  <h4>Moving to Azure PlayFab</h4>
+                  <p>I put both backends behind one interface, so the game never knew which one it was running on. We ran both side by side, moved traffic over to PlayFab, then removed the Unity path.</p>
                 </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="spread">
-<figure class="spread__media moh-figure">
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><figure class="moh-figure">
               <svg viewBox="0 0 440 300" role="img" aria-label="Diagram of the fleet: the client ladder (anonymous login, create ticket, poll every six seconds, matched to an IP and port, start client) runs in parallel with the server ladder (boot as server, GSDK callbacks and heartbeat, ready for players standing by, await allocation, bind transport and start server); the two meet at a UDP connect that starts the match">
                 <defs>
                   <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -457,56 +433,30 @@
                 </g>
               </svg>
               <figcaption>The fleet · two ladders meet at the connect</figcaption>
-            </figure>
-            <div class="spread__text">
-              <h3>Hosting and matchmaking</h3>
-              <p>Matchmaking runs through PlayFab queues for ranked, private and solo vs bot matches.</p>
-              <details class="more" data-label="moh-deploy">
-                <summary>Servers and the release tool</summary>
-                <div class="more__body">
-                    <p>A server registers with PlayFab, waits to be assigned a match, then opens its own port so several servers can share one machine. Idle servers shut themselves down after 30 seconds.</p>
-                    <p>I wrote a Python release tool that packages the Linux server, uploads it, creates the build and switches the live matchmaking queues over. It can also scale capacity, connect to a running server and pull logs.</p>
+            </figure></div>
+                <div class="cs-sub__text">
+                  <h4>Hosting and matchmaking</h4>
+                  <p>Matchmaking runs through PlayFab queues for ranked, private and solo vs bot matches. A server registers with PlayFab, waits to be assigned a match, then opens its own port so several servers can share one machine. Idle servers shut themselves down after 30 seconds.</p>
+                  <p>I wrote a Python release tool that packages the Linux server, uploads it, creates the build and switches the live matchmaking queues over.</p>
                 </div>
-              </details>
-            </div>
-          </div>
-
-<div class="spread spread--full">
-            <div class="spread__media">
-              <video src="/assets/images/moh-loadgame.mp4" autoplay muted loop playsinline></video>
-              <p class="cap">Loading into a match · matchmade, allocated, connected</p>
-            </div>
-          </div>
-
-          <div class="spread">
-<div class="spread__media">
-              <img src="/assets/images/moh-buildconsole.jpg" alt="The MOH Build Console in the Unity editor" loading="lazy" style="width: auto; max-height: 600px; display: block; margin: 0 auto" />
-              <p class="cap">The Build Console in the Unity editor</p>
-            </div>
-            <div class="spread__text">
-              <h3>One-click builds</h3>
-              <p>Builds for iOS, Android, PC and Mac come out of one Build Console window in the Unity editor.</p>
-              <details class="more" data-label="moh-console">
-                <summary>More</summary>
-                <div class="more__body">
-                    <p>You pick Dev or Prod, the targets and build flags like skip tutorial or unlock all cards, then build, package and deploy. Device builds strip about 1.5&nbsp;GB of card art they don't need.</p>
+              </div>
+              <div class="cs-sub">
+                <div class="cs-sub__media"><img src="/assets/images/moh-buildconsole.jpg" alt="The MOH Build Console in the Unity editor" loading="lazy" style="width: auto; max-height: 600px; display: block; margin: 0 auto" /></div>
+                <div class="cs-sub__text">
+                  <h4>One-click builds</h4>
+                  <p>Builds for every platform come out of one Build Console window in the Unity editor. You pick Dev or Prod, the targets and build flags like skip tutorial or unlock all cards, then build, package and deploy. Device builds strip about 1.5&nbsp;GB of card art they don't need.</p>
                 </div>
-              </details>
-            </div>
+              </div>
           </div>
-        </div>
+        </details>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 04</span>
-          <h2>Fun facts from <em>development</em></h2>
+          <span class="label">04</span>
+          <h2>Fun facts from development</h2>
         </header>
-        <div class="project-chapter__body">
-          <p class="type-body" style="margin-bottom: 0.5rem">
-            A few stories from development. Open any of them for the details.
-          </p>
-          <div class="mm-facts">
+        <div class="mm-facts">
             <details class="more" data-label="moh-fact-azathoth">
               <summary>The invincible Azathoth card</summary>
               <div class="more__body">
@@ -541,33 +491,15 @@
               </div>
             </details>
           </div>
-        </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 05</span>
-          <h2>Shown in the <em>wild</em></h2>
+          <span class="label">05</span>
+          <h2>Shown in the wild</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-<div class="spread__media">
-              <img src="/assets/images/moh-trailer-2.jpg" alt="Trailer still" loading="lazy" />
-              <p class="cap">From the trailer</p>
-            </div>
-            <div class="spread__text">
-              <h3>The pitch</h3>
-              <p>A fast, real-time card battler built on public-domain horror. You build a deck from history's horror authors, mix their works, and duel.</p>
-
-            </div>
-          </div>
-
-<div class="spread spread--full">
-            <div class="spread__text">
-              <h3>Played by real people</h3>
-              <p class="moh-lead">We showed playable builds at GDC 2026 and an expo, in front of strangers. The game was a DevGAMM 2026 nominee, a Student Games Festival finalist and part of Game Foundry at Summer Game Fest 2026.</p>
-            </div>
-            <div class="moh-gdc">
+        <p class="cs-lead">We showed playable builds at GDC 2026 and an expo, in front of strangers. The game was a DevGAMM 2026 nominee, a Student Games Festival finalist and part of Game Foundry at Summer Game Fest 2026.</p>
+        <div class="moh-gdc">
               <figure class="moh-gdc__item moh-gdc__item--portrait">
                 <img src="/assets/images/moh-gdc-1.jpg" alt="The Masterworks of Horror booth on the GDC show floor" loading="lazy" />
                 <figcaption class="cap">GDC · the booth</figcaption>
@@ -577,21 +509,6 @@
                 <figcaption class="cap">GDC · the team on the floor</figcaption>
               </figure>
             </div>
-          </div>
-
-          <div class="spread">
-<div class="spread__media spread__media--2">
-              <img src="/assets/images/moh-trailer-1.jpg" alt="Trailer still" loading="lazy" />
-              <img src="/assets/images/moh-expo-2.jpg" alt="In-game" loading="lazy" />
-              <p class="cap">Trailer still · in-game</p>
-            </div>
-            <div class="spread__text">
-              <h3>What I learned</h3>
-              <p>How to balance competitive fairness with real-time feel, and how to make a bot that plays fair and still feels like a real opponent.</p>
-
-            </div>
-          </div>
-        </div>
       </section>
 
       <section class="project-next">
