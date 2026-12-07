@@ -16,8 +16,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <script type="module" crossorigin src="/assets/app-D2uk88I9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-9Ttsm_PU.css">
+    <script type="module" crossorigin src="/assets/app-CECXpxER.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app-B7f36YDx.css">
   </head>
   <body>
     <header class="top-bar">
@@ -71,7 +71,7 @@
           <p>
             SYNCED is a co-op looter shooter from NExT Studios where players fight alongside
             tamed Nano companions. I was a combat designer on the boss feature team from
-            pre-launch to Season 2, and I interned on the game in 2021.
+            pre-launch to Season 2, and I interned on the same team in 2021, a year before they hired me full-time.
           </p>
           <p>
             One of my bosses, Lambent Mind, was the Season 1 finale. After Season 1, the
@@ -102,75 +102,85 @@
           <div class="cs-row__text">
             <p class="cs-lead">I design every boss around the experience I want players to have and the player skill I want to test. SYNCED bosses close distance and switch targets fast, so the squad has to keep moving instead of standing still and shooting.</p>
             <ul class="cs-facts">
-            <li>6 boss encounters and multiple common enemies, built with behavior trees in Unreal Blueprints</li>
-            <li>The Season 1 finale boss, <strong>Lambent Mind</strong></li>
-            <li>Enhanced boss versions for seasoned players in the end game</li>
+            <li>6 boss encounters and multiple common enemies, including the Season 1 finale boss <strong>Lambent Mind</strong> and enhanced versions for seasoned players in the end game</li>
+            <li>Built with behavior trees in Unreal Blueprints</li>
             </ul>
           </div>
           <div class="cs-row__media"><img src="/assets/images/synced-boss1.gif" alt="Lambent Mind, phase 1" loading="lazy" /></div>
         </div>
-        <details class="more cs-deep" data-label="deep-01">
-          <summary>Boss design breakdown</summary>
+        <details class="more" data-label="synced-build">
+          <summary>How I build a fight</summary>
           <div class="more__body">
-              <div class="cs-sub">
-                <div class="cs-sub__media"><div class="v">
+                  <p>Each fight focuses on one or two of these:</p>
+                  <ul>
+                    <li><strong>Team work:</strong> attacks that need teammates to sequence their actions, shoot the same target in a short window, or shoot different targets at different times.</li>
+                    <li><strong>Movement:</strong> I use the level a lot, with telegraphs and attacks from different positions and obstacles that block players.</li>
+                    <li><strong>DPS checks:</strong> the big move is very clear visually, and under-leveled players don't get stuck in a fight they can't win but can't lose either.</li>
+                  </ul>
+                  <p>Some bosses have weak points that switch on and off, which turns the fight into a puzzle. Hitting them at the right time pays off more than just shooting down the health bar.</p>
+                  <p>Every attack is split into anticipation, attack and recovery:</p>
+                  <div class="atk" role="img" aria-label="An attack split into anticipation, attack and recovery">
+                    <div class="atk__bar">
+                      <div class="atk__seg atk__seg--a" style="flex:4"><b>Anticipation</b><span>the telegraph: readable posing, a minimum frame count</span></div>
+                      <div class="atk__seg atk__seg--h" style="flex:1.6"><b>Attack</b><span>hit detection, hit feedback</span></div>
+                      <div class="atk__seg atk__seg--r" style="flex:4"><b>Recovery</b><span>the punish window; when it can be interrupted</span></div>
+                    </div>
+                  </div>
+                  <p>NExT already had an attack standard covering these: a minimum frame count for each phase, readability and posing, hit feedback and when an attack can be interrupted, and hit detection. I worked within it on SYNCED. Inside those rules, the timing has to fit the boss's identity and the flavor of the move, and how much pressure players can take comes partly from design and a lot from playtests.</p>
+          </div>
+        </details>
+        <details class="more" data-label="synced-lambent">
+          <summary>Example: Lambent Mind, the Season 1 finale</summary>
+          <div class="more__body">
+<div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/HALd-z7TjXM"
                   allowfullscreen
                   loading="lazy"
                   title="Lambent Mind walkthrough"
                 ></iframe>
-              </div></div>
-                <div class="cs-sub__text">
-                  <h4>How I build a fight</h4>
-                  <p>It starts with the skill I want to test:</p>
-                  <ul>
-                    <li><strong>Team work:</strong> attacks that need teammates to sequence their actions, shoot the same target in a short window, or shoot different targets at different times.</li>
-                    <li><strong>Movement:</strong> I use the level a lot, with telegraphs and attacks from different positions and obstacles that block players.</li>
-                    <li><strong>DPS checks:</strong> the big move is very clear visually, and under-leveled players don't get stuck in a fight they can't win but can't lose either.</li>
-                  </ul>
-                  <p>Enemies have weak points, which turns the fight into a puzzle. Precision and timing pay off more than just shooting down the health bar.</p>
-                  <p>Every attack is split into anticipation, attack and recovery. There is no formula, but each phase has a minimum frame count, and the timing has to fit the boss's identity and the flavor of the move. How attacks are sequenced, and how much a player can take, comes partly from design and a lot from playtests.</p>
-                </div>
               </div>
-              <div class="cs-sub">
-                <div class="cs-sub__media"><img src="/assets/images/synced-boss2.gif" alt="Lambent Mind, phase 1" loading="lazy" /></div>
-                <div class="cs-sub__text">
-                  <h4>Lambent Mind, phase 1: two bosses</h4>
-                  <p>A close-range bruiser and a long-range punisher fight together. They heal each other and flank together, so the squad has to split its attention. If players ignore one of them, the other one punishes them.</p>
-                </div>
-              </div>
-              <div class="cs-sub">
-                <div class="cs-sub__media"><img src="/assets/images/synced-thumb.gif" alt="Lambent Mind, phase 2" loading="lazy" /></div>
-                <div class="cs-sub__text">
-                  <h4>Lambent Mind, phase 2: merged</h4>
-                  <p>The two bosses merge into one bigger, faster boss that keeps the attack patterns from both earlier forms, so the fight becomes a final test of everything players learned in phase 1.</p>
-                </div>
-              </div>
-              <div class="cs-sub cs-sub--text">
-                <div class="cs-sub__text">
-                  <h4>Example: tuning a gravity pull</h4>
-                  <p>One boss pulls players toward it, then deals huge damage to anyone nearby. The mechanic was fine, but the pull force was tricky.</p>
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/synced-boss2.gif" alt="Lambent Mind, phase 1" loading="lazy" />
+                      <h4>Phase 1: two bosses</h4>
+                      <p>A close-range bruiser and a long-range punisher fight together. They heal each other and flank together, so the squad has to split its attention. If players ignore one of them, the other one punishes them.</p>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/synced-thumb.gif" alt="Lambent Mind, phase 2" loading="lazy" />
+                      <h4>Phase 2: merged</h4>
+                      <p>The two bosses merge into one bigger, faster boss that keeps the attack patterns from both earlier forms, so the fight becomes a final test of everything players learned in phase 1.</p>
+                    </div>
+                  </div>
+                  <h4>One of its moves: the gravity pull</h4>
+                  <p>Lambent Mind pulls players toward it, then deals huge damage to anyone nearby. The mechanic was fine, but the pull force was tricky.</p>
                   <p>We started with a realistic physics simulation. In playtests, far players were barely affected, and near players could hardly escape. Tweaking the force value only fixed one side or the other.</p>
                   <p>In the end we went with a mostly linear pull that doesn't change much with distance, and split it over time: strong at the start and the middle, weaker at the end. That way players feel like they made it out alive at the last second.</p>
-                </div>
-              </div>
-              <div class="cs-sub">
-                <div class="cs-sub__media"><img src="/assets/images/synced-gameplay2.gif" alt="Additional boss" loading="lazy" /></div>
-                <div class="cs-sub__text">
-                  <h4>Enhanced bosses for the end game</h4>
+          </div>
+        </details>
+        <details class="more" data-label="synced-enhanced">
+          <summary>Enhanced bosses for the end game</summary>
+          <div class="more__body">
+                  <img src="/assets/images/synced-gameplay2.gif" alt="Enhanced boss" loading="lazy" />
                   <p>For seasoned players looking for a challenge in the end game, I designed enhanced versions of existing bosses.</p>
                   <p>Players don't like a pure stat increase, but a stat increase that changes how they play is a good thing. Players also come in with an idea of how to fight a boss they know, so the enhanced version needs new mechanics, within budget, that teach them new ways to fight it.</p>
-                </div>
-              </div>
-              <div class="cs-sub cs-sub--text">
-                <div class="cs-sub__text">
-                  <h4>How a boss goes from idea to ship</h4>
-                  <p>At NExT we worked as a feature team. I start with the system designer, figuring out what the boss does in the progression loop, since this is a looter shooter. Then I work with concept artists and animators on the boss concept.</p>
-                  <p>Next I build a local demo with existing assets and Blueprints to iterate on. Once it's approved, artists start modeling, rigging and mocap, engineers give me new Blueprint nodes and help with technical problems, and I assemble the boss as a playable demo.</p>
-                  <p>After the second milestone we keep iterating on the moves and animation timing while art adds VFX and sound. When the boss is done, I start on its variations, which is a smaller iteration of its own.</p>
-                </div>
-              </div>
+          </div>
+        </details>
+        <details class="more" data-label="synced-pipeline">
+          <summary>How a boss goes from idea to ship</summary>
+          <div class="more__body">
+                  <ol class="flow">
+                    <li><b>Role</b><span>with the system designer: where the boss sits in the progression loop</span></li>
+                    <li><b>Concept</b><span>with concept artists and animators</span></li>
+                    <li><b>Local demo</b><span>existing assets and Blueprints</span></li>
+                    <li><b>Approval</b></li>
+                    <li><b>Production</b><span>modeling, rigging, mocap; new Blueprint nodes from engineers</span></li>
+                    <li><b>Playable demo</b><span>second milestone</span></li>
+                    <li><b>Iterate</b><span>moves and timing, while art adds VFX and sound</span></li>
+                    <li><b>Variations</b></li>
+                  </ol>
+                  <p>At NExT we worked as a feature team. I start with the system designer on what the boss does in the progression loop, since this is a looter shooter, then work with concept artists and animators on the concept. I build a local demo with existing assets and Blueprints to iterate on.</p>
+                  <p>Once it's approved, artists start modeling, rigging and mocap, engineers give me new Blueprint nodes and help with technical problems, and I assemble the boss as a playable demo. After the second milestone we keep iterating on the moves and animation timing while art adds VFX and sound. When the boss is done, I start on its variations.</p>
           </div>
         </details>
       </section>
@@ -236,11 +246,11 @@
       <section class="project-chapter cs">
         <header class="project-chapter__head">
           <span class="label">03</span>
-          <h2>VR Training <em>(internship)</em></h2>
+          <h2>VR Training <em>(2021 internship)</em></h2>
         </header>
         <div class="cs-row">
           <div class="cs-row__text">
-            <p class="cs-lead">During my 2021 internship I designed the VR Training level: one room where players learn the game, test loadouts and take on challenges.</p>
+            <p class="cs-lead">In summer 2021, a year before Tencent hired me full-time, I interned on the SYNCED team and designed the VR Training level: one room where players learn the game, test loadouts and take on challenges.</p>
             <ul class="cs-facts">
             <li>Onboarding for nanos, perks and weapons</li>
             <li>Loadout testing on dummies, including gear players haven't unlocked yet</li>
