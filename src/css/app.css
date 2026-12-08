@@ -2782,3 +2782,11 @@ details.more > .more__body { padding: 1rem 0 0.5rem; }
 .snip figcaption span { flex: 1 1 100%; order: 3; }
 .snip code { font-size: 0.74rem; }
 @media (max-width: 900px) { .snips { grid-template-columns: minmax(0, 1fr); } }
+/* code syntax colors */
+.snip .tk-com{color:#6e7781;font-style:italic}
+.snip .tk-kw{color:#cf222e}
+.snip .tk-ty{color:#953800}
+.snip .tk-fn{color:#8250df}
+.snip .tk-num{color:#0550ae}
+.snip .tk-str{color:#0a3069}
+details.more .snips{margin-top:0}

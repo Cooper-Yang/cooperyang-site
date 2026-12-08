@@ -225,103 +225,108 @@
 
           </div>
         </div>
+        <details class="more" data-label="vect0r-snippets">
+          <summary><span class="more__t"><b>Code snippets</b><small>Rocket explosion · recoil · round phases · coin pickup</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
         <div class="snips">
             <figure class="snip">
               <figcaption><b>Rocket explosion</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Weapons/RocketProjectile.cs" target="_blank" rel="noopener">View file &#8599;</a><span>Damage on the server, knockback to the hit player's client, hit marker to the shooter.</span></figcaption>
-              <pre><code>// RocketProjectile.cs, on the server
-float falloff = Mathf.Clamp01(1 - (distance / damageRadius));
-int damageToApply = Mathf.RoundToInt(damage * falloff);
+              <pre><code><span class="tk-com">// RocketProjectile.cs, on the server</span>
+<span class="tk-kw">float</span> falloff = <span class="tk-ty">Mathf</span>.<span class="tk-fn">Clamp01</span>(<span class="tk-num">1</span> - (distance / damageRadius));
+<span class="tk-kw">int</span> damageToApply = <span class="tk-ty">Mathf</span>.<span class="tk-fn">RoundToInt</span>(damage * falloff);
 
-// Knockback goes only to the hit player&#x27;s client,
-// since each player&#x27;s movement runs on their own machine.
-ulong targetClientId =
-    character.GetComponent&lt;NetworkObject&gt;().OwnerClientId;
-var toTarget = new ClientRpcParams {
-    Send = new ClientRpcSendParams {
-        TargetClientIds = new[] { targetClientId } }
+<span class="tk-com">// Knockback goes only to the hit player&#x27;s client,</span>
+<span class="tk-com">// since each player&#x27;s movement runs on their own machine.</span>
+<span class="tk-kw">ulong</span> targetClientId =
+    character.<span class="tk-fn">GetComponent</span>&lt;<span class="tk-ty">NetworkObject</span>&gt;().<span class="tk-ty">OwnerClientId</span>;
+<span class="tk-kw">var</span> toTarget = <span class="tk-kw">new</span> <span class="tk-ty">ClientRpcParams</span> {
+    <span class="tk-ty">Send</span> = <span class="tk-kw">new</span> <span class="tk-ty">ClientRpcSendParams</span> {
+        <span class="tk-ty">TargetClientIds</span> = <span class="tk-kw">new</span>[] { targetClientId } }
 };
-character.ApplyKnockbackClientRpc(knockbackVelocity,
+character.<span class="tk-fn">ApplyKnockbackClientRpc</span>(knockbackVelocity,
     knockbackGravityMultiplier, knockbackDuration, toTarget);
 
-// The server applies damage; the marker goes to the shooter.
-bool isKill = targetHealth.currentHealth.Value - damageToApply &lt;= 0;
-targetHealth.TakeDamageServerRpc(damageToApply);
-if (isKill) shooterWeapon.DisplayKillMarkerClientRpc(toShooter);
-else        shooterWeapon.DisplayHitMarkerClientRpc(toShooter);</code></pre>
+<span class="tk-com">// The server applies damage; the marker goes to the shooter.</span>
+<span class="tk-kw">bool</span> isKill = targetHealth.currentHealth.<span class="tk-ty">Value</span> - damageToApply &lt;= <span class="tk-num">0</span>;
+targetHealth.<span class="tk-fn">TakeDamageServerRpc</span>(damageToApply);
+<span class="tk-kw">if</span> (isKill) shooterWeapon.<span class="tk-fn">DisplayKillMarkerClientRpc</span>(toShooter);
+<span class="tk-kw">else</span>        shooterWeapon.<span class="tk-fn">DisplayHitMarkerClientRpc</span>(toShooter);</code></pre>
             </figure>
             <figure class="snip">
               <figcaption><b>Recoil that keeps your momentum</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Movement/SurfCharacter.cs" target="_blank" rel="noopener">View file &#8599;</a><span>The owning client blends knockback into its own movement.</span></figcaption>
-              <pre><code>// SurfCharacter.cs, on the owning client
-[ClientRpc]
-public void ApplyRecoilKnockbackClientRpc(
-    Vector3 knockbackVelocity, float gravityMultiplier,
-    float duration, ClientRpcParams clientRpcParams = default)
+              <pre><code><span class="tk-com">// SurfCharacter.cs, on the owning client</span>
+[<span class="tk-ty">ClientRpc</span>]
+<span class="tk-kw">public</span> <span class="tk-kw">void</span> <span class="tk-fn">ApplyRecoilKnockbackClientRpc</span>(
+    <span class="tk-ty">Vector3</span> knockbackVelocity, <span class="tk-kw">float</span> gravityMultiplier,
+    <span class="tk-kw">float</span> duration, <span class="tk-ty">ClientRpcParams</span> clientRpcParams = <span class="tk-kw">default</span>)
 {
-    if (IsOwner)
+    <span class="tk-kw">if</span> (<span class="tk-ty">IsOwner</span>)
     {
-        // Blend recoil into the current velocity instead of
-        // replacing it, so a shotgun blast or rocket jump
-        // keeps your momentum.
-        Vector3 currentVelocity = _localMoveData.velocity;
-        Vector3 resultVelocity =
-            (currentVelocity * 0.8f) + knockbackVelocity;
+        <span class="tk-com">// Blend recoil into the current velocity instead of</span>
+        <span class="tk-com">// replacing it, so a shotgun blast or rocket jump</span>
+        <span class="tk-com">// keeps your momentum.</span>
+        <span class="tk-ty">Vector3</span> currentVelocity = _localMoveData.velocity;
+        <span class="tk-ty">Vector3</span> resultVelocity =
+            (currentVelocity * <span class="tk-num">0.8f</span>) + knockbackVelocity;
 
-        float maxSpeed = 100f;
-        if (resultVelocity.magnitude &gt; maxSpeed)
+        <span class="tk-kw">float</span> maxSpeed = <span class="tk-num">100f</span>;
+        <span class="tk-kw">if</span> (resultVelocity.magnitude &gt; maxSpeed)
             resultVelocity = resultVelocity.normalized * maxSpeed;
-        // ...
+        <span class="tk-com">// ...</span>
     }
 }</code></pre>
             </figure>
             <figure class="snip">
               <figcaption><b>Round phases</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/GameManager.cs" target="_blank" rel="noopener">View file &#8599;</a><span>The server owns the prep, fight and reset loop; every client follows it.</span></figcaption>
-              <pre><code>// GameManager.cs: the round loop lives on the server
-public NetworkVariable&lt;GamePhase&gt; currentPhase =
-    new NetworkVariable&lt;GamePhase&gt;(GamePhase.StartScreen,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server);
+              <pre><code><span class="tk-com">// GameManager.cs: the round loop lives on the server</span>
+<span class="tk-kw">public</span> <span class="tk-ty">NetworkVariable</span>&lt;<span class="tk-ty">GamePhase</span>&gt; currentPhase =
+    <span class="tk-kw">new</span> <span class="tk-fn">NetworkVariable</span>&lt;<span class="tk-ty">GamePhase</span>&gt;(<span class="tk-ty">GamePhase</span>.<span class="tk-ty">StartScreen</span>,
+        <span class="tk-ty">NetworkVariableReadPermission</span>.<span class="tk-ty">Everyone</span>,
+        <span class="tk-ty">NetworkVariableWritePermission</span>.<span class="tk-ty">Server</span>);
 
-private void SetGamePhase(GamePhase newPhase)
+<span class="tk-kw">private</span> <span class="tk-kw">void</span> <span class="tk-fn">SetGamePhase</span>(<span class="tk-ty">GamePhase</span> newPhase)
 {
-    if (!IsServer) return;   // only the server changes the phase
-    currentPhase.Value = newPhase;   // syncs to every client
+    <span class="tk-kw">if</span> (!<span class="tk-ty">IsServer</span>) <span class="tk-kw">return</span>;   <span class="tk-com">// only the server changes the phase</span>
+    currentPhase.<span class="tk-ty">Value</span> = newPhase;   <span class="tk-com">// syncs to every client</span>
 }
 
-// On the server, each phase change sets up the round
-case GamePhase.Preparation:
-    FreezePlayers(true);
-    if (oldPhase == GamePhase.StartScreen ||
-        oldPhase == GamePhase.EndRound ||
-        oldPhase == GamePhase.EndScreen)
+<span class="tk-com">// On the server, each phase change sets up the round</span>
+<span class="tk-kw">case</span> <span class="tk-ty">GamePhase</span>.<span class="tk-ty">Preparation</span>:
+    <span class="tk-fn">FreezePlayers</span>(<span class="tk-kw">true</span>);
+    <span class="tk-kw">if</span> (oldPhase == <span class="tk-ty">GamePhase</span>.<span class="tk-ty">StartScreen</span> ||
+        oldPhase == <span class="tk-ty">GamePhase</span>.<span class="tk-ty">EndRound</span> ||
+        oldPhase == <span class="tk-ty">GamePhase</span>.<span class="tk-ty">EndScreen</span>)
     {
-        StartCoroutine(PreparePlayersForRound());
-        FindPickupManager()?.RoundStartedServerRpc(); // new coins
+        <span class="tk-fn">StartCoroutine</span>(<span class="tk-fn">PreparePlayersForRound</span>());
+        <span class="tk-fn">FindPickupManager</span>()?.<span class="tk-fn">RoundStartedServerRpc</span>(); <span class="tk-com">// new coins</span>
     }
-    // ...
-    SetPlayerVisibilityClientRpc(true);
-    break;</code></pre>
+    <span class="tk-com">// ...</span>
+    <span class="tk-fn">SetPlayerVisibilityClientRpc</span>(<span class="tk-kw">true</span>);
+    <span class="tk-kw">break</span>;</code></pre>
             </figure>
             <figure class="snip">
-              <figcaption><b>Race for money</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Cash/CoinPickup.cs" target="_blank" rel="noopener">View file &#8599;</a><span>Coins are collected on the server, so a pickup can only count once.</span></figcaption>
-              <pre><code>// CoinPickup.cs: the race for money, decided on the server
-protected override void OnPickup(GameObject player)
+              <figcaption><b>Race for money</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Cash/CoinPickup.cs" target="_blank" rel="noopener">View file &#8599;</a><span>Coins are collected on the server, so the server decides who got each one.</span></figcaption>
+              <pre><code><span class="tk-com">// CoinPickup.cs: the race for money, decided on the server</span>
+<span class="tk-kw">protected</span> <span class="tk-kw">override</span> <span class="tk-kw">void</span> <span class="tk-fn">OnPickup</span>(<span class="tk-ty">GameObject</span> player)
 {
-    // Runs on the server, so two players can&#x27;t both
-    // collect the same coin.
-    ulong pickerClientId =
-        player.GetComponent&lt;NetworkObject&gt;().OwnerClientId;
+    <span class="tk-com">// Runs on the server, so the server decides</span>
+    <span class="tk-com">// who got the coin.</span>
+    <span class="tk-kw">ulong</span> pickerClientId =
+        player.<span class="tk-fn">GetComponent</span>&lt;<span class="tk-ty">NetworkObject</span>&gt;().<span class="tk-ty">OwnerClientId</span>;
 
-    CashManager cashManager = player.GetComponent&lt;CashManager&gt;();
-    cashManager.AddCashToPlayer(cashValue, pickerClientId);
+    <span class="tk-ty">CashManager</span> cashManager = player.<span class="tk-fn">GetComponent</span>&lt;<span class="tk-ty">CashManager</span>&gt;();
+    cashManager.<span class="tk-fn">AddCashToPlayer</span>(cashValue, pickerClientId);
 
-    // The pickup sound plays only for the player who got it.
-    PlayCoinPickupSoundClientRpc(new ClientRpcParams {
-        Send = new ClientRpcSendParams {
-            TargetClientIds = new ulong[] { pickerClientId } }
+    <span class="tk-com">// The pickup sound plays only for the player who got it.</span>
+    <span class="tk-fn">PlayCoinPickupSoundClientRpc</span>(<span class="tk-kw">new</span> <span class="tk-ty">ClientRpcParams</span> {
+        <span class="tk-ty">Send</span> = <span class="tk-kw">new</span> <span class="tk-ty">ClientRpcSendParams</span> {
+            <span class="tk-ty">TargetClientIds</span> = <span class="tk-kw">new</span> <span class="tk-kw">ulong</span>[] { pickerClientId } }
     });
 }</code></pre>
             </figure>
         </div>
+          </div>
+        </details>
       </section>
 
       <section class="project-next">
