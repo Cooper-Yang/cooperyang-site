@@ -274,6 +274,48 @@ public void ApplyRecoilKnockbackClientRpc(
     }
 }</code></pre>
             </figure>
+            <figure class="snip">
+              <figcaption><b>Round phases</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/GameManager.cs" target="_blank" rel="noopener">View file &#8599;</a><span>The server owns the prep, fight and reset loop; every client follows it.</span></figcaption>
+              <pre><code>// GameManager.cs: the round loop lives on the server
+public NetworkVariable&lt;GamePhase&gt; currentPhase =
+    new NetworkVariable&lt;GamePhase&gt;(GamePhase.StartScreen,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+
+private void SetGamePhase(GamePhase newPhase)
+{
+    if (!IsServer) return;   // only the server changes the phase
+    currentPhase.Value = newPhase;   // syncs to every client
+}
+
+// On the server, each phase change sets up the round
+case GamePhase.Preparation:
+    FreezePlayers(true);
+    StartCoroutine(PreparePlayersForRound());
+    FindPickupManager()?.RoundStartedServerRpc();  // new coins
+    SetPlayerVisibilityClientRpc(true);
+    break;</code></pre>
+            </figure>
+            <figure class="snip">
+              <figcaption><b>Race for money</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Cash/CoinPickup.cs" target="_blank" rel="noopener">View file &#8599;</a><span>Coins are collected on the server, so a pickup can only count once.</span></figcaption>
+              <pre><code>// CoinPickup.cs: the race for money, decided on the server
+protected override void OnPickup(GameObject player)
+{
+    // Runs on the server, so two players can&#x27;t both
+    // collect the same coin.
+    ulong pickerClientId =
+        player.GetComponent&lt;NetworkObject&gt;().OwnerClientId;
+
+    CashManager cashManager = player.GetComponent&lt;CashManager&gt;();
+    cashManager.AddCashToPlayer(cashValue, pickerClientId);
+
+    // The pickup sound plays only for the player who got it.
+    PlayCoinPickupSoundClientRpc(new ClientRpcParams {
+        Send = new ClientRpcSendParams {
+            TargetClientIds = new ulong[] { pickerClientId } }
+    });
+}</code></pre>
+            </figure>
         </div>
       </section>
 
