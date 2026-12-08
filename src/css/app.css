@@ -2801,3 +2801,4 @@ details.snip[open] > summary { background: #fff; border-bottom: 1px solid #000; 
 .snip__file { flex: none; font-weight: 600; border-bottom: 2px solid #000; white-space: nowrap; }
 details.snip[open] > summary .more__cta::before { content: 'Close'; }
 details.snip[open] > summary .more__cta::after { transform: translateY(2px) rotate(-135deg); }
+details.snip > summary { min-height: 5.25rem; }
