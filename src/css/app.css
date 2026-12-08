@@ -2755,3 +2755,7 @@ details.more > .more__body { padding: 1rem 0 0.5rem; }
 .zones img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .zones figcaption { font-size: 0.85rem; color: var(--color-ink-soft); margin-top: 0.3rem; }
 @media (max-width: 800px) { .zones { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.cs-code { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: baseline; margin: 1.25rem 0 0; }
+.cs-code b { width: 100%; font-weight: 800; }
+.cs-code a { font-weight: 600; border-bottom: 2px solid #000; }
+.cs-code a:hover { border-bottom-color: transparent; }
