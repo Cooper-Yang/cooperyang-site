@@ -203,7 +203,7 @@
           <div class="cs-row__media"><video src="/assets/images/moh-combat.mp4" autoplay muted loop playsinline></video></div>
         </div>
         <details class="more cs-deep" data-label="deep-03">
-          <summary>Netcode and online breakdown</summary>
+          <summary><span class="more__t"><b>Netcode and online breakdown</b><small>Netcode and prediction diagrams · the PlayFab move · hosting · one-click builds</small></span><span class="more__cta" aria-hidden="true"></span></summary>
           <div class="more__body">
               <div class="cs-sub">
                 <div class="cs-sub__media"><figure class="moh-figure">
@@ -421,14 +421,14 @@
         </header>
         <div class="mm-facts">
             <details class="more" data-label="moh-fact-azathoth">
-              <summary>The invincible Azathoth card</summary>
+              <summary><span class="more__t"><b>The invincible Azathoth card</b><small>A random server crash with a very Lovecraft symptom</small></span><span class="more__cta" aria-hidden="true"></span></summary>
               <div class="more__body">
                 <p>Early in development, some character cards on the field would spawn as Azathoth, with no text and invincible. Fitting for a Lovecraft game, but it happened at random to any card, and later it also crashed the server.</p>
                 <p>After a lot of debugging and playtests we found that a card's instance ID got reset when it moved from the graveyard back to the hand or the field. The instance ID is how the server knows which card is which, so the card lost all its info and fell back to the default art, which is Azathoth.</p>
               </div>
             </details>
             <details class="more" data-label="moh-fact-frozen">
-              <summary>The bot that froze</summary>
+              <summary><span class="more__t"><b>The bot that froze</b><small>A one-character typo, with the code</small></span><span class="more__cta" aria-hidden="true"></span></summary>
               <div class="more__body">
                 <p>In playtests the bot would sometimes just stop playing. It turned out to be a one-character typo: <code>value -= -5000</code> made drawing worth +5000 when its hand was already full, so it kept drawing past the hand limit and then froze.</p>
                 <p>I fixed the sign and made it read the live hand count instead of a cached one. I also fixed a stack overflow in its graveyard scoring and a stale cache that stalled its turn.</p>
@@ -464,27 +464,27 @@
               </div>
             </details>
             <details class="more" data-label="moh-fact-materials">
-              <summary>14,000 materials down to 9</summary>
+              <summary><span class="more__t"><b>14,000 materials down to 9</b><small>Fixing the render cost of card effects</small></span><span class="more__cta" aria-hidden="true"></span></summary>
               <div class="more__body">
                 <p>Every card made its own copy of its material for the glow, corruption and sweep effects. That broke Unity's SRP Batcher and maxed out a CPU core on rendering.</p>
                 <p>I made 17 shared materials by rarity and passed each card's values through a MaterialPropertyBlock instead, so the shared material never changes. The runtime material count went from about 14,000 to 9.</p>
               </div>
             </details>
             <details class="more" data-label="moh-fact-grid">
-              <summary>A deck grid that doesn't slow down</summary>
+              <summary><span class="more__t"><b>A deck grid that doesn't slow down</b><small>Keeping the collection screen fast at any size</small></span><span class="more__cta" aria-hidden="true"></span></summary>
               <div class="more__body">
                 <p>The collection screen created a full card object for every card you own, and each card object is heavy, with meshes, VFX and animation.</p>
                 <p>I rebuilt it as a virtual scroll that only creates the cards on screen plus a small buffer and reuses them, so it costs the same no matter how big your collection is.</p>
               </div>
             </details>
             <details class="more" data-label="moh-fact-saves">
-              <summary>Saves you can't edit</summary>
+              <summary><span class="more__t"><b>Saves you can't edit</b><small>Stopping free-currency save edits</small></span><span class="more__cta" aria-hidden="true"></span></summary>
               <div class="more__body">
                 <p>Account data was plain JSON, so anyone could edit it for free currency. I added encryption with an integrity check (AES-256 and HMAC-SHA256, keys from PBKDF2), with safe writes, and moved old saves over automatically.</p>
               </div>
             </details>
             <details class="more" data-label="moh-fact-hotpath">
-              <summary>Cleaning up the 50 Hz hot path</summary>
+              <summary><span class="more__t"><b>Cleaning up the 50 Hz hot path</b><small>Small fixes in the 50 times a second server loop</small></span><span class="more__cta" aria-hidden="true"></span></summary>
               <div class="more__body">
                 <p>Every action goes through the server broadcast 50 times a second. I replaced reflection with cached factory delegates, cut the JSON sent per player from one payload each to two in total, removed a LINQ allocation in the loop, and fixed a visual queue that never drained and leaked memory for the whole match.</p>
               </div>

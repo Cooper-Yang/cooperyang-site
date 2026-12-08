@@ -2711,3 +2711,32 @@ details.cs-deep > summary { font-size: 1.05rem; padding: 0.9rem 0; }
 .cs-example h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 800; letter-spacing: -0.015em; margin: 0.25rem 0 1rem; }
 .cs-example h4 { font-size: 1.1rem; font-weight: 800; margin: 1.25rem 0 0.5rem; }
 .cs-example p { line-height: 1.55; max-width: 68ch; }
+
+/* ---------- Expandables, button style (option A, Dec 7) ---------- */
+details.more { border-top: 0; margin: 0.75rem 0 0; }
+.project-chapter.cs > details.more:first-of-type { margin-top: 1.5rem; }
+.project-chapter.cs > details.more:last-of-type { border-bottom: 0; }
+details.more > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: #f2f2f2; border: 1px solid #c8c8c8; padding: 0.85rem 1rem;
+  font-size: 1rem; font-weight: 400; transition: background-color 0.15s, border-color 0.15s;
+}
+.project-chapter.cs > details.more > summary, .mm-facts details.more > summary { font-size: 1rem; padding: 0.85rem 1rem; }
+details.more > summary:hover { background: #e8e8e8; border-color: #000; text-decoration: none; }
+details.more > summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+details.more > summary::after { content: none !important; }
+details.more[open] > summary { background: #fff; border-color: #000; }
+.more__t { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.more__t b { font-weight: 800; font-size: 1.02rem; }
+.more__t small { font-size: 0.85rem; color: var(--color-ink-soft); line-height: 1.35; }
+.more__cta { flex: none; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; }
+.more__cta::before { content: 'Open'; }
+.more__cta::after { content: ''; width: 0.45rem; height: 0.45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.15s; }
+details.more[open] > summary .more__cta::before { content: 'Close'; }
+details.more[open] > summary .more__cta::after { transform: translateY(2px) rotate(-135deg); }
+details.more > .more__body { padding: 1rem 0 0.5rem; }
+.mm-facts { border-bottom: 0; }
+.mm-facts details.more { margin: 0.5rem 0 0; }
+.project-chapter.cs > details.more + details.more { margin-top: 0.5rem; }
+.more__t small { font-weight: 400 !important; }
+.more__t b { font-weight: 800 !important; }
