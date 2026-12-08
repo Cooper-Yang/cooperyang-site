@@ -16,8 +16,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <script type="module" crossorigin src="/assets/app-B_PJjIG0.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-CUKChYeR.css">
+    <script type="module" crossorigin src="/assets/app-ts_1Hy7X.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app-JROPP-7J.css">
   </head>
   <body>
     <header class="top-bar">
@@ -131,7 +131,7 @@
                     <div class="pair__col">
                       <img src="/assets/images/vect0r-minigun.gif" alt="Minigun" loading="lazy" />
                       <h4>Minigun</h4>
-                      <p>Firing it slows your slide.</p>
+                      <p>Firing it extends your airborne time.</p>
                     </div>
                   </div>
                   <p>The rocket launcher is the hardest weapon to use well. It costs a lot per shot, but rocket jumps open routes no other weapon can reach.</p>
@@ -158,8 +158,10 @@
         <details class="more" data-label="vect0r-loop">
           <summary><span class="more__t"><b>The round loop</b><small>Game loop diagram · mechanics chart</small></span><span class="more__cta" aria-hidden="true"></span></summary>
           <div class="more__body">
-                  <img src="/assets/images/vect0r-gameloop.png" alt="Game loop diagram" loading="lazy" />
-                  <img src="/assets/images/vect0r-mechanics.png" alt="Mechanics chart" loading="lazy" />
+                  <div class="pair pair--plain">
+                    <div class="pair__col"><img src="/assets/images/vect0r-gameloop.png" alt="Core game loop" loading="lazy" /></div>
+                    <div class="pair__col"><img src="/assets/images/vect0r-mechanics.png" alt="Core mechanics" loading="lazy" /></div>
+                  </div>
                   <p>Cards bought in prep shape the fight, and the result of the fight shapes the next shop. A support build can turn aggressive, or a sniper can turn into a mobility build.</p>
           </div>
         </details>
@@ -196,18 +198,13 @@
         <details class="more" data-label="vect0r-zones">
           <summary><span class="more__t"><b>Color zones and vertical routes</b><small>Four color zones · vertical routes</small></span><span class="more__cta" aria-hidden="true"></span></summary>
           <div class="more__body">
-                  <div class="pair">
-                    <div class="pair__col">
-                      <img src="/assets/images/vect0r-beta-blue.png" alt="Blue zone" loading="lazy" />
-                      <h4>Blue and orange</h4>
-                      <p>The beta arena has four color zones, blue, orange, red and white, so players always know where they are.</p>
-                    </div>
-                    <div class="pair__col">
-                      <img src="/assets/images/vect0r-beta-red.png" alt="Red zone" loading="lazy" />
-                      <h4>Red and white</h4>
-                      <p>Each zone has its own cover, height and sightlines. Red is built for aggressive play, white for patient play.</p>
-                    </div>
+                  <div class="zones">
+                    <figure><img src="/assets/images/vect0r-beta-blue.png" alt="Blue zone" loading="lazy" /><figcaption>Blue</figcaption></figure>
+                    <figure><img src="/assets/images/vect0r-beta-orange.png" alt="Orange zone" loading="lazy" /><figcaption>Orange</figcaption></figure>
+                    <figure><img src="/assets/images/vect0r-beta-red.png" alt="Red zone" loading="lazy" /><figcaption>Red</figcaption></figure>
+                    <figure><img src="/assets/images/vect0r-beta-white.png" alt="White zone" loading="lazy" /><figcaption>White</figcaption></figure>
                   </div>
+                  <p>The beta arena has four color zones, blue, orange, red and white, so players always know where they are.</p>
                   <img src="/assets/images/vect0r-beta-vertical.gif" alt="Vertical routes" loading="lazy" />
                   <p>Vertical routes for rocket jumps and the grapple.</p>
           </div>
