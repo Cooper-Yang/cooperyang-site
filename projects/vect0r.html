@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="VECT0R is a 1v1 arena shooter built in Unity. A game and level design case study by Cooper Yang covering combat, movement, and maps."
+      content="VECT0R is a 1v1 arena shooter built in Unity. A design case study by Cooper Yang covering movement, weapons, the card loadout, the arena and netcode."
     />
     <title>VECT0R · Cooper Yang</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
@@ -39,7 +39,7 @@
         <dl class="project-head__meta">
           <div>
             <dt>Role</dt>
-            <dd>Game Designer</dd>
+            <dd>Game Designer · Technical Designer</dd>
           </div>
           <div>
             <dt>Context</dt>
@@ -64,467 +64,167 @@
         </dl>
       </section>
 
-      <section class="project-trailer">
-        <div class="project-trailer__frame">
-          <iframe
-            src="https://www.youtube.com/embed/2p_BgcVLPQc"
-            allowfullscreen
-            loading="lazy"
-            title="VECT0R trailer"
-          ></iframe>
-        </div>
-      </section>
-
       <section class="project-summary">
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            VECT0R is a high-speed <em>1v1 arena shooter</em> built in Unity. It takes the
-            Source-engine movement lineage of air-strafing, surfing, and bunny-hopping and
-            rebuilds those tricks as <strong>core features</strong>.
+            VECT0R is a fast 1v1 arena shooter we built in Unity as our USC thesis. It brings
+            back Source-engine movement like air-strafing, surfing and bunny-hopping, and every
+            round starts with a shop of random cards that change your loadout.
           </p>
           <p>
-            Each round opens with a shop of randomized <em>cards</em> that mutate your
-            loadout, so every match plays differently from the one before it.
+            We were a team of two, both designers and engineers, so we split the design and the
+            implementation work. Since it's 1v1, we could playtest against each other and iterate
+            from there.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I worked on</p>
           <ol class="project-contribs">
-            <li>
-              <span
-                >Card-based <em>loadout</em> system to customize weapons and gadgets
-                mid-match.</span
-              >
-            </li>
-            <li>
-              <span
-                >Weapons and <em>movement</em> gadgets: grappling hook, dash, minigun,
-                rocket launcher.</span
-              >
-            </li>
-            <li>
-              <span>Arena <em>level design</em>, environment, and lighting.</span>
-            </li>
-            <li>
-              <span
-                >Player <em>movement</em> system with responsive, high-speed core
-                locomotion.</span
-              >
-            </li>
+            <li><span>The <strong>movement</strong>: Source-style air-strafing, surfing and bunny-hopping, plus rocket jumps, dash and grapple.</span></li>
+            <li><span><strong>Weapons and gadgets</strong>, with recoil that moves you.</span></li>
+            <li><span>The <strong>card-based loadout</strong> shop.</span></li>
+            <li><span>The <strong>arena</strong>, over five iterations, plus environment and lighting.</span></li>
+            <li><span>The <strong>netcode</strong> in Unity Netcode for GameObjects, built together with my teammate.</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2>Core <em>Loop</em></h2>
+          <span class="label">01</span>
+          <h2>Movement and weapons</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-gameloop.png"
-                alt="Game loop diagram"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-mechanics.png"
-                alt="Mechanics chart"
-                loading="lazy"
-              />
-              <p class="cap">Game loop (top) · Mechanics chart (bottom)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Systems at a glance</h3>
-              <p>
-                The round loop drives everything: prep, shop, fight, reset. Each phase
-                feeds the next: cards bought in prep shape the fight, fight outcomes shape
-                the next shop. A <em>tight</em> economy with room for long tactics.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">The whole game is built around moving fast. Gadgets and weapons are also movement tools, so every fight is about how you move as much as how you aim.</p>
+            <ul class="cs-facts">
+            <li>Source-style air-strafing, surfing and bunny-hopping, rebuilt in Unity</li>
+            <li>Grapple and dash gadgets that combine with the core movement</li>
+            <li>Weapon recoil that changes your trajectory, like rocket jumps</li>
+            </ul>
           </div>
+          <div class="cs-row__media"><img src="/assets/images/vect0r-rocket.gif" alt="Rocket jump" loading="lazy" /></div>
         </div>
+        <details class="more" data-label="vect0r-weapons">
+          <summary><span class="more__t"><b>Weapons and gadgets</b><small>Grapple, dash, shotgun, minigun and rocket jumps</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/vect0r-grapple.gif" alt="Grappling hook" loading="lazy" />
+                      <h4>Grappling hook</h4>
+                      <p>Rewards long sightlines and lets you swing into the fight.</p>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/vect0r-dash.gif" alt="Dash device" loading="lazy" />
+                      <h4>Dash</h4>
+                      <p>A quick burst to dodge or close the gap.</p>
+                    </div>
+                  </div>
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/vect0r-shotgun.gif" alt="Shotgun" loading="lazy" />
+                      <h4>Shotgun</h4>
+                      <p>Its recoil can push you like a jump.</p>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/vect0r-minigun.gif" alt="Minigun" loading="lazy" />
+                      <h4>Minigun</h4>
+                      <p>Firing it slows your slide.</p>
+                    </div>
+                  </div>
+                  <p>The rocket launcher is the hardest weapon to use well. It costs a lot per shot, but rocket jumps open routes no other weapon can reach.</p>
+          </div>
+        </details>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2>Card-based <em>Loadout</em></h2>
+          <span class="label">02</span>
+          <h2>Card-based loadout</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-gameplay1.gif"
-                alt="Card-based loadout"
-                loading="lazy"
-              />
-            </div>
-            <div class="spread__text">
-              <h3>Every match, a new deck</h3>
-              <p>
-                Every match feels <em>fresh</em> thanks to randomized card options and
-                evolving loadouts. Cards are the <strong>core strategy layer</strong>, an
-                array of weapons, buffs, and gadgets.
-              </p>
-              <p>
-                In the prep phase a shop surfaces a randomized hand; each round forces new
-                tactics.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">Every round opens with a shop of random cards: weapons, buffs and gadgets. What you buy decides how you fight that round, so you keep changing your build as the match goes on.</p>
+            <ul class="cs-facts">
+            <li>Random card shop in the prep phase of every round</li>
+            <li>Your loadout is never locked: you can switch builds between rounds</li>
+            <li>Round loop: prep, shop, fight, reset</li>
+            </ul>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-gameplay2.gif"
-                alt="Loadout gameplay"
-                loading="lazy"
-              />
-              <p class="cap">Loadout in play, mid-match mutation</p>
-            </div>
-            <div class="spread__text">
-              <h3>Mid-match mutation</h3>
-              <p>
-                The loadout is never locked. Players pivot between rounds as the shop's
-                <em>randomized</em> offerings rewrite the meta on the fly. A support build
-                becomes aggressive; a sniper becomes a mobility specialist.
-              </p>
-            </div>
-          </div>
+          <div class="cs-row__media"><img src="/assets/images/vect0r-gameplay1.gif" alt="Card shop" loading="lazy" /></div>
         </div>
+        <details class="more" data-label="vect0r-loop">
+          <summary><span class="more__t"><b>The round loop</b><small>Game loop diagram · mechanics chart</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <img src="/assets/images/vect0r-gameloop.png" alt="Game loop diagram" loading="lazy" />
+                  <img src="/assets/images/vect0r-mechanics.png" alt="Mechanics chart" loading="lazy" />
+                  <p>Cards bought in prep shape the fight, and the result of the fight shapes the next shop. A support build can turn aggressive, or a sniper can turn into a mobility build.</p>
+          </div>
+        </details>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
-          <h2>Weapons &amp; <em>Gadgets</em></h2>
+          <span class="label">03</span>
+          <h2>Arena level design</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-grapple.gif"
-                alt="Grappling Hook"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-dash.gif"
-                alt="Dash Device"
-                loading="lazy"
-              />
-              <p class="cap">Grappling hook (top) · Dash device (bottom)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Movement gadgets</h3>
-              <p>
-                Gadgets extend the <em>locomotion</em> system. Each one is a verb players
-                combine with air-strafing, surfing, and bunny-hops. The grapple rewards
-                long sightlines; the dash punishes hesitation.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">Our first maps were too complex for an arcade shooter. Players got lost before they ever met, and a lot of kills came from behind. We raised the time-to-kill and rebuilt the arena into three lanes, so players could focus on the speed and physics of the fight itself.</p>
+            <ul class="cs-facts">
+            <li>Five iterations, from the first blockout to the beta</li>
+            <li>Playtested with heatmaps and time to first contact</li>
+            <li>Three-lane layout and a higher time-to-kill</li>
+            </ul>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-shotgun.gif"
-                alt="Shotgun"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-minigun.gif"
-                alt="Minigun"
-                loading="lazy"
-              />
-              <p class="cap">Shotgun (top) · Minigun (bottom)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Weapon feel</h3>
-              <p>
-                Each weapon carries unique <strong>recoil</strong> that alters trajectory.
-                Shotguns rocket-jump, miniguns brake your slide, rockets fling you upward.
-                Weapons <em>are</em> movement.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-rocket.gif"
-                alt="Rocket Launcher"
-                loading="lazy"
-              />
-              <p class="cap">Rocket launcher, the skill ceiling</p>
-            </div>
-            <div class="spread__text">
-              <h3>Rocket jump</h3>
-              <p>
-                The rocket launcher is the <em>high-skill</em> anchor: vertical mobility,
-                splash damage, and a heavy cost-per-shot. Mastering it unlocks traversal
-                routes that no other weapon offers.
-              </p>
-            </div>
-          </div>
+          <div class="cs-row__media"><img src="/assets/images/vect0r-hero.gif" alt="Arena overview" loading="lazy" /></div>
         </div>
+        <div class="cs-example">
+          <p class="label">From blockout to beta</p>
+          <h3>Five iterations of the arena</h3>
+          <ol class="steps">
+            <li><img src="/assets/images/vect0r-ld-attempt1-top.png" alt="First blockout" loading="lazy" /><b>1. First blockout</b><span>Too big for 1v1. Players spent more time traveling than fighting.</span></li>
+            <li><img src="/assets/images/vect0r-ld-attempt2-top.png" alt="Second blockout" loading="lazy" /><b>2. Second blockout</b><span>Smaller, but players crowded the center and the flanks went unused.</span></li>
+            <li><img src="/assets/images/vect0r-rework-sketch.jpg" alt="Rework" loading="lazy" /><b>3. Rework</b><span>Blockout metrics: jump arcs, dash distances and rocket-jump heights on a grid.</span></li>
+            <li><img src="/assets/images/vect0r-ld-alpha-3d.png" alt="Alpha" loading="lazy" /><b>4. Alpha</b><span>Three lanes. Tested with players, using heatmaps and time to first contact.</span></li>
+            <li><img src="/assets/images/vect0r-ld-beta-3d.png" alt="Beta" loading="lazy" /><b>5. Beta</b><span>Final layout and the brutalist concrete look.</span></li>
+          </ol>
+          <p><a class="mm-link" href="/projects/vect0r-ld.html">Full level design case study &rarr;</a></p>
+        </div>
+        <details class="more" data-label="vect0r-zones">
+          <summary><span class="more__t"><b>Color zones and vertical routes</b><small>Four color zones · vertical routes</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/vect0r-beta-blue.png" alt="Blue zone" loading="lazy" />
+                      <h4>Blue and orange</h4>
+                      <p>The beta arena has four color zones, blue, orange, red and white, so players always know where they are.</p>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/vect0r-beta-red.png" alt="Red zone" loading="lazy" />
+                      <h4>Red and white</h4>
+                      <p>Each zone has its own cover, height and sightlines. Red is built for aggressive play, white for patient play.</p>
+                    </div>
+                  </div>
+                  <img src="/assets/images/vect0r-beta-vertical.gif" alt="Vertical routes" loading="lazy" />
+                  <p>Vertical routes for rocket jumps and the grapple.</p>
+          </div>
+        </details>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 04</span>
-          <h2>Level <em>Design</em></h2>
+          <span class="label">04</span>
+          <h2>Netcode</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-hero.gif"
-                alt="Arena overview"
-                loading="lazy"
-              />
-              <p class="cap">Arena overview, brutalist beta</p>
-            </div>
-            <div class="spread__text">
-              <h3>Initial guidelines</h3>
-              <p>
-                <strong>Ample vertical spaces</strong> give multiple ways to move up.
-                <strong>No sharp corners</strong> accommodates high movement speeds.
-                <strong>Symmetrical maps</strong> ensure balanced, competitive play.
-                <strong>Falling off the map</strong> means knockback and jumps can punish.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-ld-attempt1-top.png"
-                alt="First blockout top view"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-ld-attempt1-3d.png"
-                alt="First blockout 3D view"
-                loading="lazy"
-              />
-              <p class="cap">Step 01 · First blockout · 01 / 2025</p>
-            </div>
-            <div class="spread__text">
-              <h3>Step 01 · First blockout</h3>
-              <p>
-                It exceeded optimal size. The map was too large for the 1v1 cadence and
-                <em>delayed</em> enemy encounters. Players spent more time traveling than
-                fighting.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-ld-attempt2-top.png"
-                alt="Second blockout top view"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-ld-attempt2-3d.png"
-                alt="Second blockout 3D view"
-                loading="lazy"
-              />
-              <p class="cap">Step 02 · Second blockout · 02 / 2025</p>
-            </div>
-            <div class="spread__text">
-              <h3>Step 02 · Second blockout</h3>
-              <p>
-                I reduced scale, but players <em>gravitated</em> to the center, leaving
-                flanks unused. A smaller map alone didn't fix the encounter problem.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-rework-sketch.jpg"
-                alt="Rework sketch"
-                loading="lazy"
-              />
-              <p class="cap">Step 03 · Rework · 03 / 2025</p>
-            </div>
-            <div class="spread__text">
-              <h3>Step 03 · Rework</h3>
-              <p>
-                Introduced blockout <strong>metrics</strong> to refine scale. Jump arcs,
-                dash distances, and rocket-jump heights mapped to grid units. Every wall
-                height became a <em>decision</em>.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media spread__media--2">
-              <img
-                src="/assets/images/vect0r-ld-alpha-3d.png"
-                alt="Alpha 3D view"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-ld-alpha-3d-2.png"
-                alt="Alpha 3D view 2"
-                loading="lazy"
-              />
-              <p class="cap">Step 04 · Alpha · 04 / 2025</p>
-            </div>
-            <div class="spread__text">
-              <h3>Step 04 · Alpha</h3>
-              <p>
-                Refined the layout for better <em>spatial flow</em>. Tested with players,
-                measured time-to-first-contact, adjusted vertical routes based on heatmaps.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media spread__media--2">
-              <img
-                src="/assets/images/vect0r-ld-beta-3d.png"
-                alt="Beta 3D view"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-ld-beta-3d-2.png"
-                alt="Beta 3D view 2"
-                loading="lazy"
-              />
-              <p class="cap">Step 05 · Final · Beta</p>
-            </div>
-            <div class="spread__text">
-              <h3>Step 05 · Beta · Final</h3>
-              <p>
-                Adopted a <em>brutalist</em> concrete style, a stark atmosphere matching
-                the abstract, movement-first levels. The aesthetic <strong>reinforces</strong>
-                the metric grid underneath.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-beta-blue.png"
-                alt="Blue zone"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-beta-orange.png"
-                alt="Orange zone"
-                loading="lazy"
-              />
-              <p class="cap">Blue zone (top) · Orange zone (bottom)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Color-coded zones</h3>
-              <p>
-                The beta arena splits into four color zones (blue, orange, red, white),
-                each with a distinct <em>role</em> in competitive play. Call-outs become
-                intuitive; team coordination gets faster.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-beta-red.png"
-                alt="Red zone"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vect0r-beta-white.png"
-                alt="White zone"
-                loading="lazy"
-              />
-              <p class="cap">Red zone (top) · White zone (bottom)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Zone character</h3>
-              <p>
-                Each zone tunes cover density, verticality, and sightlines. Red rewards
-                aggression, white rewards <em>patience</em>. The zones force rotation over
-                camping.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vect0r-beta-vertical.gif"
-                alt="Vertical level design"
-                loading="lazy"
-              />
-              <p class="cap">Vertical play with rocket jumps and grapple routes</p>
-            </div>
-            <div class="spread__text">
-              <h3>Verticality</h3>
-              <p>
-                The map's vertical stack pays off the movement system. <em>Every</em>
-                level of the arena is reachable through at least two gadget routes, and
-                most through three.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 05</span>
-          <h2>Movement <em>System</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <div
-                style="
-                  display: grid;
-                  grid-template-columns: 1fr 1fr;
-                  gap: 0.55rem;
-                  align-items: start;
-                "
-              >
-                <img
-                  src="/assets/images/vect0r-movement-1.png"
-                  alt="Movement config: physics, view, crouch, jumping settings"
-                  loading="lazy"
-                  style="width: 100%; height: auto"
-                />
-                <img
-                  src="/assets/images/vect0r-movement-2.png"
-                  alt="Movement config: physics, air, ground, crouch, sliding settings"
-                  loading="lazy"
-                  style="width: 100%; height: auto"
-                />
-              </div>
-              <p class="cap">Movement config · Source lineage, Unity spin</p>
-            </div>
-            <div class="spread__text">
-              <h3>Exploits as features</h3>
-              <p>
-                VECT0R's movement takes its lineage from the <em>Source Engine</em>,
-                turning traditional exploits like air-strafing, surfing, and bunny-hopping
-                into core features. I rebuilt them in Unity with their own spin: sliding,
-                auto-bhop, rocket jumps.
-              </p>
-              <p>
-                I also built movement gadgets: jump pads, dashes, double jumps. Each
-                weapon carries unique <strong>recoil</strong> that alters trajectory,
-                layering skill and strategy into combat.
-              </p>
-            </div>
+        <div class="cs-row cs-row--text">
+          <div class="cs-row__text">
+            <p class="cs-lead">VECT0R was my first real-time networked project, and a real learning process. We built it on Unity Netcode for GameObjects and learned from a lot of examples along the way.</p>
+            <ul class="cs-facts">
+              <li>How the server talks to clients, and what runs on the server versus the clients</li>
+              <li>Player prediction, and how to roll back when the server disagrees</li>
+            </ul>
           </div>
         </div>
       </section>
