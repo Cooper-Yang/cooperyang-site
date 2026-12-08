@@ -290,8 +290,14 @@ private void SetGamePhase(GamePhase newPhase)
 // On the server, each phase change sets up the round
 case GamePhase.Preparation:
     FreezePlayers(true);
-    StartCoroutine(PreparePlayersForRound());
-    FindPickupManager()?.RoundStartedServerRpc();  // new coins
+    if (oldPhase == GamePhase.StartScreen ||
+        oldPhase == GamePhase.EndRound ||
+        oldPhase == GamePhase.EndScreen)
+    {
+        StartCoroutine(PreparePlayersForRound());
+        FindPickupManager()?.RoundStartedServerRpc(); // new coins
+    }
+    // ...
     SetPlayerVisibilityClientRpc(true);
     break;</code></pre>
             </figure>
