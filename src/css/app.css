@@ -2776,3 +2776,9 @@ details.more > .more__body { padding: 1rem 0 0.5rem; }
 .zones, .pair { width: 100%; }
 @media (max-width: 800px) { .project-chapter.cs > details.more .more__body > img { max-width: 100%; } }
 .snip code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+.snips { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; align-items: start; }
+.snips .snip { margin: 0; }
+.snip figcaption { justify-content: space-between; }
+.snip figcaption span { flex: 1 1 100%; order: 3; }
+.snip code { font-size: 0.74rem; }
+@media (max-width: 900px) { .snips { grid-template-columns: minmax(0, 1fr); } }
