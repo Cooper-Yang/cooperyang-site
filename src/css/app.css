@@ -2740,3 +2740,4 @@ details.more > .more__body { padding: 1rem 0 0.5rem; }
 .project-chapter.cs > details.more + details.more { margin-top: 0.5rem; }
 .more__t small { font-weight: 400 !important; }
 .more__t b { font-weight: 800 !important; }
+.cs-example p { margin: 0 0 0.85rem; }
