@@ -21,19 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // "Read more" sections: <details class="more"> blocks hold the in-depth
-// explanation; the summary paragraph and pictures stay visible. Opening one
-// is remembered for the session so Back doesn't collapse it again.
+// explanation. They always start folded; opening one is tracked for stats.
 function initMoreToggles() {
-  const all = Array.from(document.querySelectorAll('details.more'));
-  all.forEach((d, i) => {
-    const key = `more:${location.pathname}:${i}`;
-    try {
-      if (sessionStorage.getItem(key) === '1') d.open = true;
-    } catch (e) {}
+  document.querySelectorAll('details.more').forEach((d, i) => {
+    d.open = false;
     d.addEventListener('toggle', () => {
-      try {
-        sessionStorage.setItem(key, d.open ? '1' : '0');
-      } catch (e) {}
       if (d.open && window.__cyTrack) window.__cyTrack('expand', { label: d.dataset.label || String(i) });
     });
   });
