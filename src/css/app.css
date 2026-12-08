@@ -2705,3 +2705,9 @@ details.cs-deep > summary { font-size: 1.05rem; padding: 0.9rem 0; }
   .atk__bar { flex-direction: column; }
   .atk__seg { min-height: 0; }
 }
+
+/* Visible worked example inside a chapter (e.g. Lambent Mind) */
+.cs-example { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--mm-hair); max-width: 980px; }
+.cs-example h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 800; letter-spacing: -0.015em; margin: 0.25rem 0 1rem; }
+.cs-example h4 { font-size: 1.1rem; font-weight: 800; margin: 1.25rem 0 0.5rem; }
+.cs-example p { line-height: 1.55; max-width: 68ch; }

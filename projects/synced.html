@@ -107,30 +107,9 @@
           </div>
           <div class="cs-row__media"><img src="/assets/images/synced-boss1.gif" alt="Lambent Mind, phase 1" loading="lazy" /></div>
         </div>
-        <details class="more" data-label="synced-build">
-          <summary>How I build a fight</summary>
-          <div class="more__body">
-                  <p>Each fight focuses on one or two of these:</p>
-                  <ul>
-                    <li><strong>Team work:</strong> attacks that need teammates to sequence their actions, shoot the same target in a short window, or shoot different targets at different times.</li>
-                    <li><strong>Movement:</strong> I use the level a lot, with telegraphs and attacks from different positions and obstacles that block players.</li>
-                    <li><strong>DPS checks:</strong> the big move is very clear visually, and under-leveled players don't get stuck in a fight they can't win but can't lose either.</li>
-                  </ul>
-                  <p>Some bosses have weak points that switch on and off, which turns the fight into a puzzle. Hitting them at the right time pays off more than just shooting down the health bar.</p>
-                  <p>Every attack is split into anticipation, attack and recovery:</p>
-                  <div class="atk" role="img" aria-label="An attack split into anticipation, attack and recovery">
-                    <div class="atk__bar">
-                      <div class="atk__seg atk__seg--a" style="flex:4"><b>Anticipation</b><span>the telegraph: readable posing, a minimum frame count</span></div>
-                      <div class="atk__seg atk__seg--h" style="flex:1.6"><b>Attack</b><span>hit detection, hit feedback</span></div>
-                      <div class="atk__seg atk__seg--r" style="flex:4"><b>Recovery</b><span>the punish window; when it can be interrupted</span></div>
-                    </div>
-                  </div>
-                  <p>NExT already had an attack standard covering these: a minimum frame count for each phase, readability and posing, hit feedback and when an attack can be interrupted, and hit detection. I worked within it on SYNCED. Inside those rules, the timing has to fit the boss's identity and the flavor of the move, and how much pressure players can take comes partly from design and a lot from playtests.</p>
-          </div>
-        </details>
-        <details class="more" data-label="synced-lambent">
-          <summary>Example: Lambent Mind, the Season 1 finale</summary>
-          <div class="more__body">
+        <div class="cs-example">
+          <p class="label">Boss design example</p>
+          <h3>Lambent Mind, the Season 1 finale</h3>
 <div class="v">
                 <iframe
                   src="https://www.youtube.com/embed/HALd-z7TjXM"
@@ -155,6 +134,26 @@
                   <p>Lambent Mind pulls players toward it, then deals huge damage to anyone nearby. The mechanic was fine, but the pull force was tricky.</p>
                   <p>We started with a realistic physics simulation. In playtests, far players were barely affected, and near players could hardly escape. Tweaking the force value only fixed one side or the other.</p>
                   <p>In the end we went with a mostly linear pull that doesn't change much with distance, and split it over time: strong at the start and the middle, weaker at the end. That way players feel like they made it out alive at the last second.</p>
+        </div>
+        <details class="more" data-label="synced-build">
+          <summary>How I build a fight</summary>
+          <div class="more__body">
+                  <p>Each fight focuses on one or two of these:</p>
+                  <ul>
+                    <li><strong>Team work:</strong> attacks that need teammates to sequence their actions, shoot the same target in a short window, or shoot different targets at different times.</li>
+                    <li><strong>Movement:</strong> I use the level a lot, with telegraphs and attacks from different positions and obstacles that block players.</li>
+                    <li><strong>DPS checks:</strong> the big move is very clear visually, and under-leveled players don't get stuck in a fight they can't win but can't lose either.</li>
+                  </ul>
+                  <p>Some bosses have weak points that switch on and off, which turns the fight into a puzzle. Hitting them at the right time pays off more than just shooting down the health bar.</p>
+                  <p>Every attack is split into anticipation, attack and recovery:</p>
+                  <div class="atk" role="img" aria-label="An attack split into anticipation, attack and recovery">
+                    <div class="atk__bar">
+                      <div class="atk__seg atk__seg--a" style="flex:4"><b>Anticipation</b><span>the telegraph: readable posing, a minimum frame count</span></div>
+                      <div class="atk__seg atk__seg--h" style="flex:1.6"><b>Attack</b><span>hit detection, hit feedback</span></div>
+                      <div class="atk__seg atk__seg--r" style="flex:4"><b>Recovery</b><span>the punish window; when it can be interrupted</span></div>
+                    </div>
+                  </div>
+                  <p>NExT already had an attack standard covering these: a minimum frame count for each phase, readability and posing, hit feedback and when an attack can be interrupted, and hit detection. I worked within it on SYNCED. Inside those rules, the timing has to fit the boss's identity and the flavor of the move, and how much pressure players can take comes partly from design and a lot from playtests.</p>
           </div>
         </details>
         <details class="more" data-label="synced-enhanced">
