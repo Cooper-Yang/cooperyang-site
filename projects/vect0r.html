@@ -16,8 +16,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <script type="module" crossorigin src="/assets/app-CKUc9LcJ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-DhnkKP7x.css">
+    <script type="module" crossorigin src="/assets/app-CvuwbXU7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app-C_KKr-cf.css">
   </head>
   <body>
     <header class="top-bar">
@@ -229,6 +229,49 @@
               <a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Cards/NetworkInventoryManager.cs" target="_blank" rel="noopener">Networked card inventory &#8599;</a>
               <a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/ClientNetworkTransform.cs" target="_blank" rel="noopener">Networked player transform &#8599;</a>
             </p>
+            <figure class="snip">
+              <figcaption><b>Rocket explosion</b><span>Damage on the server, knockback to the hit player's client, hit marker to the shooter.</span><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Weapons/RocketProjectile.cs" target="_blank" rel="noopener">View file &#8599;</a></figcaption>
+              <pre><code>// RocketProjectile.cs (runs on the server when the rocket explodes)
+float falloff = Mathf.Clamp01(1 - (distance / damageRadius));
+int damageToApply = Mathf.RoundToInt(damage * falloff);
+
+// Knockback goes only to the client that owns the hit player,
+// because each player&#x27;s movement runs on their own machine.
+ulong targetClientId = character.GetComponent&lt;NetworkObject&gt;().OwnerClientId;
+var toTarget = new ClientRpcParams {
+    Send = new ClientRpcSendParams { TargetClientIds = new[] { targetClientId } }
+};
+character.ApplyKnockbackClientRpc(knockbackVelocity, knockbackGravityMultiplier,
+                                  knockbackDuration, toTarget);
+
+// Damage is applied by the server; the hit or kill marker
+// is sent back to the shooter only.
+bool isKill = targetHealth.currentHealth.Value - damageToApply &lt;= 0;
+targetHealth.TakeDamageServerRpc(damageToApply);
+if (isKill) shooterWeapon.DisplayKillMarkerClientRpc(toShooter);
+else        shooterWeapon.DisplayHitMarkerClientRpc(toShooter);</code></pre>
+            </figure>
+            <figure class="snip">
+              <figcaption><b>Recoil that keeps your momentum</b><span>The owning client blends knockback into its own movement.</span><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Movement/SurfCharacter.cs" target="_blank" rel="noopener">View file &#8599;</a></figcaption>
+              <pre><code>// SurfCharacter.cs (runs on the owning client)
+[ClientRpc]
+public void ApplyRecoilKnockbackClientRpc(Vector3 knockbackVelocity, float gravityMultiplier,
+                                          float duration, ClientRpcParams clientRpcParams = default)
+{
+    if (IsOwner)
+    {
+        // Blend recoil into the current velocity instead of replacing it,
+        // so a shotgun blast or rocket jump keeps your momentum.
+        Vector3 currentVelocity = _localMoveData.velocity;
+        Vector3 resultVelocity = (currentVelocity * 0.8f) + knockbackVelocity;
+
+        float maxSpeed = 100f;
+        if (resultVelocity.magnitude &gt; maxSpeed)
+            resultVelocity = resultVelocity.normalized * maxSpeed;
+        // ...
+    }
+}</code></pre>
+            </figure>
           </div>
         </div>
       </section>
