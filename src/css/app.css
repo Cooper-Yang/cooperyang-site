@@ -2775,3 +2775,4 @@ details.more > .more__body { padding: 1rem 0 0.5rem; }
 .project-chapter.cs > details.more .more__body > img { max-width: calc(50% - 0.75rem); }
 .zones, .pair { width: 100%; }
 @media (max-width: 800px) { .project-chapter.cs > details.more .more__body > img { max-width: 100%; } }
+.snip code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
