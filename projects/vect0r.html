@@ -225,12 +225,9 @@
 
           </div>
         </div>
-        <details class="more" data-label="vect0r-snippets">
-          <summary><span class="more__t"><b>Code snippets</b><small>Rocket explosion · recoil · round phases · coin pickup</small></span><span class="more__cta" aria-hidden="true"></span></summary>
-          <div class="more__body">
         <div class="snips">
-            <figure class="snip">
-              <figcaption><b>Rocket explosion</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Weapons/RocketProjectile.cs" target="_blank" rel="noopener">View file &#8599;</a><span>Damage on the server, knockback to the hit player's client, hit marker to the shooter.</span></figcaption>
+            <details class="snip">
+              <summary><span class="snip__t"><b>Rocket explosion</b><small>Damage on the server, knockback to the hit player's client, hit marker to the shooter.</small></span><a class="snip__file" href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Weapons/RocketProjectile.cs" target="_blank" rel="noopener">View file &#8599;</a><span class="more__cta"></span></summary>
               <pre><code><span class="tk-com">// RocketProjectile.cs, on the server</span>
 <span class="tk-kw">float</span> falloff = <span class="tk-ty">Mathf</span>.<span class="tk-fn">Clamp01</span>(<span class="tk-num">1</span> - (distance / damageRadius));
 <span class="tk-kw">int</span> damageToApply = <span class="tk-ty">Mathf</span>.<span class="tk-fn">RoundToInt</span>(damage * falloff);
@@ -251,9 +248,9 @@ character.<span class="tk-fn">ApplyKnockbackClientRpc</span>(knockbackVelocity,
 targetHealth.<span class="tk-fn">TakeDamageServerRpc</span>(damageToApply);
 <span class="tk-kw">if</span> (isKill) shooterWeapon.<span class="tk-fn">DisplayKillMarkerClientRpc</span>(toShooter);
 <span class="tk-kw">else</span>        shooterWeapon.<span class="tk-fn">DisplayHitMarkerClientRpc</span>(toShooter);</code></pre>
-            </figure>
-            <figure class="snip">
-              <figcaption><b>Recoil that keeps your momentum</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Movement/SurfCharacter.cs" target="_blank" rel="noopener">View file &#8599;</a><span>The owning client blends knockback into its own movement.</span></figcaption>
+            </details>
+            <details class="snip">
+              <summary><span class="snip__t"><b>Recoil that keeps your momentum</b><small>The owning client blends knockback into its own movement.</small></span><a class="snip__file" href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Movement/SurfCharacter.cs" target="_blank" rel="noopener">View file &#8599;</a><span class="more__cta"></span></summary>
               <pre><code><span class="tk-com">// SurfCharacter.cs, on the owning client</span>
 [<span class="tk-ty">ClientRpc</span>]
 <span class="tk-kw">public</span> <span class="tk-kw">void</span> <span class="tk-fn">ApplyRecoilKnockbackClientRpc</span>(
@@ -275,9 +272,9 @@ targetHealth.<span class="tk-fn">TakeDamageServerRpc</span>(damageToApply);
         <span class="tk-com">// ...</span>
     }
 }</code></pre>
-            </figure>
-            <figure class="snip">
-              <figcaption><b>Round phases</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/GameManager.cs" target="_blank" rel="noopener">View file &#8599;</a><span>The server owns the prep, fight and reset loop; every client follows it.</span></figcaption>
+            </details>
+            <details class="snip">
+              <summary><span class="snip__t"><b>Round phases</b><small>The server owns the prep, fight and reset loop; every client follows it.</small></span><a class="snip__file" href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/GameManager.cs" target="_blank" rel="noopener">View file &#8599;</a><span class="more__cta"></span></summary>
               <pre><code><span class="tk-com">// GameManager.cs: the round loop lives on the server</span>
 <span class="tk-kw">public</span> <span class="tk-ty">NetworkVariable</span>&lt;<span class="tk-ty">GamePhase</span>&gt; currentPhase =
     <span class="tk-kw">new</span> <span class="tk-fn">NetworkVariable</span>&lt;<span class="tk-ty">GamePhase</span>&gt;(<span class="tk-ty">GamePhase</span>.<span class="tk-ty">StartScreen</span>,
@@ -303,9 +300,9 @@ targetHealth.<span class="tk-fn">TakeDamageServerRpc</span>(damageToApply);
     <span class="tk-com">// ...</span>
     <span class="tk-fn">SetPlayerVisibilityClientRpc</span>(<span class="tk-kw">true</span>);
     <span class="tk-kw">break</span>;</code></pre>
-            </figure>
-            <figure class="snip">
-              <figcaption><b>Race for money</b><a href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Cash/CoinPickup.cs" target="_blank" rel="noopener">View file &#8599;</a><span>Coins are collected on the server, so the server decides who got each one.</span></figcaption>
+            </details>
+            <details class="snip">
+              <summary><span class="snip__t"><b>Race for money</b><small>Coins are collected on the server, so the server decides who got each one.</small></span><a class="snip__file" href="https://github.com/ZVAMPer/Zion/blob/main/Assets/Scripts/Cash/CoinPickup.cs" target="_blank" rel="noopener">View file &#8599;</a><span class="more__cta"></span></summary>
               <pre><code><span class="tk-com">// CoinPickup.cs: the race for money, decided on the server</span>
 <span class="tk-kw">protected</span> <span class="tk-kw">override</span> <span class="tk-kw">void</span> <span class="tk-fn">OnPickup</span>(<span class="tk-ty">GameObject</span> player)
 {
@@ -323,10 +320,8 @@ targetHealth.<span class="tk-fn">TakeDamageServerRpc</span>(damageToApply);
             <span class="tk-ty">TargetClientIds</span> = <span class="tk-kw">new</span> <span class="tk-kw">ulong</span>[] { pickerClientId } }
     });
 }</code></pre>
-            </figure>
+            </details>
         </div>
-          </div>
-        </details>
       </section>
 
       <section class="project-next">

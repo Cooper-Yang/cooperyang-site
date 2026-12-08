@@ -2790,3 +2790,14 @@ details.more > .more__body { padding: 1rem 0 0.5rem; }
 .snip .tk-num{color:#0550ae}
 .snip .tk-str{color:#0a3069}
 details.more .snips{margin-top:0}
+/* each snippet is its own expandable */
+details.snip > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0.9rem; background: #f2f2f2; font-size: 0.9rem; }
+details.snip > summary::-webkit-details-marker { display: none; }
+details.snip > summary:hover { background: #e8e8e8; }
+details.snip[open] > summary { background: #fff; border-bottom: 1px solid #000; }
+.snip__t { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
+.snip__t b { font-weight: 800; }
+.snip__t small { font-size: 0.85rem; color: var(--color-ink-soft); font-weight: 400; }
+.snip__file { flex: none; font-weight: 600; border-bottom: 2px solid #000; white-space: nowrap; }
+details.snip[open] > summary .more__cta::before { content: 'Close'; }
+details.snip[open] > summary .more__cta::after { transform: translateY(2px) rotate(-135deg); }
