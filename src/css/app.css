@@ -2759,3 +2759,19 @@ details.more > .more__body { padding: 1rem 0 0.5rem; }
 .cs-code b { width: 100%; font-weight: 800; }
 .cs-code a { font-weight: 600; border-bottom: 2px solid #000; }
 .cs-code a:hover { border-bottom-color: transparent; }
+.cs-row--text { max-width: 900px; }
+.snip { margin: 1.5rem 0 0; border: 1px solid #000; }
+.snip figcaption { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; padding: 0.7rem 0.9rem; border-bottom: 1px solid #000; background: #f2f2f2; font-size: 0.9rem; }
+.snip figcaption b { font-weight: 800; }
+.snip figcaption span { color: var(--color-ink-soft); flex: 1 1 18rem; }
+.snip figcaption a { font-weight: 600; border-bottom: 2px solid #000; }
+.snip pre { margin: 0; padding: 0.9rem; overflow-x: auto; background: #fff; }
+.snip code { font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.55; white-space: pre; }
+
+/* Alignment pass: examples and breakdowns use the full chapter width; text stays readable */
+.cs-example, .project-chapter.cs > details.more .more__body { max-width: none; }
+.cs-example > p, .cs-example > h3, .project-chapter.cs > details.more .more__body > p,
+.project-chapter.cs > details.more .more__body > ul, .project-chapter.cs > details.more .more__body > h4 { max-width: 72ch; }
+.project-chapter.cs > details.more .more__body > img { max-width: calc(50% - 0.75rem); }
+.zones, .pair { width: 100%; }
+@media (max-width: 800px) { .project-chapter.cs > details.more .more__body > img { max-width: 100%; } }
