@@ -2749,3 +2749,9 @@ details.more > .more__body { padding: 1rem 0 0.5rem; }
 .steps b { font-size: 0.92rem; margin-top: 0.25rem; }
 .cs-row--text { grid-template-columns: minmax(0, 1fr); max-width: 70ch; }
 @media (max-width: 800px) { .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.pair--plain .pair__col img { aspect-ratio: auto; object-fit: contain; }
+.zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 1rem; }
+.zones figure { margin: 0; }
+.zones img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.zones figcaption { font-size: 0.85rem; color: var(--color-ink-soft); margin-top: 0.3rem; }
+@media (max-width: 800px) { .zones { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
