@@ -2809,3 +2809,5 @@ details.snip > summary { min-height: 5.25rem; }
 .project-chapter.cs > .pair { margin-top: 1.5rem; }
 .pair__col h4 + p { margin-top: 0.25rem; }
 .pair--plain .pair__col img { max-height: 380px; width: auto; max-width: 100%; }
+.about-bio--text { grid-template-columns: minmax(0, 1fr); max-width: 72ch; }
+.about-bio--text > div:first-child { max-width: none; }
