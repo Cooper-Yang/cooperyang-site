@@ -47,12 +47,8 @@
   <body>
     <header>
       <a href="/">Cooper Yang</a>
-      <span class="muted">Private · not linked from the site</span>
     </header>
     <main>
-      <h1>Portfolio visits</h1>
-      <p class="sub">One row per tracked application link (cooperyang.com/p/NNNN). Times are your local time.</p>
-
       <div id="login" class="bar" hidden>
         <input id="key" type="password" placeholder="Stats key" autocomplete="current-password" />
         <button id="go">Open</button>
@@ -60,10 +56,9 @@
       </div>
 
       <div id="app" hidden>
+        <h1>Portfolio visits</h1>
+        <p class="sub">Times are your local time.</p>
         <div class="bar">
-          <input id="newLabel" type="text" placeholder="New link for… e.g. EA · Gameplay Bots" />
-          <button id="mk">Make link</button>
-          <span id="made"></span>
           <button class="ghost" id="refresh">Refresh</button>
         </div>
         <table>
@@ -180,17 +175,6 @@
         const c = tr.dataset.code;
         open.has(c) ? open.delete(c) : open.add(c);
         render();
-      };
-      $('mk').onclick = async () => {
-        const label = $('newLabel').value.trim();
-        if (!label) return;
-        const used = new Set(data.codes.map((g) => g.code));
-        let code;
-        do { code = String(Math.floor(1000 + Math.random() * 9000)); } while (used.has(code));
-        await api('POST', { code, label });
-        $('newLabel').value = '';
-        $('made').innerHTML = `Link: <span class="new-link">https://cooperyang.com/p/${code}</span>`;
-        load();
       };
       load();
     </script>
