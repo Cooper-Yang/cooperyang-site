@@ -2811,3 +2811,5 @@ details.snip > summary { min-height: 5.25rem; }
 .pair--plain .pair__col img { max-height: 380px; width: auto; max-width: 100%; }
 .about-bio--text { grid-template-columns: minmax(0, 1fr); max-width: 72ch; }
 .about-bio--text > div:first-child { max-width: none; }
+.cs-row__media video { width: 100%; display: block; }
+.cs-link { margin: 1.25rem 0 0.5rem; }
