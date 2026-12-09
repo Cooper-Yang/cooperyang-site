@@ -2816,3 +2816,4 @@ details.snip > summary { min-height: 5.25rem; }
 @media (min-width: 901px) { .mm-card:not(.mm-card--feature) { grid-column: span 4; } }
 .pair--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 details.more .more__body > .pair + h4 { margin-top: 1.75rem; }
+.audio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
