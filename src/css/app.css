@@ -2819,3 +2819,4 @@ details.more .more__body > .pair + h4 { margin-top: 1.75rem; }
 .audio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .pair__col video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #000; }
 details.more .more__body > .v { margin: 1rem 0; }
+.snips--one { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
