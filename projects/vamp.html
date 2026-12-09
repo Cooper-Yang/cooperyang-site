@@ -16,8 +16,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <script type="module" crossorigin src="/assets/app-DDVn80AX.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-CKouAqQ4.css">
+    <script type="module" crossorigin src="/assets/app-CcTcRtoC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app-CVsL5Yhi.css">
   </head>
   <body>
     <header class="top-bar">
@@ -44,7 +44,7 @@
           </div>
           <div>
             <dt>Context</dt>
-            <dd>Sony USC ETC <em>(Transmedia Challenge)</em></dd>
+            <dd>Sony USC ETC · Team of 3 <em>(Transmedia Challenge)</em></dd>
           </div>
           <div>
             <dt>Engine · Platform</dt>
@@ -57,378 +57,147 @@
         </dl>
       </section>
 
-      <section class="project-trailer">
-        <div class="project-trailer__frame">
-          <iframe
-            src="https://www.youtube.com/embed/ubiVjaDy97Y"
-            allowfullscreen
-            loading="lazy"
-            title="VAMP trailer"
-          ></iframe>
-        </div>
-      </section>
-
       <section class="project-summary">
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            VAMP revives a <em>1987 Sega arcade motorcycle</em> machine and fuses it with
-            a modern VR twist. We parsed the cabinet's raw voltage signals through an
-            Arduino, piped them into Unreal Engine 5, and dressed the result in
-            <em>OutRun</em> neon.
+            VAMP brings a 1987 Sega arcade motorcycle cabinet back to life as a VR game. We
+            hacked the cabinet&apos;s controls, read their voltages with an Arduino and sent them
+            into Unreal Engine 5, so you ride with the original handlebars while wearing a headset.
           </p>
           <p>
-            Built for the <strong>Sony USC ETC Transmedia Challenge</strong> and awarded
-            <em>Best Immersive Software &amp; Hardware</em>. Same handlebars, new headset.
+            We were a team of 3 and built it for the Sony USC ETC Transmedia Challenge, where it
+            won Best Immersive Software &amp; Hardware.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I worked on</p>
           <ol class="project-contribs">
-            <li>
-              <span
-                >Pitched the <em>concept</em>: reviving an old arcade motorcycle with VR
-                for Sony USC ETC.</span
-              >
-            </li>
-            <li>
-              <span
-                >Co-engineered <em>voltage parsing</em>, capturing Arduino signal and
-                integrating it with Unreal Engine.</span
-              >
-            </li>
-            <li>
-              <span
-                >Designed levels with <em>OutRun</em> and Synthwave aesthetics: a dense
-                city and a wide highway.</span
-              >
-            </li>
-            <li>
-              <span
-                >Programmed <em>motorcycle</em> mechanics in Unreal Blueprints: throttle,
-                steering, braking.</span
-              >
-            </li>
+            <li><span>The <strong>pitch</strong> to Sony and USC ETC.</span></li>
+            <li><span>The <strong>voltage parsing</strong> from the Arduino into Unreal, co-engineered with the team.</span></li>
+            <li><span>The <strong>levels and the neon look</strong>: a dense city and a wide highway.</span></li>
+            <li><span>The <strong>motorcycle controls</strong> in Unreal Blueprints: throttle, steering and braking.</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2>Pitch &amp; <em>Aesthetic</em></h2>
+          <span class="label">01</span>
+          <h2>Pitch and look</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-photo.jpg"
-                alt="VAMP arcade machine"
-                loading="lazy"
-              />
-              <p class="cap">The cabinet · 1987 Sega</p>
-            </div>
-            <div class="spread__text">
-              <h3>Can we revive it?</h3>
-              <p>
-                The project began with a question. <em>Can we revive a forty-year-old
-                arcade motorcycle without gutting its soul?</em>
-              </p>
-              <p>
-                We pitched the concept to Sony and USC through sketches and mood boards.
-                The answer was <strong>80s and 90s neon retro</strong>, warmly
-                overdriven and immersive. I designed the visual language end-to-end:
-                environments, UI, and overall look.
-              </p>
-            </div>
+        <div class="cs-row cs-row--text">
+          <div class="cs-row__text">
+            <p class="cs-lead">We pitched the idea to Sony and USC with sketches and mood boards: bring the old cabinet back with an 80s and 90s neon look. I designed the visual style, including the environments and UI.</p>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-screenshot1.png"
-                alt="Visual aesthetic"
-                loading="lazy"
-              />
-              <p class="cap">Visual aesthetic · OutRun neon</p>
-            </div>
-            <div class="spread__text">
-              <h3>OutRun lineage</h3>
-              <p>
-                The <em>palette</em> of warm magentas, electric blues, and sodium orange
-                comes straight from the era the cabinet was built in. The goal was to
-                honor a machine that was designed to feel <strong>fast</strong> in 1987
-                and still does in VR.
-              </p>
-            </div>
+        </div>
+        <div class="pair">
+          <div class="pair__col">
+            <img src="/assets/images/vamp-photo.jpg" alt="The 1987 Sega cabinet" loading="lazy" />
+            <h4>The cabinet</h4>
+            <p>A 1987 Sega arcade motorcycle machine.</p>
+          </div>
+          <div class="pair__col">
+            <img src="/assets/images/vamp-screenshot1.png" alt="Neon visual style" loading="lazy" />
+            <h4>The look</h4>
+            <p>Magenta, electric blue and sodium orange, from the era the cabinet was built in.</p>
           </div>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2>Hardware <em>Integration</em></h2>
+          <span class="label">02</span>
+          <h2>Hardware</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-screenshot2.png"
-                alt="System overview"
-                loading="lazy"
-              />
-              <p class="cap">System overview</p>
-            </div>
-            <div class="spread__text">
-              <h3>Four decades, one serial line</h3>
-              <p>
-                The pipeline runs from <em>arcade controller</em> to computer interface to
-                <em>VR headset</em>. Four decades of hardware speak through a single
-                serial line.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">The signal goes from the arcade controls to an Arduino, over serial to the computer, and into the VR game. We started by measuring the wires before writing any code.</p>
+            <ul class="cs-facts">
+            <li>Arcade controls, Arduino, serial, Unreal, VR headset</li>
+            <li>Throttle, brake and steering read from the original handlebars</li>
+            </ul>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-screenshot3.png"
-                alt="Multimeter testing"
-                loading="lazy"
-              />
-              <p class="cap">01 · Multimeter testing</p>
-            </div>
-            <div class="spread__text">
-              <h3>01 · Multimeter Testing</h3>
-              <p>
-                Verified <em>voltage outputs</em> from the motorcycle controller wires
-                using a multimeter, then established <strong>jump-wire connections</strong>
-                to route signal into the breadboard.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-screenshot4.png"
-                alt="Wire identification"
-                loading="lazy"
-              />
-              <p class="cap">02 · Wire identification</p>
-            </div>
-            <div class="spread__text">
-              <h3>02 · Wire Identification</h3>
-              <p>
-                Identified which wires correspond to <em>throttle</em>, <em>brake</em>,
-                and <em>steering</em>, mapping signal accurately before writing a
-                line of code.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-gameplay1.gif"
-                alt="Arduino signal parsing"
-                loading="lazy"
-              />
-              <p class="cap">03 · Arduino parsing · live</p>
-            </div>
-            <div class="spread__text">
-              <h3>03 · Arduino Parsing</h3>
-              <p>
-                The Arduino reads and interprets <em>controller voltage</em> changes into
-                processable data, transmitting over serial to bridge
-                <strong>hardware and Unreal</strong> in real time.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-gameplay2.gif"
-                alt="Hardware demo"
-                loading="lazy"
-              />
-              <p class="cap">Hardware demo · live voltage to Unreal</p>
-            </div>
-            <div class="spread__text">
-              <h3>End-to-end demo</h3>
-              <p>
-                The full loop runs from <em>physical handlebar</em> to serial to Unreal to
-                VR headset. Latency stays low enough that the cabinet feels like a native
-                input device. The forty-year-old iron stays alive.
-              </p>
-            </div>
-          </div>
+          <div class="cs-row__media"><img src="/assets/images/vamp-screenshot2.png" alt="System overview" loading="lazy" /></div>
+        </div>
+        <div class="cs-example">
+          <p class="label">From wires to the game</p>
+          <h3>Four steps</h3>
+          <ol class="steps steps--4">
+            <li><img src="/assets/images/vamp-screenshot3.png" alt="Multimeter testing" loading="lazy" /><b>1. Multimeter testing</b><span>Measured the voltage on each controller wire, then wired them to a breadboard.</span></li>
+            <li><img src="/assets/images/vamp-screenshot4.png" alt="Wire identification" loading="lazy" /><b>2. Wire identification</b><span>Matched each wire to throttle, brake or steering before writing any code.</span></li>
+            <li><img src="/assets/images/vamp-gameplay1.gif" alt="Arduino parsing" loading="lazy" /><b>3. Arduino parsing</b><span>The Arduino turns voltage changes into data and sends it over serial.</span></li>
+            <li><img src="/assets/images/vamp-gameplay2.gif" alt="Full demo" loading="lazy" /><b>4. Full demo</b><span>Handlebars to Arduino to Unreal to the headset, running live.</span></li>
+          </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
-          <h2>Gameplay &amp; <em>Levels</em></h2>
+          <span class="label">03</span>
+          <h2>Levels and controls</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-screenshot5.png"
-                alt="Level layout"
-                loading="lazy"
-              />
-              <p class="cap">Level layout overview</p>
-            </div>
-            <div class="spread__text">
-              <h3>Two feels, one cabinet</h3>
-              <p>
-                Combined <em>city</em> and <em>highway</em> sections to balance urban
-                density against open-road freedom.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">The level puts a dense neon city next to an open highway. In Unreal, the handlebar input is cleaned up and then drives the motorcycle.</p>
+            <ul class="cs-facts">
+            <li>City: tight turns and busy streets at moderate speed</li>
+            <li>Highway: wide lanes and long straights at high speed</li>
+            <li>Smoothing and dead zones on the input, co-developed with the team</li>
+            </ul>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-city.gif"
-                alt="City environment gameplay"
-                loading="lazy"
-              />
-              <p class="cap">01 · City</p>
-            </div>
-            <div class="spread__text">
-              <h3>01 · City</h3>
-              <p>
-                Players navigate a <em>neon-lit metropolis</em> of tight turns, glowing
-                signage, and busy street ambiance. The city demands
-                <strong>precision and control</strong> at moderate speeds.
-              </p>
-            </div>
+          <div class="cs-row__media"><img src="/assets/images/vamp-screenshot5.png" alt="Level layout overview" loading="lazy" /></div>
+        </div>
+        <div class="pair">
+          <div class="pair__col">
+            <img src="/assets/images/vamp-city.gif" alt="City" loading="lazy" />
+            <h4>City</h4>
+            <p>Tight turns, glowing signs, precision over speed.</p>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-highway.gif"
-                alt="Highway environment gameplay"
-                loading="lazy"
-              />
-              <p class="cap">02 · Highway</p>
-            </div>
-            <div class="spread__text">
-              <h3>02 · Highway</h3>
-              <p>
-                The highway opens up <em>broad lanes</em> and high-speed stretches that
-                invite the throttle and test <strong>maneuverability</strong> in the open.
-              </p>
-            </div>
+          <div class="pair__col">
+            <img src="/assets/images/vamp-highway.gif" alt="Highway" loading="lazy" />
+            <h4>Highway</h4>
+            <p>Broad lanes and high-speed stretches.</p>
           </div>
         </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 04</span>
-          <h2>Motorcycle <em>Blueprints</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-blueprint1.png"
-                alt="Blueprint architecture"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vamp-blueprint2.png"
-                alt="Serial data integration"
-                loading="lazy"
-              />
-              <p class="cap">01 · Serial data</p>
-            </div>
-            <div class="spread__text">
-              <h3>01 · Serial Data</h3>
-              <p>
-                Raw input from the Arduino is captured via <em>serial</em> communication
-                and stored inside Unreal Engine. Reading <strong>voltage data</strong>
-                sent over the wire translates physical controller actions into in-game
-                events.
-              </p>
-            </div>
+        <details class="more" data-label="vamp-blueprints">
+          <summary><span class="more__t"><b>Motorcycle blueprints</b><small>Serial data · smoothing and dead zones · Chaos Vehicle · calibration</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <h4>Serial data</h4>
+                  <p>The Arduino&apos;s input comes in over serial and is stored in Unreal, so physical controls become in-game events.</p>
+                  <div class="pair pair--plain">
+                    <div class="pair__col">
+                      <img src="/assets/images/vamp-blueprint1.png" alt="Serial data blueprint" loading="lazy" />
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/vamp-blueprint2.png" alt="Serial data blueprint" loading="lazy" />
+                    </div>
+                  </div>
+                  <h4>Smoothing and dead zones</h4>
+                  <p>The cabinet&apos;s voltages are noisy, so the values go through smoothing and dead zones before they are used. I co-developed this part.</p>
+                  <div class="pair pair--plain">
+                    <div class="pair__col">
+                      <img src="/assets/images/vamp-blueprint3.png" alt="Input processing blueprint" loading="lazy" />
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/vamp-blueprint4.png" alt="Control flow blueprint" loading="lazy" />
+                    </div>
+                  </div>
+                  <h4>Chaos Vehicle and calibration</h4>
+                  <p>The processed input drives Unreal&apos;s Chaos Vehicle for throttle, steering, braking and the brake lights. Debug overlays helped us tune the dead zones and handle unstable readings.</p>
+                  <div class="pair pair--plain pair--3">
+                    <div class="pair__col">
+                      <img src="/assets/images/vamp-blueprint5.png" alt="Chaos Vehicle blueprint" loading="lazy" />
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/vamp-blueprint6.png" alt="Debug overlay" loading="lazy" />
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/vamp-blueprint7.png" alt="Calibration" loading="lazy" />
+                    </div>
+                  </div>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-blueprint3.png"
-                alt="Input processing"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vamp-blueprint4.png"
-                alt="Control flow"
-                loading="lazy"
-              />
-              <p class="cap">Input processing · control flow</p>
-            </div>
-            <div class="spread__text">
-              <h3>Input processing</h3>
-              <p>
-                Raw voltage from a 1987 cabinet is noisy, so serial values pass through
-                <em>smoothing</em> and <em>dead-zone</em> stages before being consumed.
-                The blueprints scrub it into something Unreal can trust.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-blueprint5.png"
-                alt="Movement control and brake lights"
-                loading="lazy"
-              />
-              <p class="cap">02 · Chaos Vehicle · movement + brake lights</p>
-            </div>
-            <div class="spread__text">
-              <h3>02 · Chaos Vehicle</h3>
-              <p>
-                Processed controller inputs feed into Unreal's <em>Chaos Vehicle</em>
-                system, which governs <strong>throttle, steering, and braking</strong> in
-                real time. The cabinet speaks Unreal.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/vamp-blueprint6.png"
-                alt="Debug code"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/vamp-blueprint7.png"
-                alt="Debugging and calibration curves"
-                loading="lazy"
-              />
-              <p class="cap">Debugging · calibration tools</p>
-            </div>
-            <div class="spread__text">
-              <h3>Debug &amp; calibration</h3>
-              <p>
-                Overlays and snippets show how we compensate for <em>controller
-                dead zones</em> and <em>unstable voltage</em> readings, keeping gameplay
-                smooth and reliable across a forty-year-old cabinet.
-              </p>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
 
       <section class="project-next">
