@@ -40,7 +40,7 @@
         <dl class="project-head__meta">
           <div>
             <dt>Role</dt>
-            <dd>Game Designer · <em>Narrative Designer</em></dd>
+            <dd>Main Puzzle Designer · <em>Narrative</em></dd>
           </div>
           <div>
             <dt>Engine · Genre</dt>
@@ -48,7 +48,7 @@
           </div>
           <div>
             <dt>Context</dt>
-            <dd>Student Project · <em>Solo design</em></dd>
+            <dd>Student project · <em>Team</em></dd>
           </div>
           <div>
             <dt>Link</dt>
@@ -80,231 +80,92 @@
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            Judge is an interactive <em>puzzle-solving</em> novel set in the fictional dystopian
-            1980s nation of <em>The New Republic of Chiu</em>. Players step into the shoes of Yao
-            Bang, a government investigator serving the Committee of Justice.
+            Judge is a narrative puzzle game set in the New Republic of Chiu, a made-up dystopian
+            country in the 1980s. You play Yao Bang, an investigator for the Committee of Justice:
+            each day you read case files, hack emails, connect the evidence and submit a verdict
+            before time runs out.
           </p>
           <p>
-            Narrative themes lean on dystopian and totalitarian thought, inspired by Orwell's
-            <em>1984</em> and Arendt's <em>Eichmann in Jerusalem</em>. I translated those ideas into
-            mechanics the player performs rather than reads.
+            The story draws on Orwell&apos;s 1984 and Arendt&apos;s Eichmann in Jerusalem. The game
+            started from my idea, and I was the main puzzle designer on the team.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I worked on</p>
           <ol class="project-contribs">
-            <li>
-              <span
-                >Refined <strong>iteration</strong> on a previous investigation
-                prototype.</span
-              >
-            </li>
-            <li>
-              <span
-                ><strong>Narrative enhancement</strong>: deeper branching and dossier
-                writing.</span
-              >
-            </li>
-            <li>
-              <span
-                >In-game <strong>computer system</strong> redesign: GUI plus console
-                hacking.</span
-              >
-            </li>
-            <li>
-              <span
-                >Real-time <strong>progression</strong>: evidence evolves as the shift
-                continues.</span
-              >
-            </li>
+            <li><span>The <strong>idea</strong> and the main <strong>puzzle design</strong>, rebuilt from an earlier investigation prototype.</span></li>
+            <li><span>Deeper <strong>branching</strong> and the case file writing.</span></li>
+            <li><span>The in-game <strong>computer</strong>: a simple GUI plus a console for hacking emails.</span></li>
+            <li><span>Evidence that <strong>changes during the day</strong>, with a time limit on each day.</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2><em>Gameplay</em> Loop</h2>
+          <span class="label">01</span>
+          <h2>The workday</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/judge-gameplay1.gif"
-                alt="Judge gameplay"
-                loading="lazy"
-              />
-              <p class="cap">Investigation loop overview</p>
-            </div>
-            <div class="spread__text">
-              <h3>The shift</h3>
-              <p>
-                Every case is a <em>shift</em> at the Committee desk. Files arrive, the clock
-                runs, and the player must read, cross-reference, and commit to a verdict before
-                the day ends. The mechanics carry the <strong>moral weight</strong>, not the text.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">Each case is a day at the Committee desk. Files come in, the clock runs, and the player has to read, cross-reference and submit a verdict before the day ends.</p>
+            <ul class="cs-facts">
+            <li>A time limit on every day</li>
+            <li>Evidence changes as the day goes on</li>
+            <li>A submitted verdict can&apos;t be taken back</li>
+            </ul>
           </div>
-
-          <div class="spread">
-            <div class="spread__media spread__media--2">
-              <img
-                src="/assets/images/judge-gameplay2.gif"
-                alt="Hack suspect's email"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/judge-gameplay3.gif"
-                alt="Cross-reference evidence"
-                loading="lazy"
-              />
-              <p class="cap">Hack email (left) · Cross-reference evidence (right)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Read · connect</h3>
-              <p>
-                Players <em>hack</em> a suspect's email to extract threads, then
-                <strong>cross-reference</strong> those threads against dossiers already on the
-                desk. The mechanics are simple; the judgments are not.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/judge-gameplay4.gif"
-                alt="Submit evidence"
-                loading="lazy"
-              />
-              <p class="cap">Submit evidence: verdict window</p>
-            </div>
-            <div class="spread__text">
-              <h3>Commit the verdict</h3>
-              <p>
-                Submission is final. The player stamps the dossier knowing the file they
-                picked becomes the <em>state's</em> version of the truth. Complicity is built
-                into the interface.
-              </p>
-            </div>
-          </div>
+          <div class="cs-row__media"><img src="/assets/images/judge-gameplay1.gif" alt="The investigation loop" loading="lazy" /></div>
+        </div>
+        <div class="cs-example">
+          <p class="label">One case</p>
+          <h3>Three steps</h3>
+          <ol class="steps steps--3">
+            <li><img src="/assets/images/judge-gameplay2.gif" alt="Hack the email" loading="lazy" /><b>1. Hack the email</b><span>Break into a suspect&apos;s email to find leads.</span></li>
+            <li><img src="/assets/images/judge-gameplay3.gif" alt="Cross-reference" loading="lazy" /><b>2. Cross-reference</b><span>Check the leads against the case files on the desk.</span></li>
+            <li><img src="/assets/images/judge-gameplay4.gif" alt="Submit the verdict" loading="lazy" /><b>3. Submit the verdict</b><span>Stamp the file. Once submitted, it is final.</span></li>
+          </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2><em>Desk</em> Interactions</h2>
+          <span class="label">02</span>
+          <h2>The desk</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/judge-screenshot1.png"
-                alt="GUI - Computer Interface"
-                loading="lazy"
-              />
-              <p class="cap">Computer interface, GUI</p>
-            </div>
-            <div class="spread__text">
-              <h3>01 · Computer interface</h3>
-              <p>
-                A simplified <strong>GUI</strong> handles navigation while a
-                <em>console</em> handles email "hacking." I added it after playtests showed the
-                original text-only interface was too opaque.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/judge-screenshot2.png"
-                alt="Office Manual"
-                loading="lazy"
-              />
-              <p class="cap">Office manual, diegetic help</p>
-            </div>
-            <div class="spread__text">
-              <h3>02 · Office manual</h3>
-              <p>
-                A <em>diegetic</em> manual lives on the desk, a discreet onramp for players
-                who need help without breaking the investigator <strong>fiction</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/judge-desk.png"
-                alt="Board, evidence workspace"
-                loading="lazy"
-              />
-              <p class="cap">Board, evidence workspace</p>
-            </div>
-            <div class="spread__text">
-              <h3>03 · The board</h3>
-              <p>
-                Players print, drag, and <strong>annotate</strong> documents before
-                submission. The physicality reinforces the <em>investigative</em> loop and
-                turns reading into acting.
-              </p>
-            </div>
+        <div class="cs-row cs-row--text">
+          <div class="cs-row__text">
+            <p class="cs-lead">Everything happens at the desk. Playtests showed the first text-only computer was too hard to follow, so I added a simple GUI and kept a console for hacking emails.</p>
           </div>
         </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
-          <h2><em>Tutorial</em> Design</h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media spread__media--2">
-              <img
-                src="/assets/images/judge-gui5.png"
-                alt="Tutorial progression"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/judge-gui4.png"
-                alt="Email interface tutorial"
-                loading="lazy"
-              />
-              <p class="cap">Tutorial progression (left) · Email interface (right)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Day one on the job</h3>
-              <p>
-                The teaching should feel like <em>day one</em> on the job, not a tooltip.
-                Players understand the <strong>core loop</strong> and mechanics in a seamless,
-                diegetic manner. It walks them step by step through examining files, working the
-                board, and submitting evidence.
-              </p>
-            </div>
+        <div class="pair pair--3">
+          <div class="pair__col">
+            <img src="/assets/images/judge-screenshot1.png" alt="Computer interface" loading="lazy" />
+            <h4>The computer</h4>
+            <p>A GUI to get around, and a console for the email hacking.</p>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/judge-gui3.png"
-                alt="Evidence submission workflow"
-                loading="lazy"
-              />
-              <p class="cap">Evidence submission, annotated walkthrough</p>
-            </div>
-            <div class="spread__text">
-              <h3>Annotated walkthrough</h3>
-              <p>
-                Playtests revealed difficulty grasping the <em>investigation</em> workflow. A
-                guided first shift runs the player through each mechanic in the order they'd
-                discover it naturally. No menus, no overlays, just <strong>work</strong>.
-              </p>
-            </div>
+          <div class="pair__col">
+            <img src="/assets/images/judge-screenshot2.png" alt="Office manual" loading="lazy" />
+            <h4>Office manual</h4>
+            <p>Help on the desk, inside the fiction.</p>
+          </div>
+          <div class="pair__col">
+            <img src="/assets/images/judge-desk.png" alt="Evidence board" loading="lazy" />
+            <h4>The board</h4>
+            <p>Print, drag and mark up documents before submitting.</p>
           </div>
         </div>
+        <details class="more" data-label="judge-tutorial">
+          <summary><span class="more__t"><b>The tutorial</b><small>Tutorial steps · email · guided first day</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair">
+                    <div class="pair__col"><img src="/assets/images/judge-gui5.png" alt="Tutorial progression" loading="lazy" /><h4>Tutorial steps</h4></div>
+                    <div class="pair__col"><img src="/assets/images/judge-gui4.png" alt="Email interface" loading="lazy" /><h4>Email</h4></div>
+                  </div>
+                  <p>Playtesters had trouble with the investigation workflow, so the first day is a guided shift. It walks through examining files, using the board and submitting evidence, in the order players would find them.</p>
+                  <img src="/assets/images/judge-gui3.png" alt="Evidence submission walkthrough" loading="lazy" />
+          </div>
+        </details>
       </section>
 
       <section class="project-next">
