@@ -64,7 +64,7 @@ export default async function handler(req, res) {
   const byCode = {};
   for (const v of all) {
     const k = v.code || '';
-    const g = (byCode[k] ||= { code: k, label: k ? labels[k] || '' : 'No tracked link', visits: 0, pageViews: 0, ms: 0, resume: 0, first: v.first, last: v.last, pages: {} });
+    const g = (byCode[k] ||= { code: k, label: k ? labels[k] || '' : 'All visits', visits: 0, pageViews: 0, ms: 0, resume: 0, first: v.first, last: v.last, pages: {} });
     g.visits++;
     g.pageViews += v.pages.length;
     g.ms += v.ms;
