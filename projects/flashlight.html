@@ -125,8 +125,9 @@
 <span class="tk-kw">void</span> <span class="tk-fn">FindVisibleTargets</span>()
 {
     visibleTargets.<span class="tk-fn">Clear</span>();
-    <span class="tk-ty">Collider2D</span>[] targetsInViewRadius = <span class="tk-ty">Physics2D</span>.<span class="tk-fn">OverlapCircleAll</span>(
-        transform.position, viewRadius, targetMask);
+    <span class="tk-ty">Collider2D</span>[] targetsInViewRadius =
+        <span class="tk-ty">Physics2D</span>.<span class="tk-fn">OverlapCircleAll</span>(
+            transform.position, viewRadius, targetMask);
 
     <span class="tk-kw">for</span> (<span class="tk-kw">int</span> i = <span class="tk-num">0</span>; i &lt; targetsInViewRadius.<span class="tk-ty">Length</span>; i++)
     {
@@ -135,7 +136,8 @@
             (target.position - transform.position).normalized;
 
         <span class="tk-com">// Inside the cone?</span>
-        <span class="tk-kw">if</span> (<span class="tk-ty">Vector3</span>.<span class="tk-fn">Angle</span>(transform.up, dirToTarget) &lt; viewAngle / <span class="tk-num">2</span>)
+        <span class="tk-kw">if</span> (<span class="tk-ty">Vector3</span>.<span class="tk-fn">Angle</span>(transform.up, dirToTarget)
+                &lt; viewAngle / <span class="tk-num">2</span>)
         {
             <span class="tk-kw">float</span> dstToTarget = <span class="tk-ty">Vector3</span>.<span class="tk-fn">Distance</span>(
                 transform.position, target.position);
@@ -153,7 +155,8 @@
               <pre><code><span class="tk-com">// FieldOfView.cs: drawing the cone, every frame</span>
 <span class="tk-kw">void</span> <span class="tk-fn">DrawFieldOfView</span>()
 {
-    <span class="tk-kw">int</span> stepCount = <span class="tk-ty">Mathf</span>.<span class="tk-fn">RoundToInt</span>(viewAngle * meshResolution);
+    <span class="tk-kw">int</span> stepCount =
+        <span class="tk-ty">Mathf</span>.<span class="tk-fn">RoundToInt</span>(viewAngle * meshResolution);
     <span class="tk-kw">float</span> stepAngleSize = viewAngle / stepCount;
     <span class="tk-ty">List</span>&lt;<span class="tk-ty">Vector3</span>&gt; viewPoints = <span class="tk-kw">new</span> <span class="tk-fn">List</span>&lt;<span class="tk-ty">Vector3</span>&gt;();
     <span class="tk-ty">ViewCastInfo</span> oldViewCast = <span class="tk-kw">new</span> <span class="tk-fn">ViewCastInfo</span>();
