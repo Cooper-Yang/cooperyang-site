@@ -47,7 +47,7 @@
           </div>
           <div>
             <dt>Context</dt>
-            <dd>Student Project · <em>Team project</em></dd>
+            <dd>Student project · <em>Team of 4</em></dd>
           </div>
           <div>
             <dt>Link</dt>
@@ -78,262 +78,99 @@
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            Aliens scheme to <em>colonize Earth</em>. Players dispatch spies to seize control
-            of politics, culture, science, and religion, while mounting
-            <strong>exposure</strong> raises the risk of detection.
-          </p>
-          <p>
-            A deck-building strategy game soaked in <em>satirical dark humor</em>. It studies
-            how bureaucracies process the <strong>impossible</strong>.
+            A deck-building strategy game with dark, satirical humor. Aliens want to take over
+            Earth: players send spies to gain control of politics, culture, science and religion,
+            while rising exposure makes them easier to catch. We were a team of 4.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I worked on</p>
           <ol class="project-contribs">
-            <li>
-              <span
-                ><strong>Procedural alien cards.</strong> An attribute pool plus modular face
-                art for a population that never quite repeats.</span
-              >
-            </li>
-            <li>
-              <span
-                ><strong>Effect card design.</strong> A handcrafted rarity ladder tied
-                directly to the attributes it mutates.</span
-              >
-            </li>
-            <li>
-              <span
-                ><strong>Dynamic news system.</strong> A ticker and breaking-news pop-ups
-                driven by live game values.</span
-              >
-            </li>
+            <li><span>The <strong>procedural alien cards</strong>: rolled attributes and faces built from random parts.</span></li>
+            <li><span>The <strong>effect cards</strong> and their rarity.</span></li>
+            <li><span>The <strong>news system</strong>: a ticker and breaking-news pop-ups driven by game values.</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2>Procedural <em>Alien Cards</em></h2>
+          <span class="label">01</span>
+          <h2>Cards</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/incite-procgen.png"
-                alt="Procedural generation"
-                loading="lazy"
-              />
-              <p class="cap">Procedural generation, attribute pool</p>
-            </div>
-            <div class="spread__text">
-              <h3>Modular faces, rolled stats</h3>
-              <p>
-                Each alien card samples attributes from a shared pool across
-                <em>culture</em>, religion, politics, technology, and lifespan. Card art is
-                split into face contour, upper face (eyes), and lower face (mouth), then
-                combined randomly for a <strong>population that never quite repeats</strong>.
-              </p>
-            </div>
+        <div class="cs-row cs-row--text">
+          <div class="cs-row__text">
+            <p class="cs-lead">There are two kinds of cards. Alien cards are generated, so every alien is a little different. Effect cards are handmade, and each one changes an alien&apos;s attributes. Both are ScriptableObjects, so new cards could be added in the Unity inspector without code.</p>
           </div>
+        </div>
+        <div class="pair">
+          <div class="pair__col">
+            <img src="/assets/images/incite-procgen.png" alt="Procedural alien cards" loading="lazy" />
+            <h4>Alien cards</h4>
+            <p>Culture, religion, politics, technology and lifespan are rolled from one shared budget. Faces are built from a random contour, eyes and mouth.</p>
+          </div>
+          <div class="pair__col">
+            <img src="/assets/images/incite-cards.png" alt="Effect cards" loading="lazy" />
+            <h4>Effect cards</h4>
+            <p>Rarity: 70% level 1, 20% level 2, 10% level 3. Each card&apos;s story matches the attribute it changes.</p>
+          </div>
+        </div>
+        <div class="snips snips--one">
+            <details class="snip">
+              <summary><span class="snip__t"><b>Rolling an alien</b><small>Five attributes from one budget, then shuffled.</small></span><span class="more__cta"></span></summary>
+              <pre><code><span class="tk-com">// AlienCardProcGen.cs: rolling an alien&#x27;s attributes</span>
+<span class="tk-kw">private</span> <span class="tk-kw">void</span> <span class="tk-fn">SetValues</span>()
+{
+    <span class="tk-com">// Roll five values out of one shared budget.</span>
+    <span class="tk-kw">for</span> (<span class="tk-kw">int</span> i = <span class="tk-num">0</span>; i &lt; properties.<span class="tk-ty">Count</span>; i++)
+    {
+        properties[i] = <span class="tk-ty">Random</span>.<span class="tk-fn">Range</span>(<span class="tk-num">0</span>, totalAbility);
+        totalAbility -= (<span class="tk-kw">int</span>)properties[i];
+    }
+    <span class="tk-com">// Shuffle, so the first attribute isn&#x27;t always the biggest.</span>
+    <span class="tk-kw">for</span> (<span class="tk-kw">int</span> i = <span class="tk-num">0</span>; i &lt; properties.<span class="tk-ty">Count</span>; i++)
+    {
+        <span class="tk-kw">float</span> temp = properties[i];
+        <span class="tk-kw">int</span> randomIndex = <span class="tk-ty">Random</span>.<span class="tk-fn">Range</span>(i, properties.<span class="tk-ty">Count</span>);
+        properties[i] = properties[randomIndex];
+        properties[randomIndex] = temp;
+    }
+    cul  = (<span class="tk-kw">int</span>)(properties[<span class="tk-num">0</span>] / <span class="tk-num">100</span> * propertyMax);
+    rel  = (<span class="tk-kw">int</span>)(properties[<span class="tk-num">1</span>] / <span class="tk-num">100</span> * propertyMax);
+    pol  = (<span class="tk-kw">int</span>)(properties[<span class="tk-num">2</span>] / <span class="tk-num">100</span> * propertyMax);
+    tech = (<span class="tk-kw">int</span>)(properties[<span class="tk-num">3</span>] / <span class="tk-num">100</span> * propertyMax);
+    lifeSpanNumber = lifeMin + (<span class="tk-kw">int</span>)(properties[<span class="tk-num">4</span>] / <span class="tk-num">100</span> * lifeMax);
+    <span class="tk-com">// ... then size the stat bars on the card</span>
+}</code></pre>
+            </details>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2>Effect <em>Card Design</em></h2>
+          <span class="label">02</span>
+          <h2>News</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/incite-cards.png"
-                alt="Effect cards"
-                loading="lazy"
-              />
-              <p class="cap">Effect cards, rarity ladder</p>
-            </div>
-            <div class="spread__text">
-              <h3>Rarity locked to fiction</h3>
-              <p>
-                Handcrafted cards modify <strong>alien attributes</strong>. Rarity
-                distribution leans common: 70% <em>Level 1</em>, 20% Level 2, 10% Level 3.
-                Each card's narrative ties directly to the attribute it mutates, so the
-                fiction and the math stay <em>locked together</em>.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">Headlines scroll across the HUD the whole time, and breaking news pops up when game values pass set thresholds. Both are written in the same deadpan, satirical tone.</p>
+            <ul class="cs-facts">
+            <li>A news ticker that always runs</li>
+            <li>Breaking-news pop-ups at set thresholds</li>
+            </ul>
           </div>
+          <div class="cs-row__media"><img src="/assets/images/incite-narrative.jpg" alt="News on the HUD" loading="lazy" /></div>
         </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
-          <h2>Data-driven <em>authoring</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/incite-scriptable.png"
-                alt="ScriptableObject"
-                loading="lazy"
-              />
-              <p class="cap">ScriptableObject · card schema</p>
-            </div>
-            <div class="spread__text">
-              <h3>ScriptableObject schema</h3>
-              <p>
-                Cards and aliens are <strong>ScriptableObjects</strong>, so new content can be
-                dropped in as data rather than code. Designers edit attributes, rarities, and
-                copy directly in the Unity inspector, with no recompiles or engineering round-trip.
-              </p>
-            </div>
+        <div class="pair">
+          <div class="pair__col">
+            <img src="/assets/images/incite-news1.png" alt="News ticker" loading="lazy" />
+            <h4>Ticker</h4>
+            <p>Runs all the time along the bottom of the screen.</p>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <div class="code-block collapsed">
-                <div class="code-block-header">
-                  <div class="dots"><span></span><span></span><span></span></div>
-                  <span class="filename">AlienCardProcGen.cs</span>
-                </div>
-                <div class="code-block-body">
-                  <table><tr><td class="line-num">1</td><td class="line-code"><span class="kw">using</span> System.Collections;</td></tr>
-<tr><td class="line-num">2</td><td class="line-code"><span class="kw">using</span> System.Collections.Generic;</td></tr>
-<tr><td class="line-num">3</td><td class="line-code"><span class="kw">using</span> UnityEngine;</td></tr>
-<tr><td class="line-num">4</td><td class="line-code"><span class="kw">using</span> UnityEngine.UI;</td></tr>
-<tr><td class="line-num">5</td><td class="line-code"></td></tr>
-<tr><td class="line-num">6</td><td class="line-code"><span class="kw">public</span> <span class="kw">class</span> AlienCardProcGen : <span class="typ">MonoBehaviour</span></td></tr>
-<tr><td class="line-num">7</td><td class="line-code">{</td></tr>
-<tr><td class="line-num">8</td><td class="line-code"><span class="cmt">    // assign fields</span></td></tr>
-<tr><td class="line-num">9</td><td class="line-code">    <span class="kw">public</span> <span class="typ">Text</span> lifeSpan;</td></tr>
-<tr><td class="line-num">10</td><td class="line-code">    <span class="kw">public</span> <span class="typ">RectTransform</span> culIcon, relIcon, polIcon, techIcon;</td></tr>
-<tr><td class="line-num">11</td><td class="line-code">    <span class="kw">public</span> <span class="typ">Image</span> head, eyes, mouth;</td></tr>
-<tr><td class="line-num">12</td><td class="line-code">    <span class="kw">public</span> <span class="typ">Sprite</span>[] headSpr, eyesSpr, mouthSpr;</td></tr>
-<tr><td class="line-num">13</td><td class="line-code">    <span class="kw">public</span> <span class="typ">int</span> cul, rel, pol, tech, lifeSpanNumber;</td></tr>
-<tr><td class="line-num">14</td><td class="line-code">    <span class="kw">public</span> <span class="typ">int</span> genSpeed, discoverRate, propertyMax;</td></tr>
-<tr><td class="line-num">15</td><td class="line-code">    <span class="kw">public</span> <span class="typ">int</span> lifeMin, lifeMax, totalAbility;</td></tr>
-<tr><td class="line-num">16</td><td class="line-code">    <span class="kw">public</span> <span class="typ">List</span>&lt;<span class="typ">float</span>&gt; properties;</td></tr>
-<tr><td class="line-num">17</td><td class="line-code"></td></tr>
-<tr><td class="line-num">18</td><td class="line-code">    <span class="kw">void</span> Start()</td></tr>
-<tr><td class="line-num">19</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">20</td><td class="line-code"><span class="cmt">        // initialize list</span></td></tr>
-<tr><td class="line-num">21</td><td class="line-code">        <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) { properties.Add(<span class="num">0</span>); }</td></tr>
-<tr><td class="line-num">22</td><td class="line-code">        genSpeed = <span class="num">3</span>;</td></tr>
-<tr><td class="line-num">23</td><td class="line-code">        discoverRate = <span class="num">2</span>;</td></tr>
-<tr><td class="line-num">24</td><td class="line-code"></td></tr>
-<tr><td class="line-num">25</td><td class="line-code"><span class="cmt">        // head Generate</span></td></tr>
-<tr><td class="line-num">26</td><td class="line-code">        head.sprite = headSpr[<span class="typ">Random</span>.<span class="typ">Range</span>(<span class="num">0</span>, headSpr.Length)];</td></tr>
-<tr><td class="line-num">27</td><td class="line-code">        eyes.sprite = eyesSpr[<span class="typ">Random</span>.<span class="typ">Range</span>(<span class="num">0</span>, eyesSpr.Length)];</td></tr>
-<tr><td class="line-num">28</td><td class="line-code">        mouth.sprite = mouthSpr[<span class="typ">Random</span>.<span class="typ">Range</span>(<span class="num">0</span>, mouthSpr.Length)];</td></tr>
-<tr><td class="line-num">29</td><td class="line-code"></td></tr>
-<tr><td class="line-num">30</td><td class="line-code">        SetValues();</td></tr>
-<tr><td class="line-num">31</td><td class="line-code">        lifeSpan.text = &quot;Health &quot; + lifeSpanNumber;</td></tr>
-<tr><td class="line-num">32</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">33</td><td class="line-code"></td></tr>
-<tr><td class="line-num">34</td><td class="line-code">    <span class="kw">private</span> <span class="kw">void</span> SetValues()</td></tr>
-<tr><td class="line-num">35</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">36</td><td class="line-code"><span class="cmt">        // roll numbers</span></td></tr>
-<tr><td class="line-num">37</td><td class="line-code">        <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; properties.Count; i++)</td></tr>
-<tr><td class="line-num">38</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">39</td><td class="line-code">            properties[i] = <span class="typ">Random</span>.<span class="typ">Range</span>(<span class="num">0</span>, totalAbility);</td></tr>
-<tr><td class="line-num">40</td><td class="line-code">            totalAbility -= (<span class="typ">int</span>)properties[i];</td></tr>
-<tr><td class="line-num">41</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">42</td><td class="line-code"><span class="cmt">        // shuffle numbers</span></td></tr>
-<tr><td class="line-num">43</td><td class="line-code">        <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; properties.Count; i++)</td></tr>
-<tr><td class="line-num">44</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">45</td><td class="line-code">            <span class="typ">float</span> temp = properties[i];</td></tr>
-<tr><td class="line-num">46</td><td class="line-code">            <span class="typ">int</span> randomIndex = <span class="typ">Random</span>.<span class="typ">Range</span>(i, properties.Count);</td></tr>
-<tr><td class="line-num">47</td><td class="line-code">            properties[i] = properties[randomIndex];</td></tr>
-<tr><td class="line-num">48</td><td class="line-code">            properties[randomIndex] = temp;</td></tr>
-<tr><td class="line-num">49</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">50</td><td class="line-code"><span class="cmt">        // set numbers</span></td></tr>
-<tr><td class="line-num">51</td><td class="line-code">        cul = (<span class="typ">int</span>)(properties[<span class="num">0</span>] / <span class="num">100</span> * propertyMax);</td></tr>
-<tr><td class="line-num">52</td><td class="line-code">        rel = (<span class="typ">int</span>)(properties[<span class="num">1</span>] / <span class="num">100</span> * propertyMax);</td></tr>
-<tr><td class="line-num">53</td><td class="line-code">        pol = (<span class="typ">int</span>)(properties[<span class="num">2</span>] / <span class="num">100</span> * propertyMax);</td></tr>
-<tr><td class="line-num">54</td><td class="line-code">        tech = (<span class="typ">int</span>)(properties[<span class="num">3</span>] / <span class="num">100</span> * propertyMax);</td></tr>
-<tr><td class="line-num">55</td><td class="line-code">        lifeSpanNumber = lifeMin + (<span class="typ">int</span>)(properties[<span class="num">4</span>] / <span class="num">100</span> * lifeMax);</td></tr>
-<tr><td class="line-num">56</td><td class="line-code"><span class="cmt">        // set bar</span></td></tr>
-<tr><td class="line-num">57</td><td class="line-code">        culIcon.sizeDelta = <span class="kw">new</span> <span class="typ">Vector2</span>((<span class="num">100</span> - <span class="num">8</span>) * properties[<span class="num">0</span>] / <span class="num">100</span>, <span class="num">19</span>);</td></tr>
-<tr><td class="line-num">58</td><td class="line-code">        relIcon.sizeDelta = <span class="kw">new</span> <span class="typ">Vector2</span>((<span class="num">100</span> - <span class="num">8</span>) * properties[<span class="num">1</span>] / <span class="num">100</span>, <span class="num">19</span>);</td></tr>
-<tr><td class="line-num">59</td><td class="line-code">        polIcon.sizeDelta = <span class="kw">new</span> <span class="typ">Vector2</span>((<span class="num">100</span> - <span class="num">8</span>) * properties[<span class="num">2</span>] / <span class="num">100</span>, <span class="num">19</span>);</td></tr>
-<tr><td class="line-num">60</td><td class="line-code">        techIcon.sizeDelta = <span class="kw">new</span> <span class="typ">Vector2</span>((<span class="num">100</span> - <span class="num">8</span>) * properties[<span class="num">3</span>] / <span class="num">100</span>, <span class="num">19</span>);</td></tr>
-<tr><td class="line-num">61</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">62</td><td class="line-code">}</td></tr></table>
-                </div>
-                <button class="code-expand-btn">// expand full source</button>
-                <div class="code-block-footer">
-                  <span>C#</span>
-                  <span>62 lines</span>
-                </div>
-              </div>
-            </div>
-            <div class="spread__text">
-              <h3>AlienCardProcGen.cs</h3>
-              <p>
-                The generator rolls five attributes out of a shared budget, shuffles them so
-                no two cards weight the same axis identically, and maps each value to a
-                <em>stat bar</em> rendered straight into the card UI. Faces sample from
-                independent sprite arrays, so <strong>the combinatorics stay cheap</strong>
-                while the variety stays high.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 04</span>
-          <h2>Narrative <em>Design</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/incite-narrative.jpg"
-                alt="HUD narrative system"
-                loading="lazy"
-              />
-              <p class="cap">HUD narrative system</p>
-            </div>
-            <div class="spread__text">
-              <h3>News as systemic voice</h3>
-              <p>
-                A dynamic <strong>news system</strong> scrolls headlines across the HUD and
-                triggers <em>pop-up</em> breaking news at predetermined value benchmarks.
-                Tone sits somewhere between satirical and dead-serious. It plays the absurdity
-                of a species <em>bureaucratizing its own extinction</em>.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media spread__media--2">
-              <img
-                src="/assets/images/incite-news1.png"
-                alt="News ticker"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/incite-news2.png"
-                alt="Breaking news"
-                loading="lazy"
-              />
-              <p class="cap">News ticker (left) · Breaking news pop-up (right)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Ticker · pop-up</h3>
-              <p>
-                Two registers for the same voice: a <em>low-volume ticker</em> that runs
-                continuously, and a <strong>breaking-news interrupt</strong> that fires only
-                when game-state benchmarks are crossed. The player learns to read both as
-                feedback.
-              </p>
-            </div>
+          <div class="pair__col">
+            <img src="/assets/images/incite-news2.png" alt="Breaking news pop-up" loading="lazy" />
+            <h4>Breaking news</h4>
+            <p>Interrupts play when a threshold is crossed.</p>
           </div>
         </div>
       </section>
