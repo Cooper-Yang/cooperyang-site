@@ -23,7 +23,7 @@
       <a href="/" class="brand">Cooper Yang</a>
       <nav>
         <a href="/" class="is-active">Work</a>
-        <a href="/archive.html">Archive</a>
+        <a href="/archive.html">Other projects</a>
         <a href="/about.html">About</a>
         <a href="mailto:yangcooper@me.com">Contact</a>
       </nav>
@@ -32,7 +32,7 @@
     <main class="page page--project">
       <section class="project-head">
         <div class="project-head__top">
-          <span>Archive · Team project</span>
+          <span>Other projects · 02 / 08</span>
           <span>Oct 2019 – Dec 2019</span>
         </div>
         <h1 class="project-head__title"><em>Flashlight</em></h1>
@@ -108,7 +108,23 @@
           </div>
           <div class="cs-row__media"><img src="/assets/images/flashlight-screenshot2.png" alt="Wires leading players through the level" loading="lazy" /></div>
         </div>
-        <p class="cs-link"><a class="mm-link" href="/projects/flashlight-ld.html">Full level design case study &rarr;</a></p>
+        <details class="more" data-label="flashlight-ld">
+          <summary><span class="more__t"><b>Floor plans and playthrough</b><small>Whitebox plans · wires and level reuse clips · full playthrough video</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair pair--plain">
+                    <div class="pair__col"><img src="/assets/images/flashlight-ld-layout1.png" alt="Whitebox floor plan" loading="lazy" /><h4>Whitebox</h4><p>The looping floor plan.</p></div>
+                    <div class="pair__col"><img src="/assets/images/flashlight-ld-layout2.png" alt="Circular routing" loading="lazy" /><h4>Circular routing</h4><p>Paths lead back to key points instead of dead ends.</p></div>
+                  </div>
+                  <div class="pair">
+                    <div class="pair__col"><video src="/assets/images/flashlight-ld-play1.mp4" autoplay loop muted playsinline aria-label="Wires leading room to room"></video><h4>Wires as cues</h4><p>The wires lead players from room to room in the dark.</p></div>
+                    <div class="pair__col"><video src="/assets/images/flashlight-ld-play3.mp4" autoplay loop muted playsinline aria-label="Backtracking to earlier rooms"></video><h4>Level reuse</h4><p>Puzzles send players back through earlier rooms for key items, so a small level goes further.</p></div>
+                  </div>
+                  <div class="v">
+                    <iframe src="https://www.youtube.com/embed/Cp1i4SpUy8M" allowfullscreen loading="lazy" title="Flashlight · playthrough"></iframe>
+                  </div>
+                  <p>A full playthrough of the level.</p>
+          </div>
+        </details>
       </section>
 
       <section class="project-chapter cs">
@@ -262,9 +278,9 @@
       </section>
 
       <section class="project-next">
-        <span class="label">Back to</span>
-        <a href="/archive.html" data-cursor="Next">Archive →</a>
-      </section>
+            <span class="label">Next · 03 / 08</span>
+            <a href="/projects/portal2-light-bridge-ld.html" data-cursor="Next">Portal 2 · Light Bridge →</a>
+          </section>
     </main>
   </body>
 </html>
