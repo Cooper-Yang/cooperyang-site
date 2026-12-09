@@ -39,11 +39,11 @@
         <dl class="project-head__meta">
           <div>
             <dt>Role</dt>
-            <dd>Game Designer · Producer</dd>
+            <dd>Level Design · Production</dd>
           </div>
           <div>
             <dt>Context</dt>
-            <dd>NYU Game Center <em>(2022 Showcase)</em></dd>
+            <dd>NYU Game Center · Team of 6 <em>(2022 Showcase)</em></dd>
           </div>
           <div>
             <dt>Engine · Genre</dt>
@@ -64,376 +64,181 @@
         </dl>
       </section>
 
-      <section class="project-trailer">
-        <div class="project-trailer__frame">
-          <video
-            controls
-            preload="metadata"
-            poster="/assets/images/epitaph-thumb.gif"
-          >
-            <source src="/assets/videos/epitaph-trailer.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </section>
-
       <section class="project-summary">
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            Epitaph 1997 is an <em>Action RPG</em> built in Unity, drawn from Chinese
-            Taoist exorcism. It blends <em>Eastern horror</em> with spell-craft combat.
-            The project was highlighted in the NYU Game Center 2022 end-of-year showcase.
+            Epitaph 1997 is a 2.5D horror action RPG we built in Unity, based on Chinese
+            Taoist exorcism. Players collect materials in the levels and from ghosts, then
+            combine them into spells.
           </p>
           <p>
-            I led <strong>level design</strong> and producing, shaping a 2.5D world where
-            ritual, material, and memory power the player's arsenal. Every spell is a
-            recipe; every room is a <em>puzzle</em> dressed as a haunting.
+            We were a team of 6, and I led level design and production. It was shown at the
+            NYU Game Center 2022 showcase.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I worked on</p>
           <ol class="project-contribs">
-            <li>
-              <span
-                ><em>Project management</em>: coordinated the design team to keep
-                development cohesive.</span
-              >
-            </li>
-            <li>
-              <span
-                >Designed the <em>spell-craft</em> combat system, balancing challenge and
-                player agency.</span
-              >
-            </li>
-            <li>
-              <span
-                >Crafted <em>2.5D levels</em> with intuitive navigation through puzzles and
-                dark rooms.</span
-              >
-            </li>
-            <li>
-              <span
-                >Balanced <em>narrative</em> &amp; gameplay: separated investigation from
-                combat, expanded tutorials.</span
-              >
-            </li>
+            <li><span><strong>Production</strong>: coordinated the design team.</span></li>
+            <li><span>The <strong>spell-craft combat</strong> system.</span></li>
+            <li><span>The <strong>2.5D levels</strong>, with puzzles and dark rooms that stay easy to navigate.</span></li>
+            <li><span>Playtest fixes: separated <strong>investigation from combat</strong> and expanded the tutorials.</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2>Spell-Craft <em>Combat</em></h2>
+          <span class="label">01</span>
+          <h2>Spell-craft combat</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-screenshot1.png"
-                alt="Epitaph 1997 gameplay"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/epitaph-untitled.jpg"
-                alt="Spell-craft concept art"
-                loading="lazy"
-              />
-              <p class="cap">Concept · early spell sketches</p>
-            </div>
-            <div class="spread__text">
-              <h3>Concept</h3>
-              <p>
-                Inspired by Taoist ritual, specifically the <em>Wuxing</em> (the Five
-                Elements), turning a traditional practice into dynamic gameplay.
-                You don't buy spells. You <strong>assemble</strong> them.
-              </p>
-              <h3>Materials &amp; spells</h3>
-              <p>
-                <strong>Standard materials</strong> cover basic functions and usually need
-                combining. <strong>Ghost-dropped materials</strong> are
-                powerful on their own, each with a unique advantage.
-              </p>
-              <p>
-                Players gather materials from levels or defeated enemies, then combine one
-                or two to craft spells with <em>distinct effects</em>.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">Spells come from the Wuxing, the Five Elements in Taoist ritual. Players gather materials in the levels and from defeated ghosts, then combine one or two of them into a spell.</p>
+            <ul class="cs-facts">
+            <li>Standard materials do basic things and usually need combining</li>
+            <li>Ghost-dropped materials are strong on their own, each with its own advantage</li>
+            <li>Copper nail stuns and matchstick gathers materials; together they make a damaging spell</li>
+            </ul>
           </div>
+          <div class="cs-row__media"><img src="/assets/images/epitaph-screenshot2.png" alt="Crafting screen" loading="lazy" /></div>
+        </div>
+        <details class="more" data-label="epitaph-spells">
+          <summary><span class="more__t"><b>How spells work</b><small>Concept sketches · crafting screen · core loop</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-untitled.jpg" alt="Early spell sketches" loading="lazy" />
+                      <h4>Concept</h4>
+                      <p>Early sketches of materials and the spells they make.</p>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-screenshot1.png" alt="Casting in a level" loading="lazy" />
+                      <h4>In the level</h4>
+                      <p>Materials come from the environment and from ghosts players defeat.</p>
+                    </div>
+                  </div>
+                  <p>The loop has three parts. Players collect materials from the environment and from fallen ghosts, experiment with combinations to find new spells, then cast those spells to beat enemies and collect more.</p>
+          </div>
+        </details>
+      </section>
 
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-screenshot2.png"
-                alt="Epitaph 1997 gameplay"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/epitaph-gameplay.gif"
-                alt="Spell-craft gameplay"
-                loading="lazy"
-              />
-              <p class="cap">Crafting · live combat</p>
-            </div>
-            <div class="spread__text">
-              <h3>Examples</h3>
-              <p>
-                <strong>Copper nail</strong> stuns enemies.
-                <strong>Matchstick</strong> gathers materials.
-                <strong>Copper nail + Matchstick</strong> makes a damaging offensive spell.
-              </p>
-              <h3>Core loop</h3>
-              <p>
-                <em>Collection</em>: gather materials from the environment and fallen
-                ghosts. <em>Experimentation</em>: combine ingredients to discover new
-                spells. <em>Execution</em>: cast crafted spells to defeat enemies and
-                gather more resources.
-              </p>
-            </div>
+      <section class="project-chapter cs">
+        <header class="project-chapter__head">
+          <span class="label">02</span>
+          <h2>Level evolution</h2>
+        </header>
+        <div class="cs-row cs-row--text">
+          <div class="cs-row__text">
+            <p class="cs-lead">The level started as a straight line for prototyping. I moved it to a circular layout with loops, then split it into zones for puzzles, combat and exploration.</p>
+            <ul class="cs-facts">
+              <li>Several paths through the level instead of one</li>
+              <li>Environmental storytelling, checkpoints and lighting that guides players</li>
+            </ul>
           </div>
+        </div>
+        <div class="cs-example">
+          <p class="label">From prototype to final</p>
+          <h3>Four layouts</h3>
+          <ol class="steps steps--4">
+            <li><img src="/assets/images/epitaph-screenshot3.png" alt="Linear" loading="lazy" /><b>1. Linear</b><span>Built for prototyping. It read clearly, but there was little to explore.</span></li>
+            <li><img src="/assets/images/epitaph-screenshot4.png" alt="Circular" loading="lazy" /><b>2. Circular</b><span>Loops and connections, so players could pick their own route.</span></li>
+            <li><img src="/assets/images/epitaph-screenshot5.png" alt="Connections" loading="lazy" /><b>3. Connections</b><span>More links between areas and early tries at different routes.</span></li>
+            <li><img src="/assets/images/epitaph-screenshot6.png" alt="Final" loading="lazy" /><b>4. Final</b><span>Separate zones for puzzles, combat and exploration, with several paths.</span></li>
+          </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2>Four <em>Iterations</em></h2>
+          <span class="label">03</span>
+          <h2>What playtests changed</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-gameplay.gif"
-                alt="First build"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/epitaph-thumb.gif"
-                alt="Final build"
-                loading="lazy"
-              />
-              <p class="cap">First build (top) · Final build (bottom)</p>
-            </div>
-            <div class="spread__text">
-              <h3>What changed</h3>
-              <p>
-                <strong>Enhanced material combinations</strong> improved clarity so
-                players could craft with intent. <strong>Automatic pickup</strong> means
-                ghost-dropped materials are now collected on contact, streamlining
-                resource management.
-              </p>
-              <p>
-                <strong>Auto-aim</strong> improves combat precision and
-                reduces frustration. <strong>Balanced movement</strong> cut player
-                speed to discourage constant escapes and moderated enemy pace to give players
-                time to <em>strategize</em>.
-              </p>
-            </div>
+        <div class="cs-row cs-row--text">
+          <div class="cs-row__text">
+            <p class="cs-lead">Players liked the combat, but there was too much to learn in one session, especially with the horror ambience adding pressure. Over the builds we changed the pacing, the camera and how the story is told.</p>
+            <ul class="cs-facts">
+              <li>Mechanics introduced one at a time, with repeats and longer tutorials</li>
+              <li>Auto pickup for ghost materials, auto-aim, and slower player and enemy speed</li>
+              <li>A wider, more isometric camera</li>
+              <li>Combat and investigation separated; dialogue choices replaced by Police Sense</li>
+            </ul>
           </div>
         </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
-          <h2>Level <em>Evolution</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-screenshot3.png"
-                alt="Initial layout"
-                loading="lazy"
-              />
-              <p class="cap">Initial layout, linear progression</p>
-            </div>
-            <div class="spread__text">
-              <h3>Initial</h3>
-              <p>
-                Began with a <em>linear layout</em>, focusing on straightforward
-                progression for prototyping. It read clearly but stayed shallow on
-                <strong>exploration</strong> and player agency.
-              </p>
-            </div>
+        <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-gameplay.gif" alt="First build" loading="lazy" />
+                      <h4>First build</h4>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-thumb.gif" alt="Final build" loading="lazy" />
+                      <h4>Final build</h4>
+                    </div>
+                  </div>
+        <details class="more" data-label="epitaph-pacing">
+          <summary><span class="more__t"><b>Combat pacing and tutorials</b><small>Tutorial and boss fight clips · what we changed</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-gameplay2.gif" alt="Tutorial" loading="lazy" />
+                      <h4>Tutorial</h4>
+                      <p>New mechanics come one at a time and repeat before the next one.</p>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-gameplay3.gif" alt="Boss fight" loading="lazy" />
+                      <h4>Boss fight</h4>
+                      <p>The boss uses what the tutorial taught.</p>
+                    </div>
+                  </div>
+                  <p>Clearer material combinations let players craft with intent. Ghost-dropped materials are picked up on contact, auto-aim helps precision, and we cut player speed so running away wasn't always the answer, while slowing enemies enough to give players time to plan.</p>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-screenshot4.png"
-                alt="Iterated layout"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/epitaph-screenshot5.png"
-                alt="Iterated layout"
-                loading="lazy"
-              />
-              <p class="cap">Circular · loops and connections</p>
-            </div>
-            <div class="spread__text">
-              <h3>Iterated</h3>
-              <p>
-                Transitioned into a <em>basic circular layout</em>, introducing loops and
-                connections to support navigation and replayability. Early attempts at
-                encouraging <strong>dynamic routes</strong>.
-              </p>
-            </div>
+        </details>
+        <details class="more" data-label="epitaph-camera">
+          <summary><span class="more__t"><b>Camera</b><small>First build vs final build camera</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-build1.gif" alt="First build camera" loading="lazy" />
+                      <h4>First build</h4>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-build2.gif" alt="Final build camera" loading="lazy" />
+                      <h4>Final build</h4>
+                    </div>
+                  </div>
+                  <p>In later builds we moved to a more isometric camera. The wider view makes the environmental puzzles and enemy encounters easier to read.</p>
           </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-screenshot6.png"
-                alt="Final layout"
-                loading="lazy"
-              />
-              <p class="cap">Final implementation</p>
-            </div>
-            <div class="spread__text">
-              <h3>Final</h3>
-              <p>
-                Refined the circular layout with <em>logical connections</em> and distinct
-                zones for puzzles, combat, and exploration. Improved flow and introduced
-                multiple pathways for greater <strong>player freedom</strong>.
-              </p>
-              <p>
-                Added environmental storytelling, checkpoints, and intuitive
-                <em>lighting cues</em> that guide players through the level.
-              </p>
-            </div>
+        </details>
+        <details class="more" data-label="epitaph-narrative">
+          <summary><span class="more__t"><b>Investigation and Police Sense</b><small>Investigation · Lord Guan's Knife · dialogue cut · Police Sense</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-gameplay4.gif" alt="Investigation" loading="lazy" />
+                      <h4>Investigation</h4>
+                      <p>Investigation happens apart from combat.</p>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-gameplay5.gif" alt="Lord Guan's Knife" loading="lazy" />
+                      <h4>Lord Guan's Knife</h4>
+                      <p>We kept the key story beats, like investigating the knife.</p>
+                    </div>
+                  </div>
+                  <div class="pair">
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-dialogue.gif" alt="Removed dialogue" loading="lazy" />
+                      <h4>Dialogue choices (cut)</h4>
+                      <p>They didn't fit a vertical slice and slowed the pacing.</p>
+                    </div>
+                    <div class="pair__col">
+                      <img src="/assets/images/epitaph-police.gif" alt="Police Sense" loading="lazy" />
+                      <h4>Police Sense</h4>
+                      <p>An easier way to explore the environment and find clues.</p>
+                    </div>
+                  </div>
           </div>
-        </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 04</span>
-          <h2>Combat &amp; <em>Narrative</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-gameplay2.gif"
-                alt="Gameplay sequence"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/epitaph-gameplay3.gif"
-                alt="From tutorial to boss fight"
-                loading="lazy"
-              />
-              <p class="cap">Tutorial · boss fight</p>
-            </div>
-            <div class="spread__text">
-              <h3>The problem</h3>
-              <p>
-                Players found the combat <em>engaging</em>, but its complexity overwhelmed
-                them in a single session, especially under the pressure of the
-                horror ambience. We fixed it with <strong>pacing</strong> instead of cutting content.
-              </p>
-              <h3>Key adjustments</h3>
-              <p>
-                <strong>Gradual introduction</strong> of mechanics with repeated
-                reinforcement. <strong>Expanded tutorials</strong> for clearer combat
-                understanding. <strong>Streamlined spell-craft</strong> for quicker access
-                during combat.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-gameplay4.gif"
-                alt="Gameplay iteration"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/epitaph-gameplay5.gif"
-                alt="Isolated narrative from combat"
-                loading="lazy"
-              />
-              <p class="cap">Isolated narrative experience</p>
-            </div>
-            <div class="spread__text">
-              <h3>Separating layers</h3>
-              <p>
-                <strong>Separated combat and investigation</strong> to reduce cognitive
-                load. We kept the key narrative beats, like investigating
-                <em>Lord Guan's Knife</em>, so the story still drives player
-                engagement without overwhelming them.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 05</span>
-          <h2>Player <em>Perspective</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-build1.gif"
-                alt="First build perspective"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/epitaph-build2.gif"
-                alt="Final build perspective"
-                loading="lazy"
-              />
-              <p class="cap">First build (top) · Final build (bottom)</p>
-            </div>
-            <div class="spread__text">
-              <h3>A wider eye</h3>
-              <p>
-                In later builds we adopted a more <em>isometric camera</em>. The wider
-                visual range makes environmental puzzles and enemy encounters easier to
-                read. <strong>Less squinting, more strategy</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 06</span>
-          <h2>Narrative <em>System</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/epitaph-dialogue.gif"
-                alt="Removed dialogue selection"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/epitaph-police.gif"
-                alt="Police Sense mechanic"
-                loading="lazy"
-              />
-              <p class="cap">Removed dialogue (top) · Police Sense (bottom)</p>
-            </div>
-            <div class="spread__text">
-              <h3>Cut and replace</h3>
-              <p>
-                <strong>Removed dialogue selection</strong>. It didn't fit the vertical
-                slice format and dragged pacing. Introduced <em>Police Sense</em> as a
-                more intuitive way of exploring the environment and surfacing
-                <strong>clues</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
 
       <section class="project-next">

@@ -2802,3 +2802,9 @@ details.snip[open] > summary { background: #fff; border-bottom: 1px solid #000; 
 details.snip[open] > summary .more__cta::before { content: 'Close'; }
 details.snip[open] > summary .more__cta::after { transform: translateY(2px) rotate(-135deg); }
 details.snip > summary { min-height: 5.25rem; }
+/* Space before any heading that follows text or media, on every page */
+:where(.spread__text, .cs-sub__text, .more__body, .cs-row__text, .pair__col, .cs-example, .project-chapter__body) :is(p, ul, ol, figure, img, .pair, .cap) + :is(h3, h4) { margin-top: 1.75rem !important; }
+.steps--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 800px) { .steps--4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.project-chapter.cs > .pair { margin-top: 1.5rem; }
+.pair__col h4 + p { margin-top: 0.25rem; }
