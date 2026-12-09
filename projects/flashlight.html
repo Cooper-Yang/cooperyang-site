@@ -32,7 +32,7 @@
     <main class="page page--project">
       <section class="project-head">
         <div class="project-head__top">
-          <span>Case Study · 05 / 06</span>
+          <span>Archive · Team project</span>
           <span>Oct 2019 – Dec 2019</span>
         </div>
         <h1 class="project-head__title"><em>Flashlight</em></h1>
@@ -64,314 +64,135 @@
         </dl>
       </section>
 
-      <section class="project-trailer">
-        <div class="project-trailer__frame">
-          <img
-            src="/assets/images/flashlight-thumb.gif"
-            alt="Flashlight gameplay"
-            loading="lazy"
-          />
-        </div>
-      </section>
-
       <section class="project-summary">
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            Flashlight is a <em>top-down survival horror</em> game built in Unity. The
-            central conceit is a <strong>mechanic that punishes sight</strong>. The
-            flashlight attracts monsters, forcing players to weaponize darkness to survive.
-          </p>
-          <p>
-            Featured in the NYU Game Center 2019 Halloween Showcase. The dynamic
-            field-of-view system (rendered mesh, real-time targeting, layered audio) is
-            the <em>beating heart</em> of the project.
+            Flashlight is a top-down survival horror game we made in Unity for the NYU Game
+            Center 2019 Halloween showcase. Turning on the flashlight lets you see, but it also
+            draws the monster to you, so players spend much of the game in the dark.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I worked on</p>
           <ol class="project-contribs">
-            <li>
-              <span
-                ><em>Puzzle</em> and level design: circular layouts with non-linear
-                paths.</span
-              >
-            </li>
-            <li>
-              <span
-                >Dynamic <em>field-of-view</em>: mesh-based sight that detects and handles
-                targets in real time.</span
-              >
-            </li>
-            <li>
-              <span
-                >Atmospheric <em>audio</em> implementation: ambience, interaction cues,
-                monster vocals.</span
-              >
-            </li>
+            <li><span>The <strong>level and puzzles</strong>: a circular layout with paths that loop back.</span></li>
+            <li><span>The flashlight&apos;s <strong>field of view</strong>, and how it finds targets.</span></li>
+            <li><span>The <strong>audio</strong>: ambience, interaction sounds and the monster&apos;s roars.</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2>Level <em>Design</em></h2>
+          <span class="label">01</span>
+          <h2>Level design</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/flashlight-screenshot1.png"
-                alt="Level design"
-                loading="lazy"
-              />
-              <p class="cap">Abandoned house · top-down plan</p>
-            </div>
-            <div class="spread__text">
-              <h3>Tight, looping spaces</h3>
-              <p>
-                The <strong>abandoned house</strong> is tight, confined spaces that force
-                decisions. A <strong>circular layout</strong> gives natural, non-linear paths
-                that loop back on themselves.
-              </p>
-              <p>
-                <strong>Wires</strong> double as visual guides and puzzle clues: follow the
-                cable, find the <em>answer</em>.
-              </p>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">The house is small and tight. I used a circular layout so paths loop back on themselves, and the wires on the walls lead players to the puzzle solutions.</p>
+            <ul class="cs-facts">
+            <li>Circular layout with paths that loop back</li>
+            <li>Wires on the walls double as puzzle clues</li>
+            </ul>
           </div>
+          <div class="cs-row__media"><img src="/assets/images/flashlight-screenshot1.png" alt="Top-down plan of the house" loading="lazy" /></div>
+        </div>
+        <p class="cs-link"><a class="mm-link" href="/projects/flashlight-ld.html">Full level design case study &rarr;</a></p>
+      </section>
+
+      <section class="project-chapter cs">
+        <header class="project-chapter__head">
+          <span class="label">02</span>
+          <h2>The flashlight</h2>
+        </header>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">The flashlight&apos;s cone is a mesh rebuilt every frame from raycasts, so walls cut it off. Every 0.2 seconds it checks which targets are inside the cone and not behind a wall.</p>
+            <ul class="cs-facts">
+            <li>Click to turn the light on and off</li>
+            <li>Anything the light finds is flagged, which is what draws the monster</li>
+            </ul>
+          </div>
+          <div class="cs-row__media"><img src="/assets/images/flashlight-screenshot2.png" alt="Flashlight cone" loading="lazy" /></div>
+        </div>
+        <div class="snips">
+            <details class="snip">
+              <summary><span class="snip__t"><b>Who the light sees</b><small>Targets inside the cone and not behind a wall.</small></span><span class="more__cta"></span></summary>
+              <pre><code><span class="tk-com">// FieldOfView.cs: who the flashlight can see</span>
+<span class="tk-com">// Runs every 0.2 seconds.</span>
+<span class="tk-kw">void</span> <span class="tk-fn">FindVisibleTargets</span>()
+{
+    visibleTargets.<span class="tk-fn">Clear</span>();
+    <span class="tk-ty">Collider2D</span>[] targetsInViewRadius = <span class="tk-ty">Physics2D</span>.<span class="tk-fn">OverlapCircleAll</span>(
+        transform.position, viewRadius, targetMask);
+
+    <span class="tk-kw">for</span> (<span class="tk-kw">int</span> i = <span class="tk-num">0</span>; i &lt; targetsInViewRadius.<span class="tk-ty">Length</span>; i++)
+    {
+        <span class="tk-ty">Transform</span> target = targetsInViewRadius[i].transform;
+        <span class="tk-ty">Vector3</span> dirToTarget =
+            (target.position - transform.position).normalized;
+
+        <span class="tk-com">// Inside the cone?</span>
+        <span class="tk-kw">if</span> (<span class="tk-ty">Vector3</span>.<span class="tk-fn">Angle</span>(transform.up, dirToTarget) &lt; viewAngle / <span class="tk-num">2</span>)
+        {
+            <span class="tk-kw">float</span> dstToTarget = <span class="tk-ty">Vector3</span>.<span class="tk-fn">Distance</span>(
+                transform.position, target.position);
+
+            <span class="tk-com">// Not behind a wall?</span>
+            <span class="tk-kw">if</span> (!<span class="tk-ty">Physics2D</span>.<span class="tk-fn">Raycast</span>(transform.position, dirToTarget,
+                    dstToTarget, obstacleMask))
+                visibleTargets.<span class="tk-fn">Add</span>(target);
+        }
+    }
+}</code></pre>
+            </details>
+            <details class="snip">
+              <summary><span class="snip__t"><b>Drawing the cone</b><small>Raycasts across the cone, cut off at walls.</small></span><span class="more__cta"></span></summary>
+              <pre><code><span class="tk-com">// FieldOfView.cs: drawing the cone, every frame</span>
+<span class="tk-kw">void</span> <span class="tk-fn">DrawFieldOfView</span>()
+{
+    <span class="tk-kw">int</span> stepCount = <span class="tk-ty">Mathf</span>.<span class="tk-fn">RoundToInt</span>(viewAngle * meshResolution);
+    <span class="tk-kw">float</span> stepAngleSize = viewAngle / stepCount;
+    <span class="tk-ty">List</span>&lt;<span class="tk-ty">Vector3</span>&gt; viewPoints = <span class="tk-kw">new</span> <span class="tk-fn">List</span>&lt;<span class="tk-ty">Vector3</span>&gt;();
+    <span class="tk-ty">ViewCastInfo</span> oldViewCast = <span class="tk-kw">new</span> <span class="tk-fn">ViewCastInfo</span>();
+
+    <span class="tk-kw">for</span> (<span class="tk-kw">int</span> i = <span class="tk-num">0</span>; i &lt;= stepCount; i++)
+    {
+        <span class="tk-kw">float</span> angle = transform.eulerAngles.y
+            - viewAngle / <span class="tk-num">2</span> + stepAngleSize * i;
+        <span class="tk-ty">ViewCastInfo</span> newViewCast = <span class="tk-fn">ViewCast</span>(angle);
+
+        <span class="tk-com">// Where one ray hits a wall and the next doesn&#x27;t,</span>
+        <span class="tk-com">// find the exact edge so the light stops at the corner.</span>
+        <span class="tk-kw">if</span> (i &gt; <span class="tk-num">0</span> &amp;&amp; oldViewCast.hit != newViewCast.hit)
+        {
+            <span class="tk-ty">Edgeinfo</span> edge = <span class="tk-fn">FindEdge</span>(oldViewCast, newViewCast);
+            <span class="tk-com">// ...</span>
+        }
+        viewPoints.<span class="tk-fn">Add</span>(newViewCast.point);
+        oldViewCast = newViewCast;
+    }
+    <span class="tk-com">// ... build triangles from viewPoints into viewMesh</span>
+}</code></pre>
+            </details>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2>FOV <em>Implementation</em></h2>
+          <span class="label">03</span>
+          <h2>Audio</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/flashlight-screenshot2.png"
-                alt="FOV system"
-                loading="lazy"
-              />
-              <p class="cap">Cone mesh · real-time occlusion</p>
-            </div>
-            <div class="spread__text">
-              <h3>Mesh-based sight</h3>
-              <p>
-                <strong>Initialization</strong> sets up the view angle and creates the mesh.
-                <strong>Real-time visualization</strong> renders the sight area as a dynamic
-                mesh.
-              </p>
-              <p>
-                <strong>Target identification</strong> within the cone of view.
-                <strong>Status updates</strong> whenever targets enter or leave
-                <em>visibility</em>.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread spread--full">
-            <div class="code-block collapsed">
-              <div class="code-block-header">
-                <div class="dots"><span></span><span></span><span></span></div>
-                <span class="filename">FieldOfView.cs</span>
-              </div>
-              <div class="code-block-body">
-                <table><tr><td class="line-num">1</td><td class="line-code"><span class="kw">using</span> System.Collections;</td></tr>
-<tr><td class="line-num">2</td><td class="line-code"><span class="kw">using</span> System.Collections.Generic;</td></tr>
-<tr><td class="line-num">3</td><td class="line-code"><span class="kw">using</span> UnityEngine;</td></tr>
-<tr><td class="line-num">4</td><td class="line-code"></td></tr>
-<tr><td class="line-num">5</td><td class="line-code"><span class="kw">public</span> <span class="kw">class</span> FieldOfView : <span class="typ">MonoBehaviour</span></td></tr>
-<tr><td class="line-num">6</td><td class="line-code">{</td></tr>
-<tr><td class="line-num">7</td><td class="line-code">    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">bool</span> on = <span class="kw">false</span>;</td></tr>
-<tr><td class="line-num">8</td><td class="line-code">    <span class="kw">public</span> <span class="typ">float</span> viewRadius;</td></tr>
-<tr><td class="line-num">9</td><td class="line-code">    [<span class="typ">Range</span>(<span class="num">0</span>,<span class="num">360</span>)]</td></tr>
-<tr><td class="line-num">10</td><td class="line-code">    <span class="kw">public</span> <span class="typ">float</span> viewAngle;</td></tr>
-<tr><td class="line-num">11</td><td class="line-code">    <span class="kw">public</span> <span class="typ">float</span> viewAngleAmount;</td></tr>
-<tr><td class="line-num">12</td><td class="line-code">    <span class="kw">public</span> <span class="typ">LayerMask</span> targetMask;</td></tr>
-<tr><td class="line-num">13</td><td class="line-code">    <span class="kw">public</span> <span class="typ">LayerMask</span> obstacleMask;</td></tr>
-<tr><td class="line-num">14</td><td class="line-code">    [<span class="typ">HideInInspector</span>]</td></tr>
-<tr><td class="line-num">15</td><td class="line-code">    <span class="kw">public</span> <span class="typ">List</span>&lt;<span class="typ">Transform</span>&gt; visibleTargets = <span class="kw">new</span> <span class="typ">List</span>&lt;<span class="typ">Transform</span>&gt;();</td></tr>
-<tr><td class="line-num">16</td><td class="line-code">    <span class="kw">public</span> <span class="typ">float</span> meshResolution;</td></tr>
-<tr><td class="line-num">17</td><td class="line-code">    <span class="kw">public</span> <span class="typ">int</span> edgeResolveIterations;</td></tr>
-<tr><td class="line-num">18</td><td class="line-code">    <span class="kw">public</span> <span class="typ">float</span> edgeDstThreshold;</td></tr>
-<tr><td class="line-num">19</td><td class="line-code">    <span class="kw">public</span> <span class="typ">MeshFilter</span> viewMeshFilter;</td></tr>
-<tr><td class="line-num">20</td><td class="line-code">    <span class="kw">public</span> <span class="typ">Transform</span> monster;</td></tr>
-<tr><td class="line-num">21</td><td class="line-code"></td></tr>
-<tr><td class="line-num">22</td><td class="line-code">    <span class="typ">Mesh</span> viewMesh;</td></tr>
-<tr><td class="line-num">23</td><td class="line-code"></td></tr>
-<tr><td class="line-num">24</td><td class="line-code">    <span class="kw">private</span> <span class="kw">void</span> Start()</td></tr>
-<tr><td class="line-num">25</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">26</td><td class="line-code">        viewAngle = <span class="num">0</span>;</td></tr>
-<tr><td class="line-num">27</td><td class="line-code">        viewMesh = <span class="kw">new</span> <span class="typ">Mesh</span>();</td></tr>
-<tr><td class="line-num">28</td><td class="line-code">        viewMesh.name = &quot;View <span class="typ">Mesh</span>&quot;;</td></tr>
-<tr><td class="line-num">29</td><td class="line-code">        viewMeshFilter.mesh = viewMesh;</td></tr>
-<tr><td class="line-num">30</td><td class="line-code">        <span class="typ">StartCoroutine</span>(&quot;FindTargetsWithDelay&quot;, .<span class="num">2f</span>);</td></tr>
-<tr><td class="line-num">31</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">32</td><td class="line-code"></td></tr>
-<tr><td class="line-num">33</td><td class="line-code">    <span class="typ">IEnumerator</span> FindTargetsWithDelay(<span class="typ">float</span> delay)</td></tr>
-<tr><td class="line-num">34</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">35</td><td class="line-code">        <span class="kw">while</span> (<span class="kw">true</span>)</td></tr>
-<tr><td class="line-num">36</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">37</td><td class="line-code">            <span class="kw">yield</span> <span class="kw">return</span> <span class="kw">new</span> <span class="typ">WaitForSeconds</span>(delay);</td></tr>
-<tr><td class="line-num">38</td><td class="line-code">            FindVisibleTargets();</td></tr>
-<tr><td class="line-num">39</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">40</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">41</td><td class="line-code"></td></tr>
-<tr><td class="line-num">42</td><td class="line-code">    <span class="kw">private</span> <span class="kw">void</span> Update()</td></tr>
-<tr><td class="line-num">43</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">44</td><td class="line-code">        <span class="kw">if</span> (<span class="typ">Input</span>.GetKeyDown(<span class="typ">KeyCode</span>.Mouse0))</td></tr>
-<tr><td class="line-num">45</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">46</td><td class="line-code">            <span class="kw">if</span> (on)</td></tr>
-<tr><td class="line-num">47</td><td class="line-code">            {</td></tr>
-<tr><td class="line-num">48</td><td class="line-code">                on = <span class="kw">false</span>;</td></tr>
-<tr><td class="line-num">49</td><td class="line-code">                viewAngle = <span class="num">0</span>;</td></tr>
-<tr><td class="line-num">50</td><td class="line-code">            }</td></tr>
-<tr><td class="line-num">51</td><td class="line-code">            <span class="kw">else</span> <span class="kw">if</span> (!on)</td></tr>
-<tr><td class="line-num">52</td><td class="line-code">            {</td></tr>
-<tr><td class="line-num">53</td><td class="line-code">                on = <span class="kw">true</span>;</td></tr>
-<tr><td class="line-num">54</td><td class="line-code">                viewAngle = viewAngleAmount;</td></tr>
-<tr><td class="line-num">55</td><td class="line-code">            }</td></tr>
-<tr><td class="line-num">56</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">57</td><td class="line-code">        SetStayToFalse();</td></tr>
-<tr><td class="line-num">58</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">59</td><td class="line-code"></td></tr>
-<tr><td class="line-num">60</td><td class="line-code">    <span class="kw">private</span> <span class="kw">void</span> LateUpdate()</td></tr>
-<tr><td class="line-num">61</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">62</td><td class="line-code">        DrawFieldOfView();</td></tr>
-<tr><td class="line-num">63</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">64</td><td class="line-code"></td></tr>
-<tr><td class="line-num">65</td><td class="line-code">    <span class="kw">void</span> SetStayToFalse()</td></tr>
-<tr><td class="line-num">66</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">67</td><td class="line-code">        <span class="kw">if</span> (visibleTargets.Count &gt; <span class="num">0</span>)</td></tr>
-<tr><td class="line-num">68</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">69</td><td class="line-code">            <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; visibleTargets.Count; i++)</td></tr>
-<tr><td class="line-num">70</td><td class="line-code">            {</td></tr>
-<tr><td class="line-num">71</td><td class="line-code">                visibleTargets[i].gameObject.GetComponent&lt;StoreEnemyTarget&gt;().enemyTarget.GetComponent&lt;EnemyTargetSetter&gt;().activated = <span class="kw">true</span>;</td></tr>
-<tr><td class="line-num">72</td><td class="line-code">            }</td></tr>
-<tr><td class="line-num">73</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">74</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">75</td><td class="line-code"></td></tr>
-<tr><td class="line-num">76</td><td class="line-code">    <span class="kw">void</span> FindVisibleTargets()</td></tr>
-<tr><td class="line-num">77</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">78</td><td class="line-code">        visibleTargets.Clear();</td></tr>
-<tr><td class="line-num">79</td><td class="line-code">        <span class="typ">Collider2D</span>[] targetsInViewRadius = <span class="typ">Physics2D</span>.OverlapCircleAll(transform.position, viewRadius, targetMask);</td></tr>
-<tr><td class="line-num">80</td><td class="line-code"></td></tr>
-<tr><td class="line-num">81</td><td class="line-code">        <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; targetsInViewRadius.Length; i++)</td></tr>
-<tr><td class="line-num">82</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">83</td><td class="line-code">            <span class="typ">Transform</span> target = targetsInViewRadius[i].transform;</td></tr>
-<tr><td class="line-num">84</td><td class="line-code">            <span class="typ">Vector3</span> dirToTarget = (target.position - transform.position).normalized;</td></tr>
-<tr><td class="line-num">85</td><td class="line-code"></td></tr>
-<tr><td class="line-num">86</td><td class="line-code">            <span class="kw">if</span> (<span class="typ">Vector3</span>.Angle(transform.up, dirToTarget) &lt; viewAngle / <span class="num">2</span>)</td></tr>
-<tr><td class="line-num">87</td><td class="line-code">            {</td></tr>
-<tr><td class="line-num">88</td><td class="line-code">                <span class="typ">float</span> dstToTarget = <span class="typ">Vector3</span>.Distance(transform.position, target.position);</td></tr>
-<tr><td class="line-num">89</td><td class="line-code"></td></tr>
-<tr><td class="line-num">90</td><td class="line-code">                <span class="kw">if</span> (!<span class="typ">Physics2D</span>.Raycast(transform.position, dirToTarget, dstToTarget, obstacleMask))</td></tr>
-<tr><td class="line-num">91</td><td class="line-code">                {</td></tr>
-<tr><td class="line-num">92</td><td class="line-code">                    visibleTargets.Add(target);</td></tr>
-<tr><td class="line-num">93</td><td class="line-code">                }</td></tr>
-<tr><td class="line-num">94</td><td class="line-code">            }</td></tr>
-<tr><td class="line-num">95</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">96</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">97</td><td class="line-code"></td></tr>
-<tr><td class="line-num">98</td><td class="line-code">    <span class="kw">void</span> DrawFieldOfView()</td></tr>
-<tr><td class="line-num">99</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">100</td><td class="line-code">        <span class="typ">int</span> stepCount = <span class="typ">Mathf</span>.RoundToInt(viewAngle * meshResolution);</td></tr>
-<tr><td class="line-num">101</td><td class="line-code">        <span class="typ">float</span> stepAngleSize = viewAngle / stepCount;</td></tr>
-<tr><td class="line-num">102</td><td class="line-code">        <span class="typ">List</span>&lt;<span class="typ">Vector3</span>&gt; viewPoints = <span class="kw">new</span> <span class="typ">List</span>&lt;<span class="typ">Vector3</span>&gt;();</td></tr>
-<tr><td class="line-num">103</td><td class="line-code">        ViewCastInfo oldViewCast = <span class="kw">new</span> ViewCastInfo();</td></tr>
-<tr><td class="line-num">104</td><td class="line-code"></td></tr>
-<tr><td class="line-num">105</td><td class="line-code">        <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt;= stepCount; i++)</td></tr>
-<tr><td class="line-num">106</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">107</td><td class="line-code">            <span class="typ">float</span> angle = transform.eulerAngles.y - viewAngle / <span class="num">2</span> + stepAngleSize * i;</td></tr>
-<tr><td class="line-num">108</td><td class="line-code">            ViewCastInfo newViewCast = ViewCast(angle);</td></tr>
-<tr><td class="line-num">109</td><td class="line-code"></td></tr>
-<tr><td class="line-num">110</td><td class="line-code">            <span class="kw">if</span> (i &gt; <span class="num">0</span>)</td></tr>
-<tr><td class="line-num">111</td><td class="line-code">            {</td></tr>
-<tr><td class="line-num">112</td><td class="line-code">                <span class="kw">bool</span> edgeDstThresholdExceeded = <span class="typ">Mathf</span>.Abs(oldViewCast.dst - newViewCast.dst) &gt; edgeDstThreshold;</td></tr>
-<tr><td class="line-num">113</td><td class="line-code"></td></tr>
-<tr><td class="line-num">114</td><td class="line-code">                <span class="kw">if</span> (oldViewCast.hit != newViewCast.hit || (oldViewCast.hit &amp;&amp; newViewCast.hit &amp;&amp; edgeDstThresholdExceeded))</td></tr>
-<tr><td class="line-num">115</td><td class="line-code">                {</td></tr>
-<tr><td class="line-num">116</td><td class="line-code">                    Edgeinfo edge = FindEdge(oldViewCast, newViewCast);</td></tr>
-<tr><td class="line-num">117</td><td class="line-code">                    <span class="kw">if</span> (edge.pointA != <span class="typ">Vector3</span>.zero) { viewPoints.Add(edge.pointA); }</td></tr>
-<tr><td class="line-num">118</td><td class="line-code">                    <span class="kw">if</span> (edge.pointB != <span class="typ">Vector3</span>.zero) { viewPoints.Add(edge.pointB); }</td></tr>
-<tr><td class="line-num">119</td><td class="line-code">                }</td></tr>
-<tr><td class="line-num">120</td><td class="line-code">            }</td></tr>
-<tr><td class="line-num">121</td><td class="line-code"></td></tr>
-<tr><td class="line-num">122</td><td class="line-code">            viewPoints.Add(newViewCast.point);</td></tr>
-<tr><td class="line-num">123</td><td class="line-code">            oldViewCast = newViewCast;</td></tr>
-<tr><td class="line-num">124</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">125</td><td class="line-code"></td></tr>
-<tr><td class="line-num">126</td><td class="line-code">        <span class="typ">int</span> vertexCount = viewPoints.Count + <span class="num">1</span>;</td></tr>
-<tr><td class="line-num">127</td><td class="line-code">        <span class="typ">Vector3</span>[] vertices = <span class="kw">new</span> <span class="typ">Vector3</span>[vertexCount];</td></tr>
-<tr><td class="line-num">128</td><td class="line-code">        <span class="typ">int</span>[] triangles = <span class="kw">new</span> <span class="typ">int</span>[(vertexCount - <span class="num">2</span>) * <span class="num">3</span>];</td></tr>
-<tr><td class="line-num">129</td><td class="line-code">        vertices[<span class="num">0</span>] = <span class="typ">Vector3</span>.zero;</td></tr>
-<tr><td class="line-num">130</td><td class="line-code"></td></tr>
-<tr><td class="line-num">131</td><td class="line-code">        <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; vertexCount - <span class="num">1</span>; i++)</td></tr>
-<tr><td class="line-num">132</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">133</td><td class="line-code">            vertices[i + <span class="num">1</span>] = transform.InverseTransformPoint(viewPoints[i]);</td></tr>
-<tr><td class="line-num">134</td><td class="line-code">            <span class="kw">if</span> (i &lt; vertexCount - <span class="num">2</span>)</td></tr>
-<tr><td class="line-num">135</td><td class="line-code">            {</td></tr>
-<tr><td class="line-num">136</td><td class="line-code">                triangles[i * <span class="num">3</span>] = <span class="num">0</span>;</td></tr>
-<tr><td class="line-num">137</td><td class="line-code">                triangles[i * <span class="num">3</span> + <span class="num">1</span>] = i + <span class="num">1</span>;</td></tr>
-<tr><td class="line-num">138</td><td class="line-code">                triangles[i * <span class="num">3</span> + <span class="num">2</span>] = i + <span class="num">2</span>;</td></tr>
-<tr><td class="line-num">139</td><td class="line-code">            }</td></tr>
-<tr><td class="line-num">140</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">141</td><td class="line-code"></td></tr>
-<tr><td class="line-num">142</td><td class="line-code">        viewMesh.Clear();</td></tr>
-<tr><td class="line-num">143</td><td class="line-code">        viewMesh.vertices = vertices;</td></tr>
-<tr><td class="line-num">144</td><td class="line-code">        viewMesh.triangles = triangles;</td></tr>
-<tr><td class="line-num">145</td><td class="line-code">        viewMesh.RecalculateNormals();</td></tr>
-<tr><td class="line-num">146</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">147</td><td class="line-code"></td></tr>
-<tr><td class="line-num">148</td><td class="line-code">    <span class="kw">public</span> <span class="kw">struct</span> ViewCastInfo</td></tr>
-<tr><td class="line-num">149</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">150</td><td class="line-code">        <span class="kw">public</span> <span class="kw">bool</span> hit;</td></tr>
-<tr><td class="line-num">151</td><td class="line-code">        <span class="kw">public</span> <span class="typ">Vector3</span> point;</td></tr>
-<tr><td class="line-num">152</td><td class="line-code">        <span class="kw">public</span> <span class="typ">float</span> dst;</td></tr>
-<tr><td class="line-num">153</td><td class="line-code">        <span class="kw">public</span> <span class="typ">float</span> angle;</td></tr>
-<tr><td class="line-num">154</td><td class="line-code"></td></tr>
-<tr><td class="line-num">155</td><td class="line-code">        <span class="kw">public</span> ViewCastInfo(<span class="kw">bool</span> _hit, <span class="typ">Vector3</span> _point, <span class="typ">float</span> _dst, <span class="typ">float</span> _angle)</td></tr>
-<tr><td class="line-num">156</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">157</td><td class="line-code">            hit = _hit; point = _point; dst = _dst; angle = _angle;</td></tr>
-<tr><td class="line-num">158</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">159</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">160</td><td class="line-code"></td></tr>
-<tr><td class="line-num">161</td><td class="line-code">    <span class="kw">public</span> <span class="kw">struct</span> Edgeinfo</td></tr>
-<tr><td class="line-num">162</td><td class="line-code">    {</td></tr>
-<tr><td class="line-num">163</td><td class="line-code">        <span class="kw">public</span> <span class="typ">Vector3</span> pointA;</td></tr>
-<tr><td class="line-num">164</td><td class="line-code">        <span class="kw">public</span> <span class="typ">Vector3</span> pointB;</td></tr>
-<tr><td class="line-num">165</td><td class="line-code"></td></tr>
-<tr><td class="line-num">166</td><td class="line-code">        <span class="kw">public</span> Edgeinfo(<span class="typ">Vector3</span> _pointA, <span class="typ">Vector3</span> _pointB)</td></tr>
-<tr><td class="line-num">167</td><td class="line-code">        {</td></tr>
-<tr><td class="line-num">168</td><td class="line-code">            pointA = _pointA; pointB = _pointB;</td></tr>
-<tr><td class="line-num">169</td><td class="line-code">        }</td></tr>
-<tr><td class="line-num">170</td><td class="line-code">    }</td></tr>
-<tr><td class="line-num">171</td><td class="line-code">}</td></tr></table>
-              </div>
-              <button class="code-expand-btn">// expand full source</button>
-              <div class="code-block-footer">
-                <span>C#</span>
-                <span>171 lines</span>
-              </div>
-            </div>
+        <div class="cs-row cs-row--text">
+          <div class="cs-row__text">
+            <p class="cs-lead">I put the audio together in three layers: background ambience, the player&apos;s own sounds (door, torch, lock, footsteps) and the monster&apos;s roars, so players hear the monster before they see it.</p>
           </div>
         </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
-          <h2>Audio <em>Design</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <p class="label">01 · Ambience</p>
+        <details class="more" data-label="flashlight-audio">
+          <summary><span class="more__t"><b>Listen to the sounds</b><small>Ambience · door, torch, lock and footsteps · monster roars</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <p class="label">01 · Ambience</p>
               <div class="audio-single">
                 <audio controls preload="metadata">
                   <source src="/assets/audio/Background-Depression.mp3" type="audio/mpeg" />
@@ -422,28 +243,14 @@
                   <p class="cap">Monster roar 2</p>
                 </div>
               </div>
-            </div>
-            <div class="spread__text">
-              <h3>Horror in the ear</h3>
-              <p>
-                Horror lives in the <em>ear</em>, not the eye. I layered ambience,
-                interaction cues, and monster vocals so the <strong>soundscape</strong>
-                could do most of the scaring.
-              </p>
-              <p>
-                Three channels stack on top of each other: the dread bed, the player's
-                <em>own</em> sounds (door, torch, lock, footstep), and the monster's
-                vocals. Each is tuned so players learn the creature through hearing before
-                ever seeing it.
-              </p>
-            </div>
+            
           </div>
-        </div>
+        </details>
       </section>
 
       <section class="project-next">
-        <span class="label">Next · 06 / 06</span>
-        <a href="/projects/vamp.html" data-cursor="Next">VAMP →</a>
+        <span class="label">Back to</span>
+        <a href="/archive.html" data-cursor="Next">Archive →</a>
       </section>
     </main>
   </body>
