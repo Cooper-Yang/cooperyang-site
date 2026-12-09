@@ -2813,3 +2813,4 @@ details.snip > summary { min-height: 5.25rem; }
 .about-bio--text > div:first-child { max-width: none; }
 .cs-row__media video { width: 100%; display: block; }
 .cs-link { margin: 1.25rem 0 0.5rem; }
+@media (min-width: 901px) { .mm-card:not(.mm-card--feature) { grid-column: span 4; } }
