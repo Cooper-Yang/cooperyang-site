@@ -2820,3 +2820,5 @@ details.more .more__body > .pair + h4 { margin-top: 1.75rem; }
 .pair__col video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #000; }
 details.more .more__body > .v { margin: 1rem 0; }
 .snips--one { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 800px) { .steps--3 { grid-template-columns: minmax(0, 1fr); } }
