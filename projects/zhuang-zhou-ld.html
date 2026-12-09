@@ -7,7 +7,7 @@
       name="description"
       content="Zhuang Zhou Dreamed of Butterfly, a level design case study by Cooper Yang on shanshui flight, pedestals, and painterly metrics."
     />
-    <title>Zhuang Zhou · Butterfly LD · Cooper Yang</title>
+    <title>Zhuang Zhou · Butterfly · Cooper Yang</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
     <link rel="alternate icon" href="/assets/images/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,8 +16,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <script type="module" crossorigin src="/assets/app-DO1ftVei.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-C4jtzF-W.css">
+    <script type="module" crossorigin src="/assets/app-Bw0d5nLo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app-C_Q3jy_O.css">
   </head>
   <body>
     <header class="top-bar">
@@ -36,7 +36,7 @@
           <span>Other projects · 03 / 07</span>
           <span>2024</span>
         </div>
-        <h1 class="project-head__title">Zhuang Zhou · <em>Butterfly LD</em></h1>
+        <h1 class="project-head__title">Zhuang Zhou · <em>Butterfly</em></h1>
         <dl class="project-head__meta">
           <div>
             <dt>Role</dt>
@@ -47,8 +47,8 @@
             <dd><em>3D Platformer</em> · Flight · Daoist</dd>
           </div>
           <div>
-            <dt>Tags</dt>
-            <dd>Shanshui / Butterfly</dd>
+            <dt>Context</dt>
+            <dd>Class project · Team of 2</dd>
           </div>
           <div>
             <dt>Link</dt>
@@ -69,178 +69,68 @@
         <div class="project-summary__col">
           <p class="label">Overview</p>
           <p>
-            A flight-first <em>3D platformer</em> that carries players from a realist museum
-            into a <em>shanshui</em> dreamworld. Pedestals anchor; hoops accelerate. Each
-            beat is painted to keep the butterfly moving and the duality reading: awake, or
-            dreaming.
+            A 3D platformer where you fly as a butterfly, based on the Zhuangzi story of the
+            butterfly dream. The level starts in a realistic museum and moves into a dreamworld
+            painted like a shanshui landscape. We made it as a team of 2 for a class.
           </p>
         </div>
         <div class="project-summary__col">
-          <p class="label">Contributions</p>
+          <p class="label">What I worked on</p>
           <ol class="project-contribs">
-            <li>
-              <span><strong>Flight-first layout.</strong> Pedestals and hoops positioned to
-                preserve momentum.</span>
-            </li>
-            <li>
-              <span><strong>Shanshui transition.</strong> Museum to dreamworld; duality and
-                transformation as spatial arcs.</span>
-            </li>
-            <li>
-              <span><strong>Painterly level art.</strong> Shaders and landmarks that
-                support navigation instead of fighting it.</span>
-            </li>
+            <li><span>The <strong>level</strong>: pedestals to land on and hoops that speed you up, placed so you keep flying.</span></li>
+            <li><span>The move from the <strong>museum into the dream</strong>.</span></li>
+            <li><span>The <strong>painterly shaders</strong>, based on <a class="mm-link" href="https://github.com/boringsky/Unity_ChinesePainting" target="_blank" rel="noopener">boringsky&apos;s Unity_ChinesePainting</a>.</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="project-chapter">
+      <section class="project-chapter cs">
         <header class="project-chapter__head">
-          <span class="label">Chapter 01</span>
-          <h2>Design <em>Goals</em></h2>
+          <span class="label">01</span>
+          <h2>Flying through a painting</h2>
         </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/zhuangzhou-moodboard.png"
-                alt="Mood board"
-                loading="lazy"
-              />
-              <p class="cap">Mood board: museum and shanshui references</p>
-            </div>
-            <div class="spread__text">
-              <h3>Three north stars</h3>
-              <p>
-                The level had to hold <em>narrative immersion</em>, <em>flight integration</em>,
-                and <em>guided exploration</em> at the same time. Each goal steers the
-                other two.
-              </p>
-              <ol class="project-contribs">
-                <li>
-                  <span><strong>Narrative immersion.</strong> The player crosses from the museum
-                    into a shanshui dream; duality and transformation.</span>
-                </li>
-                <li>
-                  <span><strong>Flying mechanic integration.</strong> Levels centered on
-                    freedom, with pedestals as visual guides and vertical layering.</span>
-                </li>
-                <li>
-                  <span><strong>Guided exploration.</strong> Lighting and landmarks cue
-                    direction without breaking openness.</span>
-                </li>
-              </ol>
-            </div>
+        <div class="cs-row">
+          <div class="cs-row__text">
+            <p class="cs-lead">Flying is the main mechanic, so the level is built around freedom of movement. Pedestals show where to go, layers of height give room to fly, and lighting and landmarks point the way without closing the space in.</p>
+            <ul class="cs-facts">
+            <li>Realistic museum first, then the shanshui dream</li>
+            <li>Pedestals as guides, hoops for speed</li>
+            <li>Lighting and landmarks for direction</li>
+            </ul>
           </div>
+          <div class="cs-row__media"><img src="/assets/images/zhuangzhou-moodboard.png" alt="Mood board: museum and shanshui references" loading="lazy" /></div>
         </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 02</span>
-          <h2>Design <em>Process</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media spread__media--2">
-              <img
-                src="/assets/images/zhuangzhou-metrics.png"
-                alt="Metrics"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/zhuangzhou-reference1.png"
-                alt="Design reference"
-                loading="lazy"
-              />
-              <p class="cap">Whitebox metrics · design reference</p>
-            </div>
-            <div class="spread__text">
-              <h3>01 · Whitebox &amp; metrics</h3>
-              <p>
-                Whitebox kept pedestals and hoops uniform: same scale, same spacing,
-                so every iteration could be compared for <em>clarity</em> and
-                <em>consistency</em> before art landed on top.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/zhuangzhou-props1.png"
-                alt="Props positioning"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/zhuangzhou-props2.png"
-                alt="Props flow"
-                loading="lazy"
-              />
-              <p class="cap">Prop placement · positioning and flow</p>
-            </div>
-            <div class="spread__text">
-              <h3>02 · Prop positioning</h3>
-              <p>
-                Hoops and pedestals placed to preserve momentum. The player should never
-                have to <em>brake</em> to find the next beat. Flow first, aesthetics second.
-              </p>
-            </div>
-          </div>
-
-          <div class="spread">
-            <div class="spread__media">
-              <img
-                src="/assets/images/zhuangzhou-props3.png"
-                alt="Level art"
-                loading="lazy"
-              />
-              <img
-                src="/assets/images/zhuangzhou-levelart.png"
-                alt="Shanshui aesthetic"
-                loading="lazy"
-              />
-              <p class="cap">Painterly shanshui shaders</p>
-            </div>
-            <div class="spread__text">
-              <h3>03 · Level art</h3>
-              <p>
-                Painterly <em>shanshui</em> shaders run across the dreamworld pass. Art
-                supports navigation instead of fighting it. Landmarks stay readable at
-                flight speeds.
-              </p>
-            </div>
-          </div>
+        <div class="cs-example">
+          <p class="label">From whitebox to art</p>
+          <h3>Three passes</h3>
+          <ol class="steps steps--3">
+            <li><img src="/assets/images/zhuangzhou-metrics.png" alt="Whitebox" loading="lazy" /><b>1. Whitebox</b><span>Pedestals and hoops kept to one size and spacing, so each pass could be compared.</span></li>
+            <li><img src="/assets/images/zhuangzhou-props1.png" alt="Hoops and pedestals" loading="lazy" /><b>2. Hoops and pedestals</b><span>Placed so players never have to slow down to find the next one.</span></li>
+            <li><img src="/assets/images/zhuangzhou-levelart.png" alt="Level art" loading="lazy" /><b>3. Level art</b><span>Painterly shaders on the dream, with landmarks that stay readable while flying.</span></li>
+          </ol>
         </div>
-      </section>
-
-      <section class="project-chapter">
-        <header class="project-chapter__head">
-          <span class="label">Chapter 03</span>
-          <h2><em>Playthrough</em></h2>
-        </header>
-        <div class="project-chapter__body">
-          <div class="spread">
-            <div class="spread__media">
-              <div class="v">
-                <iframe
-                  src="https://www.youtube.com/embed/LCUe-XpuqiQ"
-                  allowfullscreen
-                  loading="lazy"
-                  title="Zhuang Zhou · playthrough"
-                ></iframe>
-              </div>
-              <p class="cap">Full playthrough · museum to dreamworld</p>
-            </div>
-            <div class="spread__text">
-              <h3>End-to-end run</h3>
-              <p>
-                A recorded flight through the full level: the realist museum opening, the
-                transition into the painted shanshui, and the final pedestal beats.
-              </p>
-            </div>
+        <details class="more" data-label="zhuang-more">
+          <summary><span class="more__t"><b>More from the process</b><small>Reference · prop placement · shaders on the props</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="pair">
+                    <div class="pair__col"><img src="/assets/images/zhuangzhou-reference1.png" alt="Design reference" loading="lazy" /><h4>Reference</h4></div>
+                    <div class="pair__col"><img src="/assets/images/zhuangzhou-props2.png" alt="Prop placement" loading="lazy" /><h4>Prop placement</h4></div>
+                  </div>
+                  <div class="pair">
+                    <div class="pair__col"><img src="/assets/images/zhuangzhou-props3.png" alt="Painterly shaders" loading="lazy" /><h4>Shaders on the props</h4></div>
+                    <div class="pair__col"></div>
+                  </div>
           </div>
-        </div>
+        </details>
+        <details class="more" data-label="zhuang-playthrough">
+          <summary><span class="more__t"><b>Full playthrough</b><small>Video of the full level</small></span><span class="more__cta" aria-hidden="true"></span></summary>
+          <div class="more__body">
+                  <div class="v">
+                    <iframe src="https://www.youtube.com/embed/LCUe-XpuqiQ" allowfullscreen loading="lazy" title="Zhuang Zhou · playthrough"></iframe>
+                  </div>
+                  <p>A full flight through the level, from the museum into the painted dream.</p>
+          </div>
+        </details>
       </section>
 
       <section class="project-next">
