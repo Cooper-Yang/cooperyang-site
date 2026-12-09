@@ -2814,3 +2814,5 @@ details.snip > summary { min-height: 5.25rem; }
 .cs-row__media video { width: 100%; display: block; }
 .cs-link { margin: 1.25rem 0 0.5rem; }
 @media (min-width: 901px) { .mm-card:not(.mm-card--feature) { grid-column: span 4; } }
+.pair--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+details.more .more__body > .pair + h4 { margin-top: 1.75rem; }
